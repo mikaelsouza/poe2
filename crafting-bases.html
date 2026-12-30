@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Path of Exile 2 — Dropped Items &amp; Crafting Bases Guide (Patch 1.0.1)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='%23131720' stroke='%23c8a45c' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%23e6c982'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Table of Contents" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="#top" class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">B</div>
+        <div class="brand-text">
+          <span class="brand-title">PoE2 Item &amp; Base Guide</span>
+          <span class="brand-sub">Conquerors of Wraeclast · 1.0.1</span>
+        </div>
+      </a>
+
+      <nav class="page-nav" aria-label="Guide Pages">
+        <a href="index.html" class="page-nav-link">Quality Guide</a>
+        <a href="crafting-bases.html" class="page-nav-link active" aria-current="page">Item &amp; Base Guide</a>
+      </nav>
+
+      <div class="search-wrapper" id="search-wrapper">
+        <div class="search-input-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="global-search" placeholder="Search bases, ilvl, slots, omens, mistakes, tooltips..." autocomplete="off" aria-label="Search PoE2 Item and Base Guide">
+          <span class="search-kbd" id="search-kbd">/</span>
+          <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="search-results-dropdown" id="search-results" role="listbox" aria-label="Search Results"></div>
+      </div>
+
+      <div class="header-actions">
+        <span class="patch-pill" title="Verified against Path of Exile 2 Patch 1.0.1 (Dec 23, 2026)">
+          <span class="patch-dot"></span>
+          Patch 1.0.1
+        </span>
+        <button type="button" class="codex-btn" id="open-codex-btn" title="Browse all PoE2 Item, Base &amp; Crafting Tooltips">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="codex-label">Tooltip Codex</span>
+          <span class="codex-count" id="codex-count">85</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- ==================== MAIN SHELL ==================== -->
+  <div class="app-shell" id="top">
+    <!-- Left Sidebar TOC -->
+    <aside class="sidebar-toc" id="sidebar-toc" aria-label="Table of Contents">
+      <div class="toc-header">
+        <h2 class="toc-title">Compendium Index</h2>
+        <button type="button" class="toc-close-btn" id="toc-close-btn" aria-label="Close Table of Contents">&times;</button>
+      </div>
+      <nav class="sidebar-page-nav" aria-label="Switch Companion Guide">
+        <a href="index.html" class="sidebar-page-link">Quality Guide</a>
+        <a href="crafting-bases.html" class="sidebar-page-link active" aria-current="page">Item &amp; Base Guide</a>
+      </nav>
+      <nav>
+        <ul class="toc-list" id="toc-list">
+          <li><a href="#sec-triage" class="toc-link active"><span class="toc-num">01</span>Drop Triage Wizard &amp; 7 Fates</a></li>
+          <li><a href="#sec-bases" class="toc-link"><span class="toc-num">02</span>Base Items &amp; Special Drops</a></li>
+          <li><a href="#sec-ilvl" class="toc-link"><span class="toc-num">03</span>ilvl Breakpoint Explorer</a></li>
+          <li><a href="#sec-anatomy" class="toc-link"><span class="toc-num">04</span>Alt-Tooltip Anatomy Explorer</a></li>
+          <li><a href="#sec-slots" class="toc-link"><span class="toc-num">05</span>12-Slot Drop Cheat Sheet</a></li>
+          <li><a href="#sec-crafting" class="toc-link"><span class="toc-num">06</span>Crafting Ladder &amp; Omens</a></li>
+          <li><a href="#sec-mistakes" class="toc-link"><span class="toc-num">07</span>Top 10 Beginner Traps</a></li>
+          <li><a href="#sec-filters" class="toc-link"><span class="toc-num">08</span>Loot Filters &amp; 5 Hotkeys</a></li>
+          <li><a href="#sec-edge-cases" class="toc-link"><span class="toc-num">09</span>Flagged 1.0.1 Edge Cases</a></li>
+        </ul>
+      </nav>
+      <div class="toc-footer-tip">
+        <strong>Interactive Tooltips:</strong> Hover or focus any dotted term to inspect its authentic PoE2 card. <strong>Click or tap</strong> to pin it open; press <span class="inline-code">Esc</span> to close.
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="main-content">
+      <nav class="mobile-page-nav" aria-label="Guide Pages">
+        <a href="index.html" class="mobile-page-link">Quality Guide</a>
+        <a href="crafting-bases.html" class="mobile-page-link active" aria-current="page">Item &amp; Base Guide</a>
+      </nav>
+
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-eyebrow">
+          <span>Verified Patch Baseline: Path of Exile 2 Patch 1.0.1</span>
+          <span>·</span>
+          <span>December 23, 2026 · Beginner-to-Endgame Edition</span>
+        </div>
+        <h1 class="hero-title">Understanding Dropped Items &amp; Crafting Bases in Path of Exile 2</h1>
+        <p class="hero-lead">
+          Never stare at a wall of loot stats in confusion again. Written in plain English for newer players and verified 100% against <strong>poe2db.tw</strong>, <strong>poe2wiki.net</strong>, and official <strong>0.1.0 → 1.0.1</strong> notes (<em>Conquerors of Wraeclast</em>). Hover or click highlighted PoE2 terms anywhere for authentic item frames.
+        </p>
+
+        <div class="hero-stats-grid">
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">ilvl 82+</div>
+            <div class="hero-stat-label">Gold standard base threshold (35% MS, T1 % Phys, 41–45% Ele Res)</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">T1 = Best</div>
+            <div class="hero-stat-label">Inside Alt tooltip (reversed 0.2.1); on ground, (Tier 5) is best!</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">3P + 3S</div>
+            <div class="hero-stat-label">Standard Rare cap (Jewels = 2P+2S; Flasks/Charms = Magic 1P+1S)</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">No Scours</div>
+            <div class="hero-stat-label">Ground-up crafting — clean White &amp; Magic endgame bases are goldmines!</div>
+          </div>
+        </div>
+
+        <div class="hero-quick-links">
+          <a href="#sec-triage" class="hero-btn">5-Step Drop Triage Wizard</a>
+          <a href="#sec-anatomy" class="hero-btn secondary">Alt-Tooltip Anatomy Explorer</a>
+          <a href="#sec-ilvl" class="hero-btn secondary">ilvl Breakpoint Slider</a>
+          <a href="#sec-slots" class="hero-btn secondary">12-Slot Cheat Sheet</a>
+          <button type="button" class="hero-btn secondary" id="hero-open-codex">Browse Tooltip Codex</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 1: 5-STEP TRIAGE WIZARD & 7-WAY FATE MATRIX ==================== -->
+      <section class="guide-section" id="sec-triage">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">01</span>"What Do I Do With This Drop?" — 5-Step Triage Wizard</h2>
+          <span class="section-subtitle">Interactive Decision Tool + 7-Way Fate Matrix</span>
+        </div>
+
+        <p>
+          When loot hits the floor in <em>Path of Exile 2</em>, run every item through <strong>5 quick checks in order</strong>: Status → Base &amp; <span class="poe-term cat-mechanic" data-tooltip="item-level" tabindex="0" role="button">ilvl</span> → Mods &amp; Synergy → Recycling Value → Fate. Click your drop's traits below (or try a beginner example) for an instant verdict!
+        </p>
+
+        <div class="triage-wizard">
+          <div class="triage-preset-bar" id="triage-presets">
+            <span class="triage-preset-label">Try an Example:</span>
+          </div>
+
+          <div class="triage-layout">
+            <div class="triage-steps">
+              <!-- Step 1: Status -->
+              <div class="triage-step-box">
+                <div class="triage-step-head">
+                  <span class="triage-step-num">Step 1</span>
+                  <span class="triage-step-title">Check Bottom Status (Is It Locked?)</span>
+                </div>
+                <div class="triage-choice-group" id="triage-status-group">
+                  <button type="button" class="triage-choice-btn active" data-triage-status="unlocked">Unlocked (Normal / Craftable)</button>
+                  <button type="button" class="triage-choice-btn status-locked" data-triage-status="locked-corrupted">Corrupted (Red Tag)</button>
+                  <button type="button" class="triage-choice-btn status-locked" data-triage-status="locked-other">Mirrored / Sanctified</button>
+                </div>
+              </div>
+
+              <!-- Step 2: Rarity & Base Quality -->
+              <div class="triage-step-box">
+                <div class="triage-step-head">
+                  <span class="triage-step-num">Step 2</span>
+                  <span class="triage-step-title">Rarity, Base Chassis &amp; Special Tags</span>
+                </div>
+                <div class="triage-choice-group" id="triage-rarity-group">
+                  <button type="button" class="triage-choice-btn rarity-normal" data-triage-rarity="normal">Normal (White)</button>
+                  <button type="button" class="triage-choice-btn rarity-magic active" data-triage-rarity="magic">Magic (Blue)</button>
+                  <button type="button" class="triage-choice-btn rarity-rare" data-triage-rarity="rare">Rare (Yellow)</button>
+                  <button type="button" class="triage-choice-btn rarity-unique" data-triage-rarity="unique">Unique (Orange)</button>
+                </div>
+                <div class="triage-subchecks">
+                  <label class="triage-toggle-chip checked"><input type="checkbox" id="tw-good-base" checked> Meta Base &amp; High ilvl (75–82+)</label>
+                  <label class="triage-toggle-chip"><input type="checkbox" id="tw-exceptional"> Exceptional (21–30% Q or +1 Socket)</label>
+                  <label class="triage-toggle-chip checked"><input type="checkbox" id="tw-tiered" checked> Unid (Tier 4–5) Drop</label>
+                  <label class="triage-toggle-chip"><input type="checkbox" id="tw-fractured"> T1 Golden Fractured Mod</label>
+                </div>
+              </div>
+
+              <!-- Step 3: Existing Mods & Synergy -->
+              <div class="triage-step-box">
+                <div class="triage-step-head">
+                  <span class="triage-step-num">Step 3</span>
+                  <span class="triage-step-title">Existing Modifiers &amp; Build Synergy</span>
+                </div>
+                <div class="triage-choice-group" id="triage-mod-group">
+                  <button type="button" class="triage-choice-btn" data-triage-mod="upgrade">Clear Upgrade for My Build</button>
+                  <button type="button" class="triage-choice-btn active" data-triage-mod="magic-t1">1–2 T1 Matching Mods (Magic)</button>
+                  <button type="button" class="triage-choice-btn" data-triage-mod="rare-3mod">3+ Matching Mods (+ Open Slot)</button>
+                  <button type="button" class="triage-choice-btn" data-triage-mod="other-build">Good Roll for Another Meta Build</button>
+                  <button type="button" class="triage-choice-btn" data-triage-mod="weak">Weak / Mismatched / Blank</button>
+                </div>
+              </div>
+
+              <!-- Step 4: Recycling Value -->
+              <div class="triage-step-box">
+                <div class="triage-step-head">
+                  <span class="triage-step-num">Step 4</span>
+                  <span class="triage-step-title">If Not Keeping/Crafting — Recycling Check</span>
+                </div>
+                <div class="triage-choice-group" id="triage-recycle-group">
+                  <button type="button" class="triage-choice-btn" data-triage-recycle="qual-sock">Has Quality or Augment Sockets</button>
+                  <button type="button" class="triage-choice-btn" data-triage-recycle="three-same">Have 3 Identical Uncorrupted Same-ilvl</button>
+                  <button type="button" class="triage-choice-btn active" data-triage-recycle="plain">Plain (No Quality / No Sockets)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Step 5 Action Verdict Card -->
+            <div class="verdict-card verdict-craft" id="triage-verdict" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">The 7-Way Item Fate Matrix (Patch 1.0.1 Reference)</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Fate</th>
+                <th>When to Choose It</th>
+                <th>What You Get</th>
+                <th>Key Watch-Out</th>
+              </tr>
+            </thead>
+            <tbody id="fate-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: WHAT MAKES A BASE ITEM GOOD ==================== -->
+      <section class="guide-section" id="sec-bases">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">02</span>What Makes a "Base Item" Good? (Before Looking at Mods)</h2>
+          <span class="section-subtitle">The Chassis vs. The Paint · Special Bases · 3 Lock Tags</span>
+        </div>
+
+        <p>
+          Think of every drop as having <strong>two layers</strong>: the <span class="poe-term cat-mechanic" data-tooltip="base-item-chassis" tabindex="0" role="button">Base Item (Chassis)</span> — fixing base damage, attack speed, crit, inherent skill, base defences, and implicit — and the <strong>Explicit Modifiers (Paint)</strong> rolled randomly onto it. Because local <span class="inline-code">%</span> multipliers and <span class="poe-term cat-currency" data-tooltip="quality-currencies" tabindex="0" role="button">Quality</span> multiply directly off the base's numbers, god-tier mods on a weak Act 1 base deal a fraction of the power of a top endgame base.
+        </p>
+
+        <div class="callout callout-important">
+          <div class="callout-title">No More "Advanced" or "Expert" Base Names!</div>
+          <p>
+            Older late-2024 guides mention <em>"Advanced"</em> and <em>"Expert"</em> items — those Early Access placeholders were replaced with distinct thematic names in <strong>Patch 0.2.0</strong>, and <strong>Full Release 1.0.0</strong> added <strong>Acts 5 &amp; 6</strong> with <strong>120+ new base types</strong>, <strong>1H/2H Swords</strong>, <strong>Daggers</strong>, <span class="poe-term cat-rare" data-tooltip="mechanised-trap" tabindex="0" role="button">Traps</span>, and reworked <span class="poe-term cat-rare" data-tooltip="targe-shield" tabindex="0" role="button">Tower / Crest / Targe / Buckler</span> shields. Patch <strong>1.0.1</strong> added <span class="poe-term cat-rare" data-tooltip="enriched-amulets" tabindex="0" role="button">Enriched Crimson &amp; Bloodstone Amulets</span>.
+          </p>
+        </div>
+
+        <h3 class="subsection-title">Premier Endgame Bases vs. Trap Bases (Patch 1.0.1)</h3>
+        <div class="table-scroll" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Premier Endgame Bases (1.0.1)</th>
+                <th>Why Veterans Prize Them</th>
+                <th>Weak / Trap Base Contrast</th>
+              </tr>
+            </thead>
+            <tbody id="premier-bases-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-title">Why White (Normal), Blue (Magic), Tiered, Exceptional &amp; Fractured Drops Are Goldmines</h3>
+        <p>
+          Because <strong>Path of Exile 2 has NO Orb of Scouring and NO Orb of Alteration</strong>, you cannot cheaply wipe a bricked Rare back to white. Instead, clean high-ilvl bases and special drop tags are your real treasure:
+        </p>
+
+        <div class="direction-flip-box">
+          <div class="flip-side">
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">On the Ground (Unidentified Label)</div>
+            <div style="font-weight:700; font-size:14.5px; color:#fbf0a8;"><span class="poe-term cat-rare" data-tooltip="unidentified-tier" tabindex="0" role="button">Vile Robe (Tier 5)</span></div>
+            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;"><strong>HIGHER is BETTER (Tier 5 &gt; Tier 2)</strong> — culls the weakest filler tiers <em>upon identification ONLY</em> (never carries to later crafting!).</div>
+          </div>
+          <div class="flip-arrow">Scroll / Doryani →</div>
+          <div class="flip-side">
+            <div style="font-family:var(--font-mono); font-size:11px; color:#6ee0a8; text-transform:uppercase; margin-bottom:4px;">Inside Alt Tooltip (Identified Mods)</div>
+            <div style="font-weight:700; font-size:14.5px; color:#6ee0a8;"><span class="poe-term cat-rare" data-tooltip="modifier-tier-t1" tabindex="0" role="button">T1 / T2 / T1 Rolls!</span></div>
+            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;"><strong>LOWER is BETTER (T1 = BEST!)</strong> — reversed from 0.1.0 back to T1 = Best in <strong>Patch 0.2.1</strong>.</div>
+          </div>
+        </div>
+
+        <div class="two-col-grid" style="margin-bottom:20px;">
+          <div class="info-card">
+            <h4>1. Clean ilvl 81–82+ White &amp; 1–2 T1 Magic Bases</h4>
+            <ul>
+              <li>Prime inputs for <span class="poe-term cat-currency" data-tooltip="greater-perfect-orbs" tabindex="0" role="button">Greater / Perfect Transmutation &amp; Augmentation</span> (min mod lvl <strong>44 / 70</strong>) and <span class="poe-term cat-currency" data-tooltip="essences-rework" tabindex="0" role="button">Lesser / Normal / Greater Essences</span> (which upgrade <strong>Magic → Rare ONLY</strong> since 0.3.0!).</li>
+              <li>Never skip <span class="inline-code">(Tier 4)</span> or <span class="inline-code">(Tier 5)</span> Magic drops — cheapest source of clean 1–2 T1 starters!</li>
+              <li><span class="poe-term cat-currency" data-tooltip="orb-of-chance" tabindex="0" role="button">Orb of Chance</span> targets (<strong>world-drop whites ONLY</strong>): White <span class="poe-term cat-rare" data-tooltip="stellar-amulet" tabindex="0" role="button">Stellar Amulet</span> → <em>Astramentis</em>, Heavy Belt → <em>Headhunter</em>, Gold Amulet → <em>Eye of Chayula</em>. <strong>Warning:</strong> boss/Abyss drops (<em>Ingenuity</em>, <em>Darkness Enthroned</em>) CANNOT be Chanced!</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>2. <span class="poe-term cat-rare" data-tooltip="exceptional-items" tabindex="0" role="button">Exceptional Items</span> (ilvl 75+ Jackpot Whites)</h4>
+            <ul>
+              <li>Rare Normal drops in Lvl 75+ areas rolling <strong>21%–30% native over-quality</strong> OR <strong>+1 extra Augment socket</strong>!</li>
+              <li><strong>Valuation Rule:</strong> Near-30% quality is king on physical martial weapons; an <strong>extra Augment socket</strong> is often even more prized on Body Armours, Gloves, Boots, and Helmets.</li>
+              <li>Chancing an Exceptional white base preserves its bonus if it hits Unique!</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>3. <span class="poe-term cat-fractured" data-tooltip="fractured-item" tabindex="0" role="button">Fractured Items</span> (Golden Locked Anchor)</h4>
+            <ul>
+              <li>One permanent explicit modifier locked in gold — Chaos, Annul, Divine, and Essences can never touch it.</li>
+              <li><strong>Jackpot vs. Bricked:</strong> A T1 chase mod locked on an ilvl 81–82+ base is multi-Divine gold; a T8 junk roll permanently wastes 1 of 6 slots.</li>
+              <li>Always <span class="poe-term cat-currency" data-tooltip="divine-orb" tabindex="0" role="button">Divine</span> BEFORE fracturing! Patch 1.0.0 <span class="poe-term cat-fractured" data-tooltip="fracturing-orb" tabindex="0" role="button">Fracturing Orb</span> requires <strong>≥4 ordinary fracturable mods</strong> (Desecrated mods don't count).</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>4. <span class="poe-term cat-magic" data-tooltip="runeforged-base" tabindex="0" role="button">Runeforged</span> &amp; <span class="poe-term cat-sanctified" data-tooltip="desecrated-item" tabindex="0" role="button">Desecrated</span> Bases</h4>
+            <ul>
+              <li><strong>Verisium Anvil Runeforging (0.5.0+):</strong> Adds <span class="poe-term cat-magic" data-tooltip="runic-ward" tabindex="0" role="button">Runic Ward</span> (free on ≤Lv 55 bases; trades defence on Lv 56+). <strong>CRITICAL:</strong> Runeforging wipes existing Quality/Catalysts — always Runeforge <strong>FIRST</strong>!</li>
+              <li><strong>Abyssal Desecration (0.3.0+):</strong> <span class="poe-term cat-sanctified" data-tooltip="abyssal-bones" tabindex="0" role="button">Abyssal Bones</span> + <span class="poe-term cat-mechanic" data-tooltip="well-of-souls" tabindex="0" role="button">Well of Souls</span> adds 1 exclusive Lich mod (max 1 per item; cannot be Fractured).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Red Flags: The 3 Permanently Locked Item Tags</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Lock Tag</th>
+                <th>How It Happens</th>
+                <th>What Is Blocked</th>
+                <th>Exceptions &amp; Crucial Rules (1.0.1)</th>
+              </tr>
+            </thead>
+            <tbody id="lock-tags-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: INTERACTIVE ILVL BREAKPOINT EXPLORER ==================== -->
+      <section class="guide-section" id="sec-ilvl">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">03</span><span>Interactive Item Level (<span class="mono">ilvl</span>) Breakpoint Explorer</span></h2>
+          <span class="section-subtitle">Slide ilvl 1–84 · Why ilvl ≠ Required Level</span>
+        </div>
+
+        <p>
+          Hold <span class="inline-code">Alt</span> on PC (or press <strong>Inspect / R3</strong> on controller) to inspect <span class="poe-term cat-mechanic" data-tooltip="item-level" tabindex="0" role="button">Item Level (ilvl)</span>. <strong>Required Level ≠ Item Level!</strong> Every <span class="poe-term cat-rare" data-tooltip="stellar-amulet" tabindex="0" role="button">Stellar Amulet</span> says <em>"Requires Level 24"</em> — yet an Act 2 <span class="mono">ilvl 25</span> drop can <strong>never</strong> roll <span class="inline-code">+3 Skills</span> (<span class="mono">ilvl 75</span>) or T1 Resistances (<span class="mono">ilvl 82</span>), while a Map <span class="mono">ilvl 82</span> drop unlocks everything! <em>(Drop formula: Area Level, +1 Magic, +2 Rare/Unique.)</em>
+        </p>
+
+        <div class="ilvl-explorer">
+          <div class="ilvl-top-bar">
+            <div>
+              <div class="form-label-row">
+                <label for="ilvl-slider"><strong>Test Your Item's <span class="mono">ilvl</span>:</strong></label>
+                <span class="form-label-val" id="ilvl-slider-label">ilvl 82</span>
+              </div>
+              <input type="range" id="ilvl-slider" class="calc-slider" min="1" max="84" value="82">
+              <div class="preset-row" id="ilvl-preset-row">
+                <button type="button" class="preset-btn" data-ilvl-preset="30">30 (Belt 2-Charm)</button>
+                <button type="button" class="preset-btn" data-ilvl-preset="41">41 (+2 Quiv/Glove)</button>
+                <button type="button" class="preset-btn" data-ilvl-preset="58">58 (Helm Crit)</button>
+                <button type="button" class="preset-btn" data-ilvl-preset="73">73 (Local Crit)</button>
+                <button type="button" class="preset-btn" data-ilvl-preset="75">75 (Exceptional / +3)</button>
+                <button type="button" class="preset-btn" data-ilvl-preset="78">78 (Staff/Sceptre +4)</button>
+                <button type="button" class="preset-btn" data-ilvl-preset="81">81 (Chaos/Dictator's)</button>
+                <button type="button" class="preset-btn active" data-ilvl-preset="82">82+ (Gold Standard)</button>
+              </div>
+            </div>
+
+            <div class="ilvl-readout-banner">
+              <div>
+                <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); text-transform:uppercase;">Current Bracket</div>
+                <div style="font-family:var(--font-display); font-size:1.05rem; color:#f4e6c3; font-weight:700;" id="ilvl-tier-label">Gold Standard Endgame</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" id="ilvl-counts-sub">14 / 14 milestones unlocked</div>
+              </div>
+              <div class="ilvl-big-num" id="ilvl-big-num">82</div>
+            </div>
+          </div>
+
+          <div class="controls-bar" style="margin-bottom:0;">
+            <div class="pill-group" id="ilvl-slot-filters" role="group" aria-label="Filter ilvl milestones by slot">
+              <button type="button" class="filter-pill active" data-ilvl-slot="all">All Slots</button>
+              <button type="button" class="filter-pill" data-ilvl-slot="weapons">Weapons &amp; Traps</button>
+              <button type="button" class="filter-pill" data-ilvl-slot="offhand">Caster &amp; Off-Hand</button>
+              <button type="button" class="filter-pill" data-ilvl-slot="armour">Armour &amp; Boots</button>
+              <button type="button" class="filter-pill" data-ilvl-slot="jewellery">Jewellery &amp; Belts</button>
+            </div>
+          </div>
+
+          <div class="ilvl-split-grid">
+            <div class="ilvl-column col-unlocked">
+              <div class="ilvl-col-head">
+                <h3 class="ilvl-col-title">Unlocked at This ilvl</h3>
+                <span class="status-badge badge-yes" id="ilvl-unlocked-count">0</span>
+              </div>
+              <div class="ilvl-list" id="ilvl-unlocked-list"></div>
+            </div>
+            <div class="ilvl-column col-locked">
+              <div class="ilvl-col-head">
+                <h3 class="ilvl-col-title">Still Locked / Next Thresholds</h3>
+                <span class="status-badge badge-warn" id="ilvl-locked-count">0</span>
+              </div>
+              <div class="ilvl-list" id="ilvl-locked-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: INTERACTIVE ALT-EXPANDED ITEM ANATOMY EXPLORER ==================== -->
+      <section class="guide-section" id="sec-anatomy">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">04</span><span>Interactive <span class="mono">Alt</span>-Expanded PoE2 Item Anatomy Explorer</span></h2>
+          <span class="section-subtitle">Click or Hover Any Line on the Item Card!</span>
+        </div>
+
+        <p>
+          Holding <span class="inline-code">Alt</span> over any item reveals its complete blueprint: blue <span class="poe-term cat-mechanic" data-tooltip="local-vs-global" tabindex="0" role="button">Local stats</span>, <span class="inline-code">ilvl</span>, Implicits above the line, <span class="inline-code">[P]</span>/<span class="inline-code">[S]</span> slots, <span class="poe-term cat-mechanic" data-tooltip="open-affix-slot" tabindex="0" role="button">Open Affixes</span>, <span class="poe-term cat-rare" data-tooltip="modifier-tier-t1" tabindex="0" role="button">T1</span> badges, and grey <span class="poe-term cat-mechanic" data-tooltip="modifier-tags" tabindex="0" role="button">Modifier Tags</span>. Switch between the <strong>4 real Patch 1.0.1 presets</strong> below and click or hover any line!
+        </p>
+
+        <div class="anatomy-explorer">
+          <div class="calc-tabs" id="anatomy-preset-tabs" role="tablist" aria-label="Choose Example Item"></div>
+
+          <div class="anatomy-grid">
+            <div class="poe-card-showcase" id="anatomy-card-container"></div>
+            <div class="anatomy-inspector" id="anatomy-inspector-panel" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Modifier Caps, Synergy Rule &amp; Hybrid Stacking</h3>
+        <div class="three-col-grid" style="margin-bottom:18px;">
+          <div class="info-card">
+            <h4>Affix Caps by Item Type</h4>
+            <ul>
+              <li><strong>Standard Gear:</strong> Magic = <span class="mono">1P + 1S</span>; Rare = <strong><span class="mono">3P + 3S</span> (max 6)</strong>.</li>
+              <li><strong>Special Exception:</strong> <span class="poe-term cat-rare" data-tooltip="slot-shifter-rings" tabindex="0" role="button">Dusk / Gloam / Penumbra / Tenebrous Rings</span> shift the split by ±1 or ±2!</li>
+              <li><strong><span class="poe-term cat-magic" data-tooltip="time-lost-jewel" tabindex="0" role="button">Jewels</span>:</strong> Rare caps at <strong><span class="mono">2P + 2S</span> (max 4)</strong>!</li>
+              <li><strong>Flasks &amp; Charms:</strong> Magic (<span class="mono">1P + 1S</span>) or Unique only — <strong>never Rare</strong>.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4><span class="poe-term cat-rare" data-tooltip="hybrid-modifier" tabindex="0" role="button">Hybrid Modifiers</span> Stack!</h4>
+            <ul>
+              <li><strong>Triple-Phys Weapon:</strong> Pure <span class="inline-code">% Phys</span> + Hybrid <span class="inline-code">% Phys/Acc</span> (<em>Dictator's</em>) + Flat Phys = ~255% local Phys!</li>
+              <li><strong>Triple-Defence Armour:</strong> Pure <span class="inline-code">% Def</span> + Hybrid <span class="inline-code">% Def/Life</span> + Flat Def × Scrap quality!</li>
+              <li><strong>Double More-Spell Caster:</strong> Pure <span class="inline-code">% more Spell</span> + Hybrid <span class="inline-code">% more + Mana</span> + <span class="inline-code">+3/+4 Skills</span>!</li>
+              <li><strong>Max Spirit Sceptre:</strong> Pure <span class="inline-code">% Spirit</span> + Hybrid <span class="inline-code">% Spirit + Mana</span>!</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>The Synergy Rule</h4>
+            <ul>
+              <li><strong>3–4 matching mods for ONE build crush 6 mismatched mods</strong> every time.</li>
+              <li>Never keep <span class="inline-code">% Phys</span> on pure-Lightning <span class="poe-term cat-warning" data-tooltip="crackling-quarterstaff" tabindex="0" role="button">Crackling Quarterstaff</span> or pure-Chaos <span class="poe-term cat-warning" data-tooltip="cultist-bow" tabindex="0" role="button">Cultist Bow</span> (<span class="mono">175% × 0 = 0</span>!).</li>
+              <li>Watch quirks: <span class="poe-term cat-rare" data-tooltip="double-rarity" tabindex="0" role="button">Double Item Rarity</span> (P+S on Rings/Amulets/Helmets) and <span class="poe-term cat-magic" data-tooltip="ring-cast-speed" tabindex="0" role="button">Ring Cast Speed only</span> (no Attack Speed!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Local vs. Global ("Blue Numbers") Cheat Sheet</h3>
+        <div class="table-scroll" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Modifier &amp; Slot</th>
+                <th>Scope</th>
+                <th>Plain-English Effect &amp; Beginner Trap</th>
+              </tr>
+            </thead>
+            <tbody id="local-global-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-title">Patch 1.0.1 Quick Table: <span class="inline-code">+Level of Skills</span> Prefix vs. Suffix</h3>
+        <div class="callout callout-note" style="margin-top:0;">
+          <div class="callout-title">Major Patch 1.0.0 Caster Shift!</div>
+          <p>
+            In Patch 1.0.0, <span class="inline-code">+Level of all Spell Skills</span> on <strong>Wands (+3), Staves (+4), and Focuses (+1)</strong> — plus Sceptre <span class="inline-code">+4 Minion</span> — live in <strong>PREFIXES</strong> (competing with new <span class="inline-code">% more Spell Damage</span>!). Every other gear slot kept <span class="inline-code">+Skill Levels</span> as <strong>SUFFIXES</strong>.
+          </p>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Equipment Slot</th>
+                <th>Skill-Level Modifier</th>
+                <th>Slot Type (1.0.1)</th>
+                <th>Patch 1.0.1 Max Tier Cap</th>
+              </tr>
+            </thead>
+            <tbody id="skill-levels-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: COMPLETE 12-SLOT CHEAT SHEET ==================== -->
+      <section class="guide-section" id="sec-slots">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">05</span>Slot-by-Slot "Is My Drop Good?" Cheat Sheet (All 12 Slots)</h2>
+          <span class="section-subtitle">Top Prefixes · Top Suffixes · Thresholds · Instant Trash Flags</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="pill-group" id="slot-filters" role="group" aria-label="Filter Equipment Slots">
+            <button type="button" class="filter-pill active" data-slot-group="all">All Slots (15)</button>
+            <button type="button" class="filter-pill" data-slot-group="weapons">Weapons (3)</button>
+            <button type="button" class="filter-pill" data-slot-group="offhand">Off-Hands (3)</button>
+            <button type="button" class="filter-pill" data-slot-group="armour">Armour (4)</button>
+            <button type="button" class="filter-pill" data-slot-group="jewellery">Jewellery (3)</button>
+            <button type="button" class="filter-pill" data-slot-group="utility">Jewels, Flasks &amp; Charms (2)</button>
+          </div>
+          <input type="search" class="local-search" id="slot-search" placeholder="Filter slot or stat (e.g. Boots, Spirit, Trap, Minion)..." aria-label="Search slot cheat sheet">
+        </div>
+
+        <div class="slot-cards-grid" id="slot-cards-grid"></div>
+      </section>
+
+      <!-- ==================== SECTION 6: BEGINNER-TO-ENDGAME CRAFTING LADDER ==================== -->
+      <section class="guide-section" id="sec-crafting">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">06</span>Beginner-to-Endgame Crafting Ladder (Tier 1 → Tier 3)</h2>
+          <span class="section-subtitle">Ground-Up Orbs · Benches · Active vs. Removed Omens · Guardrails</span>
+        </div>
+
+        <div class="callout callout-note" style="margin-top:0;">
+          <div class="callout-title">Why PoE2 Crafting Is Ground-Up (Base-First)</div>
+          <p>
+            <strong>PoE2 has NO Scouring Orbs, NO Alteration Orbs, and NO Hideout Crafting Bench.</strong> Instead, loot lots of clean Normal/Magic bases, test them cheaply, walk away immediately if early rolls miss, and finish winners deterministically!
+          </p>
+        </div>
+
+        <!-- TIER 1 -->
+        <h3 class="subsection-title">Tier 1 — Starter &amp; Campaign Crafting</h3>
+        <div class="two-col-grid" style="margin-bottom:16px;">
+          <div class="info-card">
+            <h4>The Basic Currency Staircase</h4>
+            <ul>
+              <li><span class="poe-term cat-currency" data-tooltip="orb-of-transmutation" tabindex="0" role="button">Transmutation</span> (White → 1-mod Magic) → <span class="poe-term cat-currency" data-tooltip="orb-of-augmentation" tabindex="0" role="button">Augmentation</span> (→ 2-mod Magic) → <span class="poe-term cat-currency" data-tooltip="regal-orb" tabindex="0" role="button">Regal</span> or <strong>Essence</strong> (→ 3-mod Rare) → <span class="poe-term cat-currency" data-tooltip="exalted-orb" tabindex="0" role="button">Exalted Orb</span> (up to 6 mods).</li>
+              <li><span class="poe-term cat-currency" data-tooltip="orb-of-alchemy" tabindex="0" role="button">Orb of Alchemy</span> jumps Normal <em>or</em> Magic straight to a fresh 4-mod Rare (no Greater/Perfect Alchemy exists).</li>
+              <li><strong>Sockets &amp; Runes:</strong> Add sockets with <span class="poe-term cat-currency" data-tooltip="artificers-orb" tabindex="0" role="button">Artificer's Orbs</span>; overwrite Runes directly (destroys old rune), or use <span class="poe-term cat-currency" data-tooltip="orb-of-extraction" tabindex="0" role="button">Orb of Extraction</span> to destroy the gear and save non-Socket-Bound augments.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4><span class="poe-term cat-currency" data-tooltip="essences-rework" tabindex="0" role="button">Essences</span> &amp; <span class="poe-term cat-currency" data-tooltip="alloys-crafted-cap" tabindex="0" role="button">Alloys</span> (1-Crafted-Modifier Cap!)</h4>
+            <ul>
+              <li><strong>Lesser / Normal / Greater Essences:</strong> Upgrade <strong>Magic → Rare ONLY</strong> with a guaranteed fixed stat! <em>Always Augment to 2 good Magic mods first!</em></li>
+              <li><strong>Perfect / Corrupted Essences</strong> (incl. 1.0.1's <span class="poe-term cat-corrupted" data-tooltip="sanguar-essences" tabindex="0" role="button">Bloodbound &amp; Sanguar Essences</span>) &amp; <strong>Alloys</strong> (0.5.0+): Swap 1 random mod on a <strong>Rare</strong> for an elite Crafted Modifier.</li>
+              <li><strong>1 Crafted Modifier Cap (0.5.0+):</strong> Essences and Alloys share <strong>1 Crafted Modifier slot</strong> per item (separate from the 1-Desecrated-mod limit).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4 style="font-size:0.98rem; margin:0 0 8px;">Greater &amp; Perfect Currency Orbs — Verified Minimum Modifier Level Floors (0.3.0+)</h4>
+        <div class="table-scroll" style="margin-bottom:22px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Currency Family</th>
+                <th>Standard</th>
+                <th>Greater (Floor)</th>
+                <th>Perfect (Floor)</th>
+                <th>Effect (Item's ilvl Is Still the Ceiling!)</th>
+              </tr>
+            </thead>
+            <tbody id="orbs-floor-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- TIER 2 -->
+        <h3 class="subsection-title">Tier 2 — Mid-Endgame Deterministic Crafting &amp; The Two Benches</h3>
+        <div class="two-col-grid" style="margin-bottom:16px;">
+          <div class="info-card">
+            <h4><span class="poe-term cat-mechanic" data-tooltip="forgemasters-bench" tabindex="0" role="button">Forgemaster's Bench</span> (Act 3 · 3-to-1)</h4>
+            <ul>
+              <li>Renamed from <em>Reforging Bench</em> in Patch 1.0.0 (<em>Treasures of Utzaal</em>).</li>
+              <li>Combines <strong>3 identical uncorrupted items</strong> (same base &amp; rarity) into 1 fresh roll, or 3 same-tier Waystones → <strong>+1 tier Waystone</strong>, or 3 Runes/Essences/Catalysts/Emotions.</li>
+              <li><strong>CRITICAL RULE:</strong> Gear inherits the <strong>LOWEST <span class="mono">ilvl</span></strong> of the 3 inputs!</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4><span class="poe-term cat-fractured" data-tooltip="varrics-reforging-bench" tabindex="0" role="button">Varric's Reforging Bench</span> (Act 1 · 1.0.0)</h4>
+            <ul>
+              <li>Brand-new <em>Conquerors of Wraeclast</em> single-item Fractured crafting bench (<em>Forged in Blood</em>).</li>
+              <li>Mark unwanted lines with <span class="poe-term cat-fractured" data-tooltip="forgemarks-bloodvials" tabindex="0" role="button">Forgemarks, Sanguar Resin/Thread/Oil</span> (upgrades ≤ilvl 35 tiers +1), or endgame <strong>Bloodvials</strong> (ilvl 65+ Suffix-only <em>Bloodforged</em> mods) → replaces them with <strong>Fractured</strong> rolls.</li>
+              <li><strong>One-Shot Rule:</strong> Once per item; cannot already have a Fractured mod — apply all marks before reforging!</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Abyssal Desecration, Chaos &amp; Fracturing</h4>
+            <ul>
+              <li><strong>Desecration:</strong> Apply <span class="poe-term cat-sanctified" data-tooltip="abyssal-bones" tabindex="0" role="button">Abyssal Bones</span> (<em>Gnawed</em> ≤64, <em>Preserved</em> uncapped, <em>Ancient</em> endgame) to a Rare (keep an open slot!) and pick 1 of 3 Lich mods at the <span class="poe-term cat-mechanic" data-tooltip="well-of-souls" tabindex="0" role="button">Well of Souls</span>.</li>
+              <li><strong><span class="poe-term cat-currency" data-tooltip="poe2-chaos-orb" tabindex="0" role="button">PoE2 Chaos Orb</span>:</strong> Never wipes — surgically removes 1 random non-fractured mod and adds 1 random mod.</li>
+              <li><strong><span class="poe-term cat-fractured" data-tooltip="fracturing-orb" tabindex="0" role="button">Fracturing Orb</span> (1.0.0):</strong> Locks 1 random mod on a Rare with <strong>≥4 ordinary fracturable mods</strong> (Desecrated mods don't count!).</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Catalysts, Liquid Emotions &amp; Removed Systems</h4>
+            <ul>
+              <li><strong><span class="poe-term cat-currency" data-tooltip="catalysts-13" tabindex="0" role="button">Catalysts</span> &amp; <span class="poe-term cat-currency" data-tooltip="refined-catalysts" tabindex="0" role="button">Refined Catalysts</span>:</strong> 13 families farmed exclusively via the <strong>Genesis Tree</strong> (0.5.0+). Standard = Rings/Amulets; Refined = Jewels.</li>
+              <li><strong><span class="poe-term cat-currency" data-tooltip="liquid-emotions" tabindex="0" role="button">Liquid Emotions</span>:</strong> Instill Amulets (3 emotions) &amp; craft Jewels — <strong>stopped instilling Waystones in Patch 0.4.0</strong> (Delirium maps use Precursor Tablets!).</li>
+              <li><span class="poe-term cat-corrupted" data-tooltip="removed-recombinator" tabindex="0" role="button">REMOVED: Expedition Recombinators</span> &amp; <em>Omen of Recombination</em> were <strong>disabled/deleted in 0.5.0</strong> and remain inactive in 1.0.1!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TIER 3: FILTERABLE OMENS TABLE -->
+        <h3 class="subsection-title">Tier 3 — Endgame Meta-Crafting: Active vs. Removed Omens (Patch 1.0.1)</h3>
+        <div class="callout callout-tip" style="margin-top:0;">
+          <div class="callout-title">Memory Trick &amp; Beginner Tip</div>
+          <p>
+            <strong>Sinistral = Left = PREFIXES</strong> &nbsp;|&nbsp; <strong>Dextral = Right = SUFFIXES</strong>. Right-click an Omen in your inventory to activate its red border for your next compatible orb click. <em>Newer players: sell rare Tier 3 drops (Omens, Perfect Orbs, Ancient Bones, <span class="poe-term cat-currency" data-tooltip="hinekoras-lock" tabindex="0" role="button">Hinekora's Lock</span>) on <span class="poe-term cat-mechanic" data-tooltip="ange-merchant-tab" tabindex="0" role="button">Ange's Currency Exchange</span> to buy guaranteed upgrades!</em>
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="pill-group" id="omens-filters" role="group" aria-label="Filter Ritual and Abyss Omens">
+            <button type="button" class="filter-pill active" data-omen-filter="all">All Omens (17)</button>
+            <button type="button" class="filter-pill" data-omen-filter="active">Active in 1.0.1 (14)</button>
+            <button type="button" class="filter-pill" data-omen-filter="ritual">Ritual Active (10)</button>
+            <button type="button" class="filter-pill" data-omen-filter="abyss">Abyss Active (4)</button>
+            <button type="button" class="filter-pill" data-omen-filter="removed">Removed Traps (3)</button>
+          </div>
+          <input type="search" class="local-search" id="omens-search" placeholder="Search omen (Whittling, Light, Homogenising)..." aria-label="Search Omens table">
+        </div>
+
+        <div class="table-scroll" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Omen Name</th>
+                <th>Patch</th>
+                <th>Compatible Action &amp; Exact Effect</th>
+              </tr>
+            </thead>
+            <tbody id="omens-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- 5 Budget Stop-Loss Guardrails -->
+        <h3 class="subsection-title">5 Budget Stop-Loss Guardrails (When to Stop Crafting!)</h3>
+        <div class="guardrails-grid">
+          <div class="guardrail-card">
+            <div class="guardrail-num">Guardrail #1</div>
+            <h4 class="guardrail-title">The 2-Good-Mod Rule</h4>
+            <p style="font-size:13px; margin:0;">Only Regal or Lesser/Normal Essence a Magic base that already has 1–2 strong matching mods. If the 3rd mod bricks it, <strong>stop immediately</strong>!</p>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-num">Guardrail #2</div>
+            <h4 class="guardrail-title">The 3-Good-Mod Rule</h4>
+            <p style="font-size:13px; margin:0;">Only Exalt, Chaos, or Desecrate Rares with <strong>3+ genuinely matching mods</strong> on a good base (or a T1 Fractured anchor).</p>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-num">Guardrail #3</div>
+            <h4 class="guardrail-title">Check <span class="mono">'/'</span> Market First</h4>
+            <p style="font-size:13px; margin:0;">Buying a finished mid-tier upgrade from another player's Merchant's Tab is almost always <strong>3×–5× cheaper</strong> than self-crafting early on.</p>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-num">Guardrail #4</div>
+            <h4 class="guardrail-title">Liquidate Rare Mats Early</h4>
+            <p style="font-size:13px; margin:0;">Sell Perfect Orbs, Omens, Ancient Bones, Fracturing Orbs, and <span class="poe-term cat-currency" data-tooltip="hinekoras-lock" tabindex="0" role="button">Hinekora's Lock</span> via Ange's Currency Exchange to buy guaranteed power.</p>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-num">Guardrail #5</div>
+            <h4 class="guardrail-title">Never Wipe Your Own Work</h4>
+            <p style="font-size:13px; margin:0;">Always follow the exact 4-phase Golden Crafting Order below: <strong>Runeforge → Quality/Infuse → Affixes → Lock</strong>!</p>
+          </div>
+        </div>
+
+        <!-- Interactive Golden Crafting Order Checklist -->
+        <div class="checklist-wrap">
+          <div class="checklist-head">
+            <div>
+              <h3 style="margin:0; font-size:1.12rem;">Interactive Golden Endgame Crafting Order Checklist</h3>
+              <span style="font-size:12.5px; color:var(--text-secondary);">Check off each step as you craft — saved locally in your browser!</span>
+            </div>
+            <div class="checklist-progress-wrap">
+              <span class="checklist-progress-text" id="bases-checklist-progress">0 / 6 Completed</span>
+              <button type="button" class="reset-btn" id="bases-checklist-reset">Reset Checklist</button>
+            </div>
+          </div>
+          <div class="checklist-items" id="bases-checklist-items"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 7: TOP 10 BEGINNER MISTAKES ==================== -->
+      <section class="guide-section" id="sec-mistakes">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">07</span>Top 10 Beginner Mistakes &amp; PoE1 Traps</h2>
+          <span class="section-subtitle">Interactive Myth / Trap vs. Patch 1.0.1 Reality</span>
+        </div>
+
+        <p>
+          Unlearn these 10 PoE1 and Early Access habits right away — avoiding them saves beginners hundreds of Exalts and hours of wasted sorting:
+        </p>
+
+        <div class="myths-grid" id="bases-mistakes-grid"></div>
+      </section>
+
+      <!-- ==================== SECTION 8: LOOT FILTERS & 5 HOTKEYS ==================== -->
+      <section class="guide-section" id="sec-filters">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">08</span>Loot Filter Setup &amp; 5 Essential In-Game Hotkeys</h2>
+          <span class="section-subtitle">FilterBlade / NeverSink Cloud Sync (PC, PS5 &amp; Xbox)</span>
+        </div>
+
+        <p>
+          A good <span class="poe-term cat-mechanic" data-tooltip="filterblade-neversink" tabindex="0" role="button">Loot Filter</span> solves <strong>80% of drop triage automatically</strong> — highlighting <span class="inline-code">(Tier 2–5)</span> drops, Exceptional whites, <span class="mono">ilvl 81–82+</span> bases, Salvage fodder, and valuable Omens/Orbs with color borders, minimap icons, and audio chimes.
+        </p>
+
+        <h3 class="subsection-title">4-Step Cloud-Synced Setup (Zero Manual File Editing!)</h3>
+        <div class="two-col-grid" style="margin-bottom:14px;">
+          <div class="info-card">
+            <h4>Step 1: Subscribe or Sync Online</h4>
+            <p style="margin-bottom:0; font-size:13.5px;">
+              <strong>Fastest (1-Click):</strong> Log into <strong>pathofexile.com → Item Filters</strong>, search <strong><span class="mono">NeverSink#3349</span></strong> (PoE2), and click <strong>Follow</strong>.<br>
+              <strong>Customizable:</strong> Visit <strong>FilterBlade.xyz</strong>, switch to <strong>Path of Exile 2</strong>, sign in with your PC/PS5/Xbox-linked account, and click <strong>Save &amp; Sync to Account</strong>.
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>Steps 2–4: Enable &amp; Stay Auto-Updated</h4>
+            <p style="margin-bottom:0; font-size:13.5px;">
+              Open <strong>Options → Game → Guidance → Item Filter</strong> in-game, pick your synced filter, and click <strong>Save</strong>. Cloud-followed filters automatically pull live Patch 1.0.1 economy updates on PC, PS5, and Xbox!
+            </p>
+          </div>
+        </div>
+
+        <div class="strictness-track">
+          <div class="strictness-step">
+            <div style="font-family:var(--font-mono); font-size:11px; color:#6ee0a8; text-transform:uppercase;">Campaign (Acts 1–6)</div>
+            <div style="font-family:var(--font-display); font-size:14.5px; color:var(--gold-bright); font-weight:700; margin:3px 0;">Regular / Semi-Strict</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">Shows leveling upgrades, Salvage socket/quality fodder, flasks, charms, and starter crafting bases.</div>
+          </div>
+          <div class="strictness-step">
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); text-transform:uppercase;">Early-to-Mid Maps</div>
+            <div style="font-family:var(--font-display); font-size:14.5px; color:var(--gold-bright); font-weight:700; margin:3px 0;">Strict</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">Hides low clutter while highlighting Tiered rares, high-ilvl bases, Exceptional whites, and crafting currencies.</div>
+          </div>
+          <div class="strictness-step">
+            <div style="font-family:var(--font-mono); font-size:11px; color:#dfc3ff; text-transform:uppercase;">Juiced Endgame Maps</div>
+            <div style="font-family:var(--font-display); font-size:14.5px; color:var(--gold-bright); font-weight:700; margin:3px 0;">Very / Uber Strict</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">Cuts screen noise so you only click elite ilvl 81–82+ / Exceptional bases, Tier 4–5 rares, and big currency drops.</div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">5 Muscle-Memory Shortcuts Every Player Needs</h3>
+        <div class="hotkey-grid">
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">Ctrl + Left-Click</span>
+            <h4 style="font-size:0.98rem; margin:0 0 6px;"><span class="poe-term cat-mechanic" data-tooltip="mass-identify" tabindex="0" role="button">Free Instant Mass-ID</span></h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Click <strong>The Hooded One</strong> (Campaign) or <strong>Doryani</strong> (Endgame/Hideout) to identify your entire inventory in 1 click for 0 Gold!</p>
+          </div>
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">Hold Alt / R3</span>
+            <h4 style="font-size:0.98rem; margin:0 0 6px;">Advanced Tooltip View</h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Inspect exact <span class="mono">ilvl</span>, <span class="mono">[P]</span>/<span class="mono">[S]</span> slots, open affixes, <span class="mono">T1</span> tier badges, roll brackets, and grey Modifier Tags.</p>
+          </div>
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">Press /</span>
+            <h4 style="font-size:0.98rem; margin:0 0 6px;"><span class="poe-term cat-mechanic" data-tooltip="the-market-hotkey" tabindex="0" role="button">The Market Browser</span></h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Price-check any drop in seconds or click <strong>"Secure Item"</strong> to teleport straight to a seller's hideout and buy instantly.</p>
+          </div>
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">Ctrl + Alt + Click Ange</span>
+            <h4 style="font-size:0.98rem; margin:0 0 6px;"><span class="poe-term cat-mechanic" data-tooltip="ange-merchant-tab" tabindex="0" role="button">Ange Async Trade</span></h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Manage <strong>Merchant's Tabs</strong> (offline sales, <strong>0 Gold seller fee</strong>) + instant automated <strong>Currency Exchange</strong> for all stackables.</p>
+          </div>
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">poe2db.tw</span>
+            <h4 style="font-size:0.98rem; margin:0 0 6px;">Pre-Craft Lookup</h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Double-check exact Prefix/Suffix slots, <span class="mono">ilvl</span> ceilings, and Essence/Lich pools before committing expensive currency.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 9: FLAGGED EDGE CASES ==================== -->
+      <section class="guide-section" id="sec-edge-cases">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">09</span>Explicitly Flagged Patch 1.0.1 Edge Cases</h2>
+          <span class="section-subtitle">Verify In-Game or on poe2db.tw Before Mirror Crafts</span>
+        </div>
+
+        <p>
+          To keep this guide 100% transparent and free of guesswork under <strong>Patch 1.0.1</strong>, double-check these narrow league-scoped or per-base edge cases directly in the live client before big crafts:
+        </p>
+
+        <div class="edge-cases-grid" id="bases-edge-cases-grid"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div>
+          <strong>Path of Exile 2 Item &amp; Crafting Bases Guide</strong> · Verified Baseline: <strong>Patch 1.0.1</strong> (Dec 23, 2026) · Companion to <a href="index.html">PoE2 Quality Guide</a>
+        </div>
+        <div>
+          100% Standalone Local Webapp (<span class="mono">file://</span> &amp; <span class="mono">http://</span> ready) · Verified via <span class="mono">poe2db.tw</span>, <span class="mono">poe2wiki.net</span> &amp; official notes.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== FLOATING POE2 TOOLTIP CONTAINER ==================== -->
+  <div class="poe-tooltip" id="poe-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- ==================== TOOLTIP CODEX MODAL ==================== -->
+  <div class="codex-modal" id="codex-modal" role="dialog" aria-modal="true" aria-labelledby="codex-modal-title">
+    <div class="codex-dialog">
+      <div class="codex-header">
+        <div>
+          <h2 id="codex-modal-title">PoE2 Items, Bases &amp; Crafting Tooltip Codex</h2>
+          <span style="font-size:12px; color:var(--text-secondary);">Browse and search all verified Patch 1.0.1 beginner-to-endgame PoE2 cards</span>
+        </div>
+        <button type="button" class="codex-close" id="codex-close-btn" aria-label="Close Codex">&times;</button>
+      </div>
+      <div class="codex-toolbar">
+        <input type="search" class="codex-search" id="codex-search" placeholder="Search base type, orb, omen, bench, lock tag, or mechanic..." aria-label="Search Tooltip Codex">
+        <div class="pill-group" id="codex-cat-filters">
+          <button type="button" class="filter-pill active" data-codex-cat="all">All</button>
+          <button type="button" class="filter-pill" data-codex-cat="currency">Orbs, Essences &amp; Omens</button>
+          <button type="button" class="filter-pill" data-codex-cat="rare-magic">Bases &amp; Affixes</button>
+          <button type="button" class="filter-pill" data-codex-cat="mechanic">Systems, Benches &amp; Tools</button>
+          <button type="button" class="filter-pill" data-codex-cat="corrupted">Corrupted &amp; Removed</button>
+          <button type="button" class="filter-pill" data-codex-cat="special">Fractured, Sanctified &amp; Traps</button>
+          <button type="button" class="filter-pill" data-codex-cat="gem">Caster &amp; Skills</button>
+        </div>
+      </div>
+      <div class="codex-grid" id="codex-grid"></div>
+    </div>
+  </div>
+
+  <!-- Standard non-module scripts for zero-CORS file:// compatibility -->
+  <script src="bases-data.js"></script>
+  <script src="bases-app.js"></script>
+</body>
+</html>

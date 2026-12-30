@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Path of Exile 2 — Complete Guide to Quality (Patch 1.0.1)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='%23131720' stroke='%23c8a45c' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='36' fill='%23e6c982'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Table of Contents" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="#top" class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">Q</div>
+        <div class="brand-text">
+          <span class="brand-title">PoE2 Quality Guide</span>
+          <span class="brand-sub">Conquerors of Wraeclast · 1.0.1</span>
+        </div>
+      </a>
+
+      <nav class="page-nav" aria-label="Guide Pages">
+        <a href="index.html" class="page-nav-link active" aria-current="page">Quality Guide</a>
+        <a href="crafting-bases.html" class="page-nav-link">Item &amp; Base Guide</a>
+      </nav>
+
+      <div class="search-wrapper" id="search-wrapper">
+        <div class="search-input-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="global-search" placeholder="Search items, catalysts, myths, calculators, sections..." autocomplete="off" aria-label="Search PoE2 Quality Guide">
+          <span class="search-kbd" id="search-kbd">/</span>
+          <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="search-results-dropdown" id="search-results" role="listbox" aria-label="Search Results"></div>
+      </div>
+
+      <div class="header-actions">
+        <span class="patch-pill" title="Verified against Path of Exile 2 Patch 1.0.1 (Dec 23, 2026)">
+          <span class="patch-dot"></span>
+          Patch 1.0.1
+        </span>
+        <button type="button" class="codex-btn" id="open-codex-btn" title="Browse all PoE2 Item & Mechanic Tooltips">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="codex-label">Tooltip Codex</span>
+          <span class="codex-count" id="codex-count">86</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- ==================== MAIN SHELL ==================== -->
+  <div class="app-shell" id="top">
+    <!-- Left Sidebar TOC -->
+    <aside class="sidebar-toc" id="sidebar-toc" aria-label="Table of Contents">
+      <div class="toc-header">
+        <h2 class="toc-title">Compendium Index</h2>
+        <button type="button" class="toc-close-btn" id="toc-close-btn" aria-label="Close Table of Contents">&times;</button>
+      </div>
+      <nav class="sidebar-page-nav" aria-label="Switch Companion Guide">
+        <a href="index.html" class="sidebar-page-link active" aria-current="page">Quality Guide</a>
+        <a href="crafting-bases.html" class="sidebar-page-link">Item &amp; Base Guide</a>
+      </nav>
+      <nav>
+        <ul class="toc-list" id="toc-list">
+          <li><a href="#sec-matrix" class="toc-link active"><span class="toc-num">01</span>Master Matrix (Can / Cannot)</a></li>
+          <li><a href="#sec-tiers" class="toc-link"><span class="toc-num">02</span>Six Quality Ceiling Tiers</a></li>
+          <li><a href="#sec-calculators" class="toc-link"><span class="toc-num">FX</span>Calculators Hub (5 Tools)</a></li>
+          <li><a href="#sec-equipment" class="toc-link"><span class="toc-num">03</span>Equipment &amp; Gear Quality</a></li>
+          <li><a href="#sec-jewellery" class="toc-link"><span class="toc-num">04</span>Jewellery, Jewels &amp; Catalysts</a></li>
+          <li><a href="#sec-flasks" class="toc-link"><span class="toc-num">05</span>Flasks &amp; Charms</a></li>
+          <li><a href="#sec-gems" class="toc-link"><span class="toc-num">06</span>Gems &amp; Skills Quality</a></li>
+          <li><a href="#sec-crafting" class="toc-link"><span class="toc-num">07</span>Crafting, Infusers &amp; Salvage</a></li>
+          <li><a href="#sec-myths" class="toc-link"><span class="toc-num">08</span>Myths &amp; Patch History</a></li>
+          <li><a href="#sec-edge-cases" class="toc-link"><span class="toc-num">09</span>Flagged Edge Cases</a></li>
+        </ul>
+      </nav>
+      <div class="toc-footer-tip">
+        <strong>Interactive Tooltips:</strong> Hover or focus any dotted term to inspect its in-game PoE2 card. <strong>Click or tap</strong> to pin it open; press <span class="inline-code">Esc</span> to close.
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="main-content">
+      <nav class="mobile-page-nav" aria-label="Guide Pages">
+        <a href="index.html" class="mobile-page-link active" aria-current="page">Quality Guide</a>
+        <a href="crafting-bases.html" class="mobile-page-link">Item &amp; Base Guide</a>
+      </nav>
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-eyebrow">
+          <span>Verified Patch Baseline: Path of Exile 2 Patch 1.0.1</span>
+          <span>·</span>
+          <span>December 23, 2026</span>
+        </div>
+        <h1 class="hero-title">The Complete Guide to Quality in Path of Exile 2</h1>
+        <p class="hero-lead">
+          Every quality currency, cap tier, multiplicative formula, Catalyst family, crafting hazard, and Salvage Bench rule — cross-checked against <strong>poe2db.tw</strong>, <strong>poe2wiki.net</strong>, and official Patch <strong>0.1.0 → 1.0.1</strong> notes (following 1.0.0 Full Release — <em>Conquerors of Wraeclast</em>). Hover or click highlighted PoE2 terms anywhere on this page for authentic item frames.
+        </p>
+
+        <div class="hero-stats-grid">
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">50% Cap</div>
+            <div class="hero-stat-label">Patch 1.0.0 item quality hard cap (up from 40%; external skill Q uncapped)</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">13 × 2</div>
+            <div class="hero-stat-label">Catalyst families (Standard Rings/Amulets + Refined Jewels, incl. Necrotic)</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">+5% / GCP</div>
+            <div class="hero-stat-label">4 Gemcutter's Prisms = 20% Skill Gem quality (Supports have none)</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">1% MORE</div>
+            <div class="hero-stat-label">Local multiplicative scaling on Martial Phys, Armour Defences, &amp; Flasks</div>
+          </div>
+        </div>
+
+        <div class="hero-quick-links">
+          <a href="#sec-calculators" class="hero-btn">Open 5 Interactive Calculators</a>
+          <a href="#sec-crafting" class="hero-btn secondary">Golden Crafting Checklist</a>
+          <a href="#sec-myths" class="hero-btn secondary">12 PoE1 Myths &amp; Traps</a>
+          <button type="button" class="hero-btn secondary" id="hero-open-codex">Browse Item Tooltip Codex</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 1: MASTER MATRIX ==================== -->
+      <section class="guide-section" id="sec-matrix">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">01</span>Master Matrix: What Can &amp; Cannot Have Quality</h2>
+          <span class="section-subtitle">Interactive Filterable Reference</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="pill-group" id="matrix-filters" role="group" aria-label="Filter Master Matrix">
+            <button type="button" class="filter-pill active" data-filter="all">All (18)</button>
+            <button type="button" class="filter-pill" data-filter="can">Can Have Quality</button>
+            <button type="button" class="filter-pill" data-filter="cannot">Cannot Have Quality</button>
+            <button type="button" class="filter-pill" data-filter="gear">Gear</button>
+            <button type="button" class="filter-pill" data-filter="jewellery">Jewellery &amp; Jewels</button>
+            <button type="button" class="filter-pill" data-filter="flasks">Flasks &amp; Charms</button>
+            <button type="button" class="filter-pill" data-filter="gems">Gems</button>
+            <button type="button" class="filter-pill" data-filter="endgame">Endgame</button>
+          </div>
+          <input type="search" class="local-search" id="matrix-search" placeholder="Filter (e.g. Focus, Quiver, Waystone)..." aria-label="Filter master matrix rows">
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" id="matrix-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Category</th>
+                <th>Item Classes</th>
+                <th>Primary Currency</th>
+                <th>Effect per 1% Q / Why Not</th>
+                <th>Std Cap</th>
+                <th>Max Reachable</th>
+                <th>Salvage Output</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: 6-TIER QUALITY CEILING ==================== -->
+      <section class="guide-section" id="sec-tiers">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">02</span>The Six Quality Ceiling Tiers in PoE2</h2>
+          <span class="section-subtitle">Click any tier to inspect rules &amp; items</span>
+        </div>
+
+        <p>
+          PoE2's quality caps depend on <strong>which system</strong> adds the quality — misunderstanding these six tiers is the #1 source of crafting mistakes since Patch 1.0.0.
+        </p>
+
+        <div class="tiers-grid" id="tiers-grid"></div>
+        <div class="tier-detail-panel" id="tier-detail-panel"></div>
+      </section>
+
+      <!-- ==================== INTERACTIVE CALCULATORS HUB ==================== -->
+      <section class="guide-section calc-hub" id="sec-calculators">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">FX</span>Interactive Quality Calculators Hub</h2>
+          <span class="section-subtitle">5 Live Patch 1.0.1 Math &amp; Breakpoint Tools</span>
+        </div>
+
+        <div class="calc-tabs" id="calc-tabs" role="tablist">
+          <button type="button" class="calc-tab-btn active" role="tab" aria-selected="true" data-calc="gear">1. Weapon / Armour (More vs PoE1)</button>
+          <button type="button" class="calc-tab-btn" role="tab" aria-selected="false" data-calc="catalyst">2. Catalyst &amp; Breakpoints</button>
+          <button type="button" class="calc-tab-btn" role="tab" aria-selected="false" data-calc="charm">3. Charm 0.1s Truncation</button>
+          <button type="button" class="calc-tab-btn" role="tab" aria-selected="false" data-calc="gem">4. Skill Gem Stacker</button>
+          <button type="button" class="calc-tab-btn" role="tab" aria-selected="false" data-calc="salvage">5. Salvage Bench Yield</button>
+        </div>
+
+        <!-- TAB 1: Weapon / Armour Calculator -->
+        <div class="calc-pane active" id="calc-pane-gear" role="tabpanel">
+          <div class="calc-grid">
+            <div class="calc-controls-card">
+              <div class="form-group">
+                <div class="form-label-row">
+                  <span>Equipment Type</span>
+                  <div class="pill-group" id="c1-mode-group">
+                    <button type="button" class="preset-btn active" data-c1-mode="weapon">Martial Weapon (Phys)</button>
+                    <button type="button" class="preset-btn" data-c1-mode="armour">Armour / Focus / Runic Ward</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c1-base" id="c1-base-label">Base Physical Damage</label>
+                  <span class="form-label-val" id="c1-base-readout">120</span>
+                </div>
+                <input type="number" id="c1-base" class="calc-input" value="120" min="0" max="10000" step="1">
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c1-flat" id="c1-flat-label">Local Flat Added Physical Damage</label>
+                  <span class="form-label-val" id="c1-flat-readout">+45</span>
+                </div>
+                <input type="number" id="c1-flat" class="calc-input" value="45" min="0" max="10000" step="1">
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c1-inc">Total Local % Increased (Prefixes + <span class="poe-term cat-currency" data-tooltip="iron-rune" tabindex="0" role="button">Iron Runes</span>)</label>
+                  <span class="form-label-val" id="c1-inc-readout">160%</span>
+                </div>
+                <input type="range" id="c1-inc" class="calc-slider" min="0" max="400" value="160">
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-c1-inc="0">0% (White)</button>
+                  <button type="button" class="preset-btn" data-c1-inc="100">100%</button>
+                  <button type="button" class="preset-btn" data-c1-inc="160">160% (T1+Runes)</button>
+                  <button type="button" class="preset-btn" data-c1-inc="240">240% (Mirror)</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c1-qual">Item Quality %</label>
+                  <span class="form-label-val" id="c1-qual-readout">20%</span>
+                </div>
+                <input type="range" id="c1-qual" class="calc-slider" min="0" max="50" value="20">
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-c1-qual="0">0%</button>
+                  <button type="button" class="preset-btn" data-c1-qual="20">20% Std</button>
+                  <button type="button" class="preset-btn" data-c1-qual="30">30% Exceptional/Infuser</button>
+                  <button type="button" class="preset-btn" data-c1-qual="40">40% Serle's</button>
+                  <button type="button" class="preset-btn" data-c1-qual="50">50% Infused Serle's</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kpi-grid">
+                <div class="kpi-box primary">
+                  <div class="kpi-label">PoE2 Local MORE</div>
+                  <div class="kpi-value" id="c1-poe2-val">514.8</div>
+                  <div class="kpi-sub" id="c1-poe2-sub">1.20× over 429.0</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Old PoE1 Additive</div>
+                  <div class="kpi-value" id="c1-poe1-val">462.0</div>
+                  <div class="kpi-sub" id="c1-poe1-sub">280% total inc.</div>
+                </div>
+                <div class="kpi-box gem">
+                  <div class="kpi-label">PoE2 Advantage</div>
+                  <div class="kpi-value" id="c1-diff-val">+52.8</div>
+                  <div class="kpi-sub" id="c1-diff-pct">+11.4% higher</div>
+                </div>
+              </div>
+
+              <div class="bar-compare">
+                <div>
+                  <div class="bar-row-label"><span>PoE2 Multiplicative (Local More)</span><span class="mono" id="c1-bar-poe2-txt">514.8</span></div>
+                  <div class="bar-track"><div class="bar-fill-poe2" id="c1-bar-poe2" style="width:100%"></div></div>
+                </div>
+                <div>
+                  <div class="bar-row-label"><span>Pre-3.25 PoE1 Additive (Local Increased)</span><span class="mono" id="c1-bar-poe1-txt">462.0</span></div>
+                  <div class="bar-track"><div class="bar-fill-poe1" id="c1-bar-poe1" style="width:90%"></div></div>
+                </div>
+              </div>
+
+              <div class="formula-box" id="c1-formula-live"></div>
+              <div id="c1-note-box" class="callout callout-note" style="margin-bottom:0;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Catalyst & Breakpoint Calculator -->
+        <div class="calc-pane" id="calc-pane-catalyst" role="tabpanel">
+          <div class="calc-grid">
+            <div class="calc-controls-card">
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c2-base">Base Modifier Value (before Catalysts)</label>
+                  <span class="form-label-val" id="c2-base-readout">+3</span>
+                </div>
+                <input type="number" id="c2-base" class="calc-input" value="3" min="1" max="5000" step="1">
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-c2-base="3">+3 Spell/Minion Skills</button>
+                  <button type="button" class="preset-btn" data-c2-base="60">+60 Max Life</button>
+                  <button type="button" class="preset-btn" data-c2-base="100">+100 All Attr</button>
+                  <button type="button" class="preset-btn" data-c2-base="35">+35% Res</button>
+                  <button type="button" class="preset-btn" data-c2-base="2">+2 Skills</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c2-qual">Catalyst Quality %</label>
+                  <span class="form-label-val" id="c2-qual-readout">34%</span>
+                </div>
+                <input type="range" id="c2-qual" class="calc-slider" min="0" max="75" value="34">
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-c2-qual="20">20% Std</button>
+                  <button type="button" class="preset-btn" data-c2-qual="30">30% Unique+Inf</button>
+                  <button type="button" class="preset-btn" data-c2-qual="34">34% (+3→+4)</button>
+                  <button type="button" class="preset-btn" data-c2-qual="40">40% Breach/Ess</button>
+                  <button type="button" class="preset-btn" data-c2-qual="45">45% Ref Breach</button>
+                  <button type="button" class="preset-btn" data-c2-qual="50">50% Hard Cap</button>
+                  <button type="button" class="preset-btn" data-c2-qual="70">70% Breach*</button>
+                  <button type="button" class="preset-btn" data-c2-qual="75">75% Ref*</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="toggle-row">
+                  <span class="toggle-row-left">
+                    <input type="checkbox" id="c2-ing-toggle">
+                    <span>Equipped <span class="poe-term cat-unique" data-tooltip="ingenuity" tabindex="0" role="button">Ingenuity</span> Belt (Rings only: 20–30%)</span>
+                  </span>
+                  <span class="form-label-val" id="c2-ing-readout">+25%</span>
+                </label>
+                <input type="range" id="c2-ing-pct" class="calc-slider" min="20" max="30" value="25" disabled>
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kpi-grid">
+                <div class="kpi-box primary">
+                  <div class="kpi-label">PoE2 Floored Value</div>
+                  <div class="kpi-value" id="c2-floored">+4</div>
+                  <div class="kpi-sub" id="c2-gain-sub">+1 gained from quality</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Raw Unfloored</div>
+                  <div class="kpi-value" id="c2-raw">4.02</div>
+                  <div class="kpi-sub">Always truncated down</div>
+                </div>
+                <div class="kpi-box gem">
+                  <div class="kpi-label">Next Integer Breakpoint</div>
+                  <div class="kpi-value" id="c2-next-bp">67%</div>
+                  <div class="kpi-sub" id="c2-next-sub">For +5 (+33% more Q)</div>
+                </div>
+              </div>
+
+              <div id="c2-ing-result" class="callout callout-tip" style="display:none;"></div>
+              <div class="formula-box" id="c2-formula-live"></div>
+              <div id="c2-cap-warning" class="callout callout-warning" style="display:none; margin-bottom:0;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Charm 0.1s Truncation Checker -->
+        <div class="calc-pane" id="calc-pane-charm" role="tabpanel">
+          <div class="calc-grid">
+            <div class="calc-controls-card">
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c3-base">Charm Base Duration (seconds)</label>
+                  <span class="form-label-val" id="c3-base-readout">4.0s</span>
+                </div>
+                <input type="number" id="c3-base" class="calc-input" value="4.0" min="0.5" max="30" step="0.1">
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-c3-base="3.0">3.0s (Beira's / Trap)</button>
+                  <button type="button" class="preset-btn" data-c3-base="4.0">4.0s (Topaz / Common)</button>
+                  <button type="button" class="preset-btn" data-c3-base="4.5">4.5s (Valako's)</button>
+                  <button type="button" class="preset-btn" data-c3-base="10.0">10.0s (Rite Min)</button>
+                  <button type="button" class="preset-btn" data-c3-base="20.0">20.0s (Rite Max)</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="toggle-row">
+                  <span class="toggle-row-left">
+                    <input type="checkbox" id="c3-bijou-toggle">
+                    <span>Equip <span class="poe-term cat-unique" data-tooltip="bijouborne" tabindex="0" role="button">Bijouborne</span> Belt (Reduced Duration)</span>
+                  </span>
+                  <span class="form-label-val" id="c3-bijou-readout">-50%</span>
+                </label>
+                <input type="range" id="c3-bijou-val" class="calc-slider" min="10" max="50" value="50" disabled>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c3-other">Other % Increased/Reduced Charm Duration</label>
+                  <span class="form-label-val" id="c3-other-readout">0%</span>
+                </div>
+                <input type="range" id="c3-other" class="calc-slider" min="-40" max="100" value="0">
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kpi-grid">
+                <div class="kpi-box">
+                  <div class="kpi-label">0% Quality</div>
+                  <div class="kpi-value" id="c3-q0">4.0s</div>
+                  <div class="kpi-sub" id="c3-q0-raw">Raw: 4.00s</div>
+                </div>
+                <div class="kpi-box primary">
+                  <div class="kpi-label">20% Drop Cap</div>
+                  <div class="kpi-value" id="c3-q20">4.8s</div>
+                  <div class="kpi-sub" id="c3-q20-raw">Raw: 4.80s</div>
+                </div>
+                <div class="kpi-box gem" id="c3-q23-box">
+                  <div class="kpi-label">23% Vaal Orb</div>
+                  <div class="kpi-value" id="c3-q23">4.9s</div>
+                  <div class="kpi-sub" id="c3-q23-raw">Raw: 4.92s</div>
+                </div>
+              </div>
+
+              <div id="c3-verdict" class="callout callout-tip"></div>
+              <div id="c3-bijou-warning" class="callout callout-danger" style="display:none; margin-bottom:0;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Skill Gem Quality Stacker -->
+        <div class="calc-pane" id="calc-pane-gem" role="tabpanel">
+          <div class="calc-grid">
+            <div class="calc-controls-card">
+              <div class="form-group">
+                <div class="form-label-row"><span>Base Gem Quality (GCP / Vaal)</span></div>
+                <div class="pill-group" id="c4-base-group">
+                  <button type="button" class="preset-btn" data-c4-base="0">0%</button>
+                  <button type="button" class="preset-btn" data-c4-base="20">20% (4 GCPs)</button>
+                  <button type="button" class="preset-btn active" data-c4-base="23">23% (Vaal Corrupted)</button>
+                  <button type="button" class="preset-btn" data-c4-base="30">30% (Infused Caster Skill)</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row"><span>Ascendancy (Mutually Exclusive)</span></div>
+                <div class="radio-stack">
+                  <label class="toggle-row">
+                    <span class="toggle-row-left"><input type="radio" name="c4-asc" value="none"><span>None</span></span>
+                    <span class="mono">+0%</span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-row-left"><input type="radio" name="c4-asc" value="gemling" checked><span><span class="poe-term cat-gem" data-tooltip="gemling-legionnaire" tabindex="0" role="button">Gemling Legionnaire</span> (3× Minor Nodes + Thaumaturgy)</span></span>
+                    <span class="mono">+6%</span>
+                  </label>
+                  <div class="toggle-row">
+                    <label class="toggle-row-left" style="cursor:pointer;"><input type="radio" name="c4-asc" value="monk"><span>Monk: <span class="poe-term cat-gem" data-tooltip="way-of-the-stonefist" tabindex="0" role="button">Fists of Stone</span></span></label>
+                    <select id="c4-monk-val" class="mini-select" aria-label="Fists of Stone roll">
+                      <option value="10">+10%</option>
+                      <option value="11">+11%</option>
+                      <option value="12" selected>+12%</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row"><span>External Gear, Anoint &amp; Support Sources</span></div>
+                <div class="check-stack">
+                  <label class="toggle-row">
+                    <span class="toggle-row-left"><input type="checkbox" id="c4-paragon" checked><span><span class="poe-term cat-mechanic" data-tooltip="paragon" tabindex="0" role="button">Paragon</span> Amulet Anoint</span></span>
+                    <span class="mono">+5%</span>
+                  </label>
+                  <div class="toggle-row">
+                    <label class="toggle-row-left" style="cursor:pointer;"><input type="checkbox" id="c4-kurgal" checked><span><span class="poe-term cat-rare" data-tooltip="of-kurgal" tabindex="0" role="button">of Kurgal</span> Desecrated Amulet Suffix</span></label>
+                    <select id="c4-kurgal-val" class="mini-select" aria-label="of Kurgal roll">
+                      <option value="3">+3%</option>
+                      <option value="4">+4%</option>
+                      <option value="5" selected>+5%</option>
+                    </select>
+                  </div>
+                  <div class="toggle-row">
+                    <label class="toggle-row-left" style="cursor:pointer;"><input type="checkbox" id="c4-loreweave" checked><span><span class="poe-term cat-unique" data-tooltip="loreweave" tabindex="0" role="button">Loreweave</span> Body Armour</span></label>
+                    <select id="c4-loreweave-val" class="mini-select" aria-label="Loreweave roll">
+                      <option value="2">+2%</option>
+                      <option value="3">+3%</option>
+                      <option value="4">+4%</option>
+                      <option value="5" selected>+5% (Std Max)</option>
+                      <option value="6">+6% (Ventor's*)</option>
+                      <option value="7">+7% (Ventor's*)</option>
+                    </select>
+                  </div>
+                  <label class="toggle-row">
+                    <span class="toggle-row-left"><input type="checkbox" id="c4-fox" checked><span><span class="poe-term cat-unique" data-tooltip="fox-idol" tabindex="0" role="button">Fox Idol</span> (Body Armour Bonded)</span></span>
+                    <span class="mono">+5%</span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-row-left"><input type="checkbox" id="c4-dialla" checked><span><span class="poe-term cat-unique" data-tooltip="diallas-desire" tabindex="0" role="button">Dialla's Desire</span> Lineage Support</span></span>
+                    <span class="mono">+5%</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-card">
+              <div class="result-kpi-grid">
+                <div class="kpi-box gem">
+                  <div class="kpi-label">Total Effective Skill Q</div>
+                  <div class="kpi-value" id="c4-total-q">54%</div>
+                  <div class="kpi-sub" id="c4-breakdown">23% base + 31% external</div>
+                </div>
+                <div class="kpi-box primary">
+                  <div class="kpi-label">Quality Multiplier</div>
+                  <div class="kpi-value" id="c4-mult">2.70×</div>
+                  <div class="kpi-sub">vs standard 20% gem</div>
+                </div>
+              </div>
+
+              <div id="c4-thaum-badge" class="callout callout-tip" style="margin-top:0;"></div>
+
+              <h4 style="font-size:0.95rem; margin:12px 0 8px;">Live Integer &amp; Scaling Breakpoints</h4>
+              <div class="breakpoint-list" id="c4-breakpoints"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Salvage Bench Yield Calculator -->
+        <div class="calc-pane" id="calc-pane-salvage" role="tabpanel">
+          <div class="calc-grid">
+            <div class="calc-controls-card">
+              <div class="form-group">
+                <div class="form-label-row"><label for="c5-type">Item Category</label></div>
+                <select id="c5-type" class="calc-select">
+                  <option value="martial">Martial Weapon (incl. Druid Talisman)</option>
+                  <option value="armour">Armour / Shield / Buckler / Focus</option>
+                  <option value="caster">Caster Weapon (Wand / Staff / Sceptre)</option>
+                  <option value="flask">Life / Mana Flask (Patch 0.1.1+)</option>
+                  <option value="charm">Charm (Patch 0.1.1+)</option>
+                  <option value="jewellery">Catalyzed Ring / Amulet (Patch 0.5.0+)</option>
+                  <option value="gem">Skill / Spirit / Meta Gem</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="c5-qual">Item Quality %</label>
+                  <span class="form-label-val" id="c5-qual-readout">12%</span>
+                </div>
+                <input type="range" id="c5-qual" class="calc-slider" min="0" max="50" value="12">
+                <div class="preset-row">
+                  <button type="button" class="preset-btn" data-c5-qual="5">5%</button>
+                  <button type="button" class="preset-btn" data-c5-qual="12">12%</button>
+                  <button type="button" class="preset-btn" data-c5-qual="15">15%</button>
+                  <button type="button" class="preset-btn" data-c5-qual="20">20%</button>
+                  <button type="button" class="preset-btn" data-c5-qual="30">30%</button>
+                  <button type="button" class="preset-btn" data-c5-qual="40">40%</button>
+                  <button type="button" class="preset-btn" data-c5-qual="50">50%</button>
+                </div>
+              </div>
+
+              <div class="form-group" id="c5-sockets-group">
+                <div class="form-label-row">
+                  <label for="c5-sockets">Augment / Rune Sockets</label>
+                  <span class="form-label-val" id="c5-sockets-readout">2 Sockets</span>
+                </div>
+                <input type="range" id="c5-sockets" class="calc-slider" min="0" max="3" value="2">
+              </div>
+            </div>
+
+            <div class="calc-results-card" id="c5-results"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: EQUIPMENT & GEAR QUALITY ==================== -->
+      <section class="guide-section" id="sec-equipment">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">03</span>Equipment &amp; Gear Quality</h2>
+          <span class="section-subtitle">Martial · Armour · Caster · Quivers</span>
+        </div>
+
+        <h3 class="subsection-title">3.1 Martial Weapons (<span class="poe-term cat-currency" data-tooltip="blacksmiths-whetstone" tabindex="0" role="button">Blacksmith's Whetstone</span>)</h3>
+        <p>
+          Applies to 1H/2H Swords, Axes, Maces, Spears, Flails, Quarterstaves, Daggers, Claws, Bows, Crossbows, and <span class="poe-term cat-rare" data-tooltip="talisman" tabindex="0" role="button">Druid Talismans</span> (2H STR/INT shapeshifting melee weapons added in 0.4.0 — <em>not</em> PoE1 amulets). Unlike pre-3.25 PoE1, PoE2 weapon quality is a <strong>local <em>more</em> multiplier</strong> over base + local flat physical damage and the sum of all local <span class="inline-code">% increased Physical Damage</span> mods (including socketed <span class="poe-term cat-currency" data-tooltip="iron-rune" tabindex="0" role="button">Iron Runes</span>):
+        </p>
+
+        <div class="formula-box">
+          Local Physical Damage <span class="f-op">=</span> (Base Phys <span class="f-op">+</span> Local Flat Phys) <span class="f-op">×</span> (1 <span class="f-op">+</span> Σ Local % Inc. Phys incl. Iron Runes / 100) <span class="f-op">×</span> <span class="f-gold">(1 + Quality% / 100)</span>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">Pure Elemental / Chaos Weapon Trap</div>
+          <p>
+            <span class="poe-term cat-currency" data-tooltip="blacksmiths-whetstone" tabindex="0" role="button">Blacksmith's Whetstone</span> scales <strong>Physical Damage ONLY</strong>. Weapon bases with pure non-physical base damage — notably <span class="poe-term cat-warning" data-tooltip="crackling-quarterstaff" tabindex="0" role="button">Crackling Quarterstaff</span> (pure Lightning) and <span class="poe-term cat-warning" data-tooltip="cultist-bow" tabindex="0" role="button">Cultist Bow</span> (pure Chaos) — gain <strong>zero</strong> base damage from quality unless they also roll local flat added Physical Damage (and only the physical portion scales).
+          </p>
+        </div>
+
+        <h3 class="subsection-title">3.2 Reaching 40%–50% Weapon Quality (<span class="poe-term cat-unique" data-tooltip="serles-grit" tabindex="0" role="button">Serle's Grit</span> &amp; <span class="poe-term cat-unique" data-tooltip="legacy-of-serles-grit" tabindex="0" role="button">Legacy of Serle's Grit</span>)</h3>
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h4><span class="poe-term cat-unique" data-tooltip="serles-grit" tabindex="0" role="button">Serle's Grit</span> (0.5.0)</h4>
+            <p>Unique <em>Kalguuran Forgehammer</em> 1H Mace (Req. Lvl 47) featuring explicit <span class="inline-code">Maximum Quality is 40%</span>, Level 12 <em>Runic Tempering</em>, and 3 Augment sockets.</p>
+          </div>
+          <div class="info-card">
+            <h4><span class="poe-term cat-unique" data-tooltip="legacy-of-serles-grit" tabindex="0" role="button">Legacy of Serle's Grit</span> (0.5.0)</h4>
+            <p>Unique socket-bound Rune (Req. Lvl 65, crafted by destroying <em>Serle's Grit</em> with <em>Aldur's Legacy</em>): grants <span class="inline-code">Maximum Quality is 40%</span> to <strong>any One-Hand Mace</strong>. Pushing 40% → <strong>50%</strong> with <span class="poe-term cat-corrupted" data-tooltip="vaal-blacksmiths-infuser" tabindex="0" role="button">Vaal Blacksmith's Infuser</span> yields a <strong>1.50×</strong> multiplier — permanently preserved under Patch 1.0.0's 50% hard cap.</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">3.3 Armour &amp; Defensive Off-Hands (<span class="poe-term cat-currency" data-tooltip="armourers-scrap" tabindex="0" role="button">Armourer's Scrap</span>)</h3>
+        <p>
+          Applies to Body Armour, Helmets, Gloves, Boots, Shields, Bucklers, and <span class="poe-term cat-magic" data-tooltip="focus" tabindex="0" role="button">Focuses</span>. Each 1% quality grants <strong>+1% <em>more</em> local Defences</strong> — scaling <strong>Armour</strong>, <strong>Evasion Rating</strong>, <strong>Energy Shield</strong>, and <span class="poe-term cat-magic" data-tooltip="runic-ward" tabindex="0" role="button">Runic Ward</span> (0.5.0+).
+        </p>
+        <div class="formula-box">
+          Local Defence <span class="f-op">=</span> (Base Def <span class="f-op">+</span> Local Flat Def) <span class="f-op">×</span> (1 <span class="f-op">+</span> Σ Local % Inc. Def incl. Iron Runes / 100) <span class="f-op">×</span> <span class="f-gold">(1 + Quality% / 100)</span>
+        </div>
+        <ul>
+          <li><strong>Critical Focus Rule:</strong> Even though <span class="poe-term cat-magic" data-tooltip="focus" tabindex="0" role="button">Focuses</span> are INT caster off-hands, PoE2 classifies them as <strong>Armour</strong> — always use <span class="poe-term cat-currency" data-tooltip="armourers-scrap" tabindex="0" role="button">Armourer's Scrap</span> (never <span class="poe-term cat-currency" data-tooltip="arcanists-etcher" tabindex="0" role="button">Arcanist's Etcher</span>).</li>
+          <li><strong>NOT Scaled by Armour Quality:</strong> Block Chance (Shields/Bucklers), Spirit, Attributes, Resistances, Life, Mana, and Movement Speed.</li>
+          <li><strong>Ascendancy Notes:</strong> Monk's <span class="poe-term cat-gem" data-tooltip="way-of-the-stonefist" tabindex="0" role="button">Way of the Stonefist</span> preserves glove Armourer's Scrap quality. Warrior's <span class="poe-term cat-mechanic" data-tooltip="smiths-masterwork" tabindex="0" role="button">Smith's Masterwork</span> still accepts Armourer's Scrap (and 30% Exceptional Normal body armours).</li>
+        </ul>
+
+        <h3 class="subsection-title">3.4 Caster Weapons (<span class="poe-term cat-currency" data-tooltip="arcanists-etcher" tabindex="0" role="button">Arcanist's Etcher</span>) &amp; 3.5 Quivers</h3>
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h4>Wands, Staves &amp; Sceptres Exclusively</h4>
+            <ul>
+              <li>Each 1% quality grants <strong>+1% Quality to the weapon's inherent granted skill</strong> (identical to GCPs). Spell Damage, Cast Speed, Mana, and +Level affixes are <strong>not</strong> scaled.</li>
+              <li><strong>Sceptre Spirit Fixed (0.2.0):</strong> Patch 0.2.0 permanently fixed the 0.1.x bug where Sceptre quality multiplied Spirit. Sceptre quality <strong>NEVER scales Spirit</strong>.</li>
+              <li>Exceeding 20%: <span class="poe-term cat-corrupted" data-tooltip="vaal-orb" tabindex="0" role="button">Vaal Orb</span> (±10% up to <strong>23%</strong>), <span class="poe-term cat-rare" data-tooltip="exceptional-items" tabindex="0" role="button">Exceptional Items</span> or <span class="poe-term cat-corrupted" data-tooltip="vaal-arcanists-infuser" tabindex="0" role="button">Vaal Arcanist's Infuser</span> (up to <strong>30%</strong>). Hold <strong>Alt</strong> / open Advanced Details on the granted skill card to verify.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Quivers — Zero Quality</h4>
+            <p>
+              <strong>Quivers CANNOT have quality in PoE2</strong> (same as PoE1). They reject Whetstones, Scraps, Etchers, and Catalysts. Ignore datamined <span class="inline-code">+20% Quality</span> template artifacts on PoE2DB unique quivers such as <span class="poe-term cat-unique" data-tooltip="asphyxias-wrath" tabindex="0" role="button">Asphyxia's Wrath</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: JEWELLERY, JEWELS & CATALYSTS ==================== -->
+      <section class="guide-section" id="sec-jewellery">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">04</span>Jewellery, Jewels &amp; Breach Catalysts</h2>
+          <span class="section-subtitle">13 Families · 26 Items · Genesis Tree Exclusive</span>
+        </div>
+
+        <p>
+          PoE2 features <strong>13 Catalyst families</strong> — each with a <strong>Standard Catalyst</strong> (for <strong>Rings &amp; Amulets ONLY — NOT Belts</strong>) and a <span class="poe-term cat-currency" data-tooltip="refined-catalysts" tabindex="0" role="button">Refined Catalyst</span> counterpart (for Regular &amp; <span class="poe-term cat-magic" data-tooltip="time-lost-jewels" tabindex="0" role="button">Time-Lost Jewels</span>, added in 0.5.0, with <span class="poe-term cat-currency" data-tooltip="necrotic-catalyst" tabindex="0" role="button">Necrotic</span> added in 0.5.2).
+        </p>
+
+        <div class="callout callout-important">
+          <div class="callout-title">Genesis Tree Exclusive Since Patch 0.5.0</div>
+          <p>
+            Standard and Refined Catalysts <strong>no longer drop from regular Breach monsters</strong>. Farm them exclusively via the <span class="poe-term cat-mechanic" data-tooltip="genesis-tree" tabindex="0" role="button">Genesis Tree</span> (Monastery of the Keepers — Hiveblood &amp; Wombgifts). PoE1 names (<em>Prismatic, Turbulent, Fertile, Intrinsic, Abrasive, Imbued, Noxious, Tempering, Accelerating</em>) and <em>Tainted Catalysts</em> do <strong>not</strong> exist in PoE2.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <span style="font-size:13px; color:var(--text-secondary);">Click/hover any Catalyst name to view its full PoE2 item card:</span>
+          <input type="search" class="local-search" id="catalyst-search" placeholder="Search catalysts or tags (Minion, Caster)..." aria-label="Search catalyst families">
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" id="catalyst-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Standard Catalyst (Rings &amp; Amulets)</th>
+                <th>Refined Catalyst (Jewels &amp; Time-Lost)</th>
+                <th>Modifier Tag(s) Scaled</th>
+                <th>Patch</th>
+                <th>Key Examples / Breakpoints</th>
+              </tr>
+            </thead>
+            <tbody id="catalyst-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-title">4.2 Catalyst Math, Flooring Breakpoints &amp; Eligible Modifiers</h3>
+        <div class="formula-box">
+          Scaled Mod Value <span class="f-op">=</span> <span class="f-hi">floor</span>( Base Value <span class="f-op">×</span> (1 <span class="f-op">+</span> <span class="f-gold">Quality% / 100</span>) )
+        </div>
+        <ul>
+          <li><strong>Single Type Only:</strong> Applying a different Catalyst overwrites and resets any existing Catalyst quality on the item.</li>
+          <li><strong>Flagship +3 → +4 Skill Amulet Breakpoint:</strong> Because PoE2 always floors decimals, <span class="inline-code">+3 to Level of all Spell Skills</span> (<span class="poe-term cat-currency" data-tooltip="sibilant-catalyst" tabindex="0" role="button">Sibilant</span>) or <span class="inline-code">+3 to Level of all Minion Skills</span> (<span class="poe-term cat-currency" data-tooltip="necrotic-catalyst" tabindex="0" role="button">Necrotic</span>) stays <span class="inline-code">+3</span> at 20% (<span class="mono">3 × 1.20 = 3.6</span>), but jumps to <strong>+4</strong> at <strong>≥34% quality</strong> (<span class="mono">3 × 1.34 = 4.02 → +4</span>) via <span class="poe-term cat-fractured" data-tooltip="essence-of-the-breach" tabindex="0" role="button">Essence of the Breach</span>! <em>(Item Rarity has no matching tag and cannot be scaled.)</em></li>
+          <li><strong>Scaled Modifiers (YES):</strong> Explicit prefixes/suffixes, Implicits, Corrupted Implicits, Fractured modifiers, Essence modifiers, and tag-matching Desecrated modifiers.</li>
+          <li><strong>NOT Scaled (NO):</strong> <span class="poe-term cat-currency" data-tooltip="liquid-emotions" tabindex="0" role="button">Liquid Emotion</span> Instilled (Anointed) Notable Passives on Amulets (not scaled, and Catalysts never remove them).</li>
+          <li><strong>Jewels Bugfix (0.5.4b):</strong> Fixed a bug where <span class="poe-term cat-currency" data-tooltip="refined-catalysts" tabindex="0" role="button">Refined Catalysts</span> displayed on <span class="poe-term cat-magic" data-tooltip="time-lost-jewels" tabindex="0" role="button">Time-Lost Jewels</span> without applying to allocated passive nodes.</li>
+        </ul>
+
+        <h3 class="subsection-title">4.3 Pushing Jewellery Past 20% &amp; Key Synergies</h3>
+        <div class="table-scroll" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Jewellery Base</th>
+                <th>Base Cap</th>
+                <th>+ <span class="poe-term cat-fractured" data-tooltip="essence-of-the-breach" tabindex="0" role="button">Essence of the Breach</span> (Rare Only)</th>
+                <th>+ <span class="poe-term cat-corrupted" data-tooltip="vaal-catalysing-infuser" tabindex="0" role="button">Vaal Catalysing Infuser</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Standard Ring / Amulet</strong></td>
+                <td class="mono">20%</td>
+                <td class="mono">40%</td>
+                <td class="mono"><strong>50%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Unique Ring / Amulet</strong> (e.g. <span class="poe-term cat-unique" data-tooltip="astramentis" tabindex="0" role="button">Astramentis</span>)</td>
+                <td class="mono">20%</td>
+                <td><em>N/A (Rare only)</em></td>
+                <td class="mono"><strong>30%</strong></td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-rare" data-tooltip="breach-ring" tabindex="0" role="button">Breach Ring</span> (+20% implicit; nerfed from 50% in 0.2.0)</td>
+                <td class="mono">40%</td>
+                <td class="mono">60%</td>
+                <td class="mono"><strong>70%*</strong></td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-rare" data-tooltip="refined-breach-ring" tabindex="0" role="button">Refined Breach Ring</span> (+25% implicit; 5% Genesis birth)</td>
+                <td class="mono">45%</td>
+                <td class="mono">65%</td>
+                <td class="mono"><strong>75%*</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h4>Opt-In Crafting Weighting</h4>
+            <p>
+              Regular Exalt/Chaos/Regal/Alchemy Orbs preserve Catalysts without weighting rolls. Keeping <span class="poe-term cat-warning" data-tooltip="omen-of-catalysing-exaltation" tabindex="0" role="button">Omen of Catalysing Exaltation</span> active causes your next Exalted Orb to <strong>consume all Catalyst quality</strong> to heavily bias the slam toward that Catalyst's tag!
+            </p>
+          </div>
+          <div class="info-card">
+            <h4>Top Unique Jewellery Synergies</h4>
+            <ul>
+              <li><span class="poe-term cat-unique" data-tooltip="ingenuity" tabindex="0" role="button">Ingenuity</span>: (20–30)% inc. left &amp; right ring bonuses — double-scales Breach Ring Catalysts.</li>
+              <li><span class="poe-term cat-unique" data-tooltip="kalandras-touch" tabindex="0" role="button">Kalandra's Touch</span>: Mirrors your other ring <em>including</em> all elevated Catalyst scaling.</li>
+              <li><span class="poe-term cat-unique" data-tooltip="astramentis" tabindex="0" role="button">Astramentis</span> (<span class="poe-term cat-currency" data-tooltip="adaptive-catalyst" tabindex="0" role="button">Adaptive</span> to 30% max) &amp; <span class="poe-term cat-unique" data-tooltip="dream-fragments" tabindex="0" role="button">Dream Fragments</span> (<span class="poe-term cat-currency" data-tooltip="tuls-catalyst" tabindex="0" role="button">Tul's</span> / <span class="poe-term cat-currency" data-tooltip="neural-catalyst" tabindex="0" role="button">Neural</span>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: FLASKS & CHARMS ==================== -->
+      <section class="guide-section" id="sec-flasks">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">05</span>Flasks &amp; Charms</h2>
+          <span class="section-subtitle">All 7 Unique Flasks · All 12 Unique Charms · 0.1s Trap</span>
+        </div>
+
+        <h3 class="subsection-title">5.1 Life &amp; Mana Flasks (<span class="poe-term cat-currency" data-tooltip="glassblowers-bauble" tabindex="0" role="button">Glassblower's Bauble</span>)</h3>
+        <p>
+          PoE2 gives players <strong>1 Life Flask</strong> and <strong>1 Mana Flask</strong> only (Normal, Magic, or Unique — Utility Flasks, Hybrid Flasks, and Tinctures do <em>not</em> exist). Unlike PoE1's additive <span class="inline-code">1% increased</span>, PoE2 flask quality grants <strong>+1% <em>more</em> Life or Mana recovery per 1% quality</strong> (multiplicative with <span class="inline-code">increased Amount Recovered</span> mods and passive tree flask nodes). Standard cap is <strong>20%</strong>; <span class="poe-term cat-corrupted" data-tooltip="vaal-orb" tabindex="0" role="button">Vaal Orbs</span> nudge ±10% (clamped 0%–23%). There is <strong>no</strong> Vaal Infuser for flasks.
+        </p>
+
+        <div class="table-scroll" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Unique Flask</th>
+                <th>Base Type</th>
+                <th>Quality Value</th>
+                <th>Notable Effects</th>
+                <th>Quality Interaction (1% More Recovery/Q)</th>
+              </tr>
+            </thead>
+            <tbody id="flasks-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-title">5.2 <span class="poe-term cat-mechanic" data-tooltip="charms-mechanic" tabindex="0" role="button">Charms</span> (No-Bauble Rule &amp; 0.1s Truncation Trap)</h3>
+        <div class="callout callout-danger">
+          <div class="callout-title">Glassblower's Bauble CANNOT Be Used on Charms!</div>
+          <p>
+            Many third-party guides falsely claim Baubles work on Charms. In PoE2, <span class="poe-term cat-currency" data-tooltip="glassblowers-bauble" tabindex="0" role="button">Glassblower's Bauble</span> works <strong>strictly on Life and Mana Flasks</strong>. Charms gain quality <strong>ONLY from natural drops (up to 20%) or <span class="poe-term cat-corrupted" data-tooltip="vaal-orb" tabindex="0" role="button">Vaal Orb</span> corruption (±10%, clamped 0%–23%)</strong> — even though salvaging a quality Charm ironically returns Glassblower's Baubles!
+          </p>
+        </div>
+
+        <ul>
+          <li><strong>Effect:</strong> <strong>+1% <em>increased</em> Charm Effect Duration</strong> per 1% quality (additive, <em>not</em> more), and always <strong>truncated down to multiples of 0.1 seconds</strong>.</li>
+          <li><strong>Truncation Trap:</strong> 4.0s base: <span class="mono">20% = 4.8s → 23% = 4.92s → 4.9s</span> (<strong>+0.1s gained</strong>). 3.0s base: <span class="mono">20% = 3.6s → 23% = 3.69s → 3.6s</span> (<strong>+0.0s wasted!</strong>) — test any combo in the <a href="#sec-calculators">Charm Truncation Calculator</a> above.</li>
+          <li><strong>Negative-Synergy Warning:</strong> On self-ignite re-trigger loops using <span class="poe-term cat-unique" data-tooltip="bijouborne" tabindex="0" role="button">Bijouborne</span> + <span class="poe-term cat-unique" data-tooltip="beiras-anguish" tabindex="0" role="button">Beira's Anguish</span>, extra Charm quality lengthens duration and <strong>slows down</strong> your loop!</li>
+          <li><strong>Patch 1.0.0 Expansion:</strong> Max equipped Charm slots doubled from 3 → <strong>6</strong> (Belt implicits standardized to <strong>+1–2 Charm Slots</strong>; reach 6 via Act 2 <em>Ancient Vows</em>, <em>Hunter's Talisman</em>, <em>Rune of Liberation</em>, <em>Idol of Maxarius</em>, or <em>Bloodforged</em> suffixes).</li>
+        </ul>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Unique Charm (All 12)</th>
+                <th>Base Type</th>
+                <th>Req. Lvl</th>
+                <th>Quality &amp; Build Notes</th>
+              </tr>
+            </thead>
+            <tbody id="charms-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 6: GEMS & SKILLS QUALITY ==================== -->
+      <section class="guide-section" id="sec-gems">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">06</span>Gems &amp; Skills Quality</h2>
+          <span class="section-subtitle">+5% / GCP · Double Corruption · 54–62%+ Stacking</span>
+        </div>
+
+        <div class="two-col-grid" style="margin-bottom:16px;">
+          <div class="info-card">
+            <h4>6.1 <span class="poe-term cat-currency" data-tooltip="gemcutters-prism" tabindex="0" role="button">Gemcutter's Prism</span> Eligibility</h4>
+            <ul>
+              <li><strong>+5% Quality per GCP</strong> (4 GCPs = 20%); persists when leveling via Uncut Skill Gems.</li>
+              <li><strong>Eligible:</strong> Active Skill Gems, Persistent Buff / Spirit Gems, and Meta Gems (<span class="poe-term cat-gem" data-tooltip="cast-on-elemental-ailment" tabindex="0" role="button">Cast on Elemental Ailment</span>, Cast on Crit/Minion Death/Dodge, Elemental Invocation, Blasphemy, Spell Totem, Bannerlord of the Vaal).</li>
+              <li><strong>Ineligible:</strong> Standard &amp; Lineage Support Gems (never have quality), plus Item-Granted &amp; Ascendancy-Granted Skills (scale indirectly via <span class="poe-term cat-currency" data-tooltip="arcanists-etcher" tabindex="0" role="button">Arcanist's Etcher</span> on caster weapons, global +% Quality, or <span class="poe-term cat-unique" data-tooltip="diallas-desire" tabindex="0" role="button">Dialla's Desire</span>). Whetstones on Talismans do <em>not</em> scale item-granted skills.</li>
+              <li><strong>No Vaal / Alt / Transfigured Gems:</strong> Replaced functionally by <span class="poe-term cat-gem" data-tooltip="gemling-legionnaire" tabindex="0" role="button">Advanced Thaumaturgy</span> dual quality effects.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>6.2 <span class="poe-term cat-corrupted" data-tooltip="vaal-orb" tabindex="0" role="button">Vaal Orb</span> &amp; <span class="poe-term cat-corrupted" data-tooltip="crystallised-corruption" tabindex="0" role="button">Crystallised Corruption</span></h4>
+            <ul>
+              <li><strong>4 Vaal Outcomes (~25% each):</strong> (1) No Change (removed by <span class="poe-term cat-corrupted" data-tooltip="omen-of-corruption" tabindex="0" role="button">Omen of Corruption</span>), (2) ±1 Level (persists through Uncut leveling!), (3) ±1 Socket (<em>Trap: +1 Socket on a 5-socket gem swallows an Omen with no visible change!</em>), (4) Quality Shift (capped at <strong>23%</strong>; up to +3% from 20%, negative community-reported down to −7% to −10%).</li>
+              <li><strong>Corrupt Low-Level First:</strong> Unlike PoE1, you <strong>CAN</strong> level already-corrupted gems with Uncut Skill Gems!</li>
+              <li><strong>Double Corruption:</strong> <span class="poe-term cat-corrupted" data-tooltip="crystallised-corruption" tabindex="0" role="button">Crystallised Corruption</span> (0.4.0, core 0.5.0) eliminates both "No Change" and previously hit buckets — starting from a <strong>23% Q</strong> corrupted gem removes the Quality bucket, boosting odds of hitting <strong>Level 21 / 23% Q</strong>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">6.3 All Non-GCP Skill Quality Sources (Stacking to 54%–62%+)</h3>
+        <div class="table-scroll" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Slot / Category</th>
+                <th>Bonus</th>
+                <th>Important Notes / Patch Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="poe-term cat-gem" data-tooltip="gemling-legionnaire" tabindex="0" role="button">Gemling Legionnaire</span> <em>(Mercenary)</em></td>
+                <td>3× Minor Ascendancy Nodes</td>
+                <td class="mono"><strong>+6% total</strong> (3× +2%)</td>
+                <td><em>Crystalline Potential</em> was <strong>REMOVED in 0.5.0</strong>. Pair with <strong>Advanced Thaumaturgy</strong> for dual quality effects!</td>
+              </tr>
+              <tr>
+                <td>Monk — Martial Artist (<span class="poe-term cat-gem" data-tooltip="way-of-the-stonefist" tabindex="0" role="button">Way of the Stonefist</span>)</td>
+                <td>Transformed Gloves (<strong>Fists of Stone</strong>)</td>
+                <td class="mono"><strong>+(10–12)%</strong></td>
+                <td>Added in 0.5.0; deterministically converts glove skill-level mods. Mutually exclusive Ascendancy with Gemling.</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-mechanic" data-tooltip="paragon" tabindex="0" role="button">Paragon</span></td>
+                <td>Amulet Anoint (Hidden Notable)</td>
+                <td class="mono"><strong>+5%</strong> (+5 All Attr)</td>
+                <td>Exact Liquid Emotions order: <em>Potent Liquid Ferocity → Concentrated Liquid Isolation → Liquid Despair</em>.</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-rare" data-tooltip="of-kurgal" tabindex="0" role="button">of Kurgal</span></td>
+                <td>Desecrated Amulet Suffix (Abyss)</td>
+                <td class="mono"><strong>+(3–5)%</strong></td>
+                <td>Req. Lvl 65 (<span class="inline-code">GlobalSkillGemQuality</span>); targetable via Abyssal / <em>Omen of the Blackblooded</em>.</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-unique" data-tooltip="loreweave" tabindex="0" role="button">Loreweave</span></td>
+                <td>Unique Body Armour</td>
+                <td class="mono"><strong>+(2–5)%</strong> <em>(~7%*)</em></td>
+                <td>Crafted via 60 unique rings to Dannig; up to ~7% community-reported via <em>Ventor's Gamble</em> variance (verify in-game).</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-unique" data-tooltip="fox-idol" tabindex="0" role="button">Fox Idol</span> <em>(fka Fox Talisman)</em></td>
+                <td>Socketable Idol (Body Armour)</td>
+                <td class="mono"><strong>+5%</strong> (Bonded)</td>
+                <td>Enables other Idols in the same Body Armour to grant Bonded mods. Listed strictly under Body Armour Bonded (<span class="poe-term cat-unique" data-tooltip="darkness-enthroned" tabindex="0" role="button">Darkness Enthroned</span> unverified).</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-unique" data-tooltip="diallas-desire" tabindex="0" role="button">Dialla's Desire</span></td>
+                <td>Lineage Support Gem (max 1)</td>
+                <td class="mono"><strong>+5%</strong> (+1 Level)</td>
+                <td>Nerfed from +10% → +5% in 0.5.0; fixed to work properly on <strong>Meta &amp; Item-Granted skills</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">Don't Be Fooled by Alt-Hover Ranges!</div>
+          <p>
+            Holding <span class="inline-code">Alt</span> on a gem shows <span class="mono">(0–10)%</span> or <span class="mono">(0–20)%</span> — that is only the <strong>0% to 20% reference scale</strong>, NOT a cap! Effects continue scaling past 20%, 30%, 40%, 50%, and 60%+. Discrete stats step up at floored whole-number thresholds (e.g., <span class="mono">+(0–1)</span> projectile hits +2 at <strong>40% Q</strong> and +3 at <strong>60% Q</strong>; <span class="poe-term cat-gem" data-tooltip="orb-of-storms" tabindex="0" role="button">Orb of Storms</span> <span class="mono">+(0–3)</span> chains hits +4 at <strong>27%</strong>, +5 at <strong>34%</strong>, +6 at <strong>40%</strong>).
+          </p>
+        </div>
+
+        <h3 class="subsection-title">6.4 Taxonomy of Skill Quality Effects &amp; Standout <span class="poe-term cat-gem" data-tooltip="gemling-legionnaire" tabindex="0" role="button">Advanced Thaumaturgy</span> Bonuses</h3>
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h4>Core Skill Quality Categories</h4>
+            <ul>
+              <li><strong>Damage / Extra Element:</strong> <span class="poe-term cat-gem" data-tooltip="cluster-grenade" tabindex="0" role="button">Cluster Grenade</span> (0–10% Cold &amp; Lightning), Voltaic Mark (0–10% Lightning), Herald of Thunder (0–20% inc. Lightning), Cast on Minion Death (0–20% triggered Spell dmg).</li>
+              <li><strong>Projectiles / Chains / Limits:</strong> Freezing Shards (+(0–1) Proj), <span class="poe-term cat-gem" data-tooltip="orb-of-storms" tabindex="0" role="button">Orb of Storms</span> (+(0–3) Chains), Frost Bomb (limit / max Exposure). <em>(Spark changed to (0–30)% Projectile Speed.)</em></li>
+              <li><strong>Spirit Reservation Efficiency:</strong> <span class="poe-term cat-gem" data-tooltip="archmage" tabindex="0" role="button">Archmage</span> &amp; Cast on Critical ((0–10)% inc. Reservation Efficiency).</li>
+              <li><strong>Meta Energy:</strong> <span class="poe-term cat-gem" data-tooltip="cast-on-elemental-ailment" tabindex="0" role="button">Cast on Elemental Ailment</span> ((0–15)% inc. Energy gained → +30–45% at 40–60% Q!), Elemental Invocation (+(0–100) Max Energy).</li>
+              <li><strong>Radius / CD / Curses:</strong> Herald of Ice &amp; Wind Dancer (+(0–0.4)m radius), Cast on Dodge (+(0–0.5)m roll distance), Explosive Grenade ((0–20)% CDR), Blasphemy ((0–20)% Curse Magnitude), Spell Totem ((0–8)% Cast Speed/Totem).</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Gemling <span class="poe-term cat-gem" data-tooltip="gemling-legionnaire" tabindex="0" role="button">Advanced Thaumaturgy</span> Standouts</h4>
+            <ul>
+              <li><strong>Arc:</strong> 2% more Hit Damage per remaining Chain.</li>
+              <li><strong>Ball Lightning:</strong> +(0–10)% chance to fire 8 projectiles in a circle (scales past 20%).</li>
+              <li><strong><span class="poe-term cat-gem" data-tooltip="cluster-grenade" tabindex="0" role="button">Cluster Grenade</span>:</strong> Reduced detonation time → near-instant shotgun overlap at high Q!</li>
+              <li><strong>Ancestral Warrior Totem:</strong> 6% Attack Speed per Active Totem.</li>
+              <li><strong>Arctic Armour:</strong> 5% Armour per Stage.</li>
+              <li><strong>Cast on Dodge:</strong> Extra Dodge Roll distance (major mobility scaler).</li>
+              <li><strong>Barrage:</strong> Chance not to consume charges on use.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 7: CRAFTING, INFUSERS, FARMING & SALVAGE ==================== -->
+      <section class="guide-section" id="sec-crafting">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">07</span>Crafting, Vaal Infusers, Farming &amp; Salvage Bench</h2>
+          <span class="section-subtitle">Interactive Crafting Order Checklist + Hazards</span>
+        </div>
+
+        <h3 class="subsection-title">7.1 The 4 Split Vaal Infusers (Patch 0.5.0+)</h3>
+        <p>
+          Originally unified in 0.4.0 (from <strong>Atziri's Temple</strong> — Corruption Chamber / T3+ Smithy &amp; Golden Forge / Royal Trove) and split into 4 stackable currencies in 0.5.0:
+          <span class="poe-term cat-corrupted" data-tooltip="vaal-blacksmiths-infuser" tabindex="0" role="button">Vaal Blacksmith's Infuser</span>,
+          <span class="poe-term cat-corrupted" data-tooltip="vaal-armourers-infuser" tabindex="0" role="button">Vaal Armourer's Infuser</span>,
+          <span class="poe-term cat-corrupted" data-tooltip="vaal-arcanists-infuser" tabindex="0" role="button">Vaal Arcanist's Infuser</span>, and
+          <span class="poe-term cat-corrupted" data-tooltip="vaal-catalysing-infuser" tabindex="0" role="button">Vaal Catalysing Infuser</span>.
+          They require items already at <strong>≥ max quality</strong>, cannot reroll affixes or destroy items (failure only stamps <strong>Corrupted</strong>), and exhibit community-tested odds of ~<strong>0% corrupt risk</strong> on the first click at 20%, climbing ~<strong>+5% per point above 20%</strong> (~45–50% on 29% → 30%) for ~<strong>9%–15%</strong> clean 30% odds.
+        </p>
+
+        <!-- Interactive Golden Endgame Crafting Order Checklist -->
+        <div class="checklist-wrap">
+          <div class="checklist-head">
+            <div>
+              <h3 style="margin:0; font-size:1.12rem;">Interactive Golden Endgame Crafting Order</h3>
+              <span style="font-size:12.5px; color:var(--text-secondary);">Tick steps as you craft so you never brick, lock, or wipe quality!</span>
+            </div>
+            <div class="checklist-progress-wrap">
+              <span class="checklist-progress-text" id="checklist-progress">0 / 6 Completed</span>
+              <button type="button" class="reset-btn" id="checklist-reset-btn">Reset Checklist</button>
+            </div>
+          </div>
+          <div class="checklist-items" id="checklist-items"></div>
+        </div>
+
+        <div class="three-col-grid" style="margin-bottom:20px;">
+          <div class="callout callout-danger" style="margin:0;">
+            <div class="callout-title">Hazard 1: Runeforging Wipe</div>
+            <p><span class="poe-term cat-warning" data-tooltip="verisium-anvil" tabindex="0" role="button">Verisium Anvil Runeforging</span> (0.5.0) can <strong>strip existing quality &amp; Catalysts</strong>. Always Runeforge FIRST.</p>
+          </div>
+          <div class="callout callout-danger" style="margin:0;">
+            <div class="callout-title">Hazard 2: Sanctification Lock</div>
+            <p><span class="poe-term cat-sanctified" data-tooltip="omen-of-sanctification" tabindex="0" role="button">Omen of Sanctification</span> + Divine Orb multiplies mods by 0.78×–1.22× and <strong>permanently locks</strong> the item. Finish quality BEFORE Sanctifying.</p>
+          </div>
+          <div class="callout callout-danger" style="margin:0;">
+            <div class="callout-title">Hazard 3: Catalyst Consumption</div>
+            <p><span class="poe-term cat-warning" data-tooltip="omen-of-catalysing-exaltation" tabindex="0" role="button">Omen of Catalysing Exaltation</span> <strong>consumes ALL Catalyst quality</strong> on your next Exalted Orb to weight tags. Re-catalyze afterward!</p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">7.2 Crafting &amp; Meta-Currency Preservation Matrix</h3>
+        <div class="table-scroll" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Crafting Action / System</th>
+                <th>Preserves Quality?</th>
+                <th>Critical Rules &amp; Gotchas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chaos / Exalted / Annul / Divine / Regal / Alchemy / Fracturing / Standard Essences / <span class="poe-term cat-currency" data-tooltip="liquid-emotions" tabindex="0" role="button">Liquid Emotions</span> / <span class="poe-term cat-currency" data-tooltip="hinekoras-lock" tabindex="0" role="button">Hinekora's Lock</span></strong></td>
+                <td><span class="status-badge badge-yes">YES</span></td>
+                <td>Quality is untouched during standard affix crafting.</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-warning" data-tooltip="omen-of-catalysing-exaltation" tabindex="0" role="button">Omen of Catalysing Exaltation</span></td>
+                <td><span class="status-badge badge-no">NO (Consumes)</span></td>
+                <td>Opt-in Ritual Omen: next Exalted Orb consumes <strong>all</strong> Catalyst quality on a Ring/Amulet to heavily weight matching modifier tags. Re-catalyze afterward!</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-warning" data-tooltip="verisium-anvil" tabindex="0" role="button">Runeforging (Verisium Anvil, 0.5.0)</span></td>
+                <td><span class="status-badge badge-no">CAN STRIP!</span></td>
+                <td>Altering an item base (adding Runic Ward / upgrading a unique) can <strong>wipe existing quality &amp; Catalysts</strong>. Always Runeforge first!</td>
+              </tr>
+              <tr>
+                <td><strong>Recombinators</strong> <em>(Disabled 0.5.0–1.0.1)</em></td>
+                <td><span class="status-badge badge-warn">Removed in 0.5.0</span></td>
+                <td>Expedition Recombinators and <em>Omen of Recombination</em> were disabled in Patch 0.5.0 and remain inactive in Patch 1.0.1 (historically base-dependent).</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-currency" data-tooltip="orb-of-chance" tabindex="0" role="button">Orb of Chance</span> (on <span class="poe-term cat-rare" data-tooltip="exceptional-items" tabindex="0" role="button">Exceptional Bases</span>)</td>
+                <td><span class="status-badge badge-yes">YES (on Hit)</span></td>
+                <td>Primary path to <strong>&gt;20% (up to 30%) Unique gear</strong> — preserves Exceptional quality &amp; extra sockets on hit.</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-currency" data-tooltip="mirror-of-kalandra" tabindex="0" role="button">Mirror of Kalandra</span></td>
+                <td><span class="status-badge badge-yes">YES (Exact Copy)</span></td>
+                <td>Copies 30%/50% Exceptional/Infused gear and high-Catalyst Breach Rings identically. Cannot mirror Corrupted items. <strong>No Mirror Shards</strong> in PoE2.</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-sanctified" data-tooltip="omen-of-sanctification" tabindex="0" role="button">Omen of Sanctification</span> + Divine Orb</td>
+                <td><span class="status-badge badge-warn">Preserves → LOCKS</span></td>
+                <td>Multiplies explicit mods by 0.78×–1.22× and permanently locks (<span class="inline-code">Sanctified</span>). Finish quality first!</td>
+              </tr>
+              <tr>
+                <td><span class="poe-term cat-corrupted" data-tooltip="vaal-orb" tabindex="0" role="button">Vaal Orb</span> / <span class="poe-term cat-corrupted" data-tooltip="architects-orb" tabindex="0" role="button">Architect's Orb</span></td>
+                <td><span class="status-badge badge-warn">Locks (±10%*)</span></td>
+                <td>Permanently locks; may shift quality ±10% (0–23%) on caster weapons, flasks, charms, and gems.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-title">7.3 Farming Quality &amp; 7.4 <span class="poe-term cat-mechanic" data-tooltip="salvage-bench" tabindex="0" role="button">Salvage Bench</span> vs. Disenchanting vs. Vendoring</h3>
+        <div class="two-col-grid" style="margin-bottom:16px;">
+          <div class="info-card">
+            <h4>Best Quality Farming Sources (1.0.1)</h4>
+            <ul>
+              <li><strong>Atlas Passive Tree (75-pt Core Atlas):</strong> <span class="poe-term cat-mechanic" data-tooltip="environment-of-the-exceptional" tabindex="0" role="button">Environment of the Exceptional</span> (Lvl 75+, post–Burning Monolith) + <span class="poe-term cat-mechanic" data-tooltip="jados-spycraft" tabindex="0" role="button">Jado's Spycraft / Trove Seekers</span> (50% inc. Exceptional Items found each).</li>
+              <li><strong><span class="poe-term cat-mechanic" data-tooltip="genesis-tree" tabindex="0" role="button">Genesis Tree</span> (Monastery of the Keepers):</strong> Exclusive Catalyst farm; allocate <span class="poe-term cat-mechanic" data-tooltip="virtueless" tabindex="0" role="button">Virtueless</span> (500% inc. chance to Birth Quality Currency, cannot Birth GCPs) to target Whetstones/Scraps/Etchers.</li>
+              <li><strong>Strongboxes &amp; Vendors:</strong> Roll <span class="poe-term cat-rare" data-tooltip="strongbox-quality" tabindex="0" role="button">Contained Items have (15–20)% Quality</span> on Strongboxes, and search <span class="inline-code">"quality"</span> in town vendors to convert Gold → Salvage Bench currency!</li>
+              <li><strong>Conquerors &amp; GCPs:</strong> Capturing Conquerors territories grants faction loot quality/rarity bonuses; farm GCPs via world drops (ilvl 12+), bosses, strongboxes, and Currency Exchange (Ange in Act 4 Kingsmarch).</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>Salvage Bench vs. Disenchant vs. Vendor</h4>
+            <ul>
+              <li><strong><span class="poe-term cat-mechanic" data-tooltip="salvage-bench" tabindex="0" role="button">Salvage Bench</span> (Renly's Act 1 quest <em>Finding the Forge</em>):</strong> Weapons &amp; Armour (incl. Focuses, Talismans, &amp; <strong>Corrupted</strong> gear) → <span class="mono">floor(Q / 5)</span> matching currency + remainder chance for +1, plus 1 <span class="poe-term cat-currency" data-tooltip="artificers-orb" tabindex="0" role="button">Artificer's Shard</span> per socket. Quality Flasks &amp; Charms (0.1.1+) → Baubles. Catalyzed Rings/Amulets (0.5.0+) → portion of Catalysts. <strong>Gems are REJECTED!</strong></li>
+              <li><strong>Disenchanting (Una, Zarka, Servi):</strong> Magic → Transmutation Shards, Rare → Regal Shards, Unique → <strong>Chance Shards</strong>. Always Disenchant unwanted Uniques instead of salvaging (no buyback!).</li>
+              <li><strong>Vendoring:</strong> <strong>Gold ONLY.</strong> No PoE1 40% combined-quality vendor recipe and no Lv 20 + 1 GCP recipe!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 8: MYTHS & PATCH HISTORY ==================== -->
+      <section class="guide-section" id="sec-myths">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">08</span>PoE1 Myths, 0.1.0 Traps &amp; Patch History</h2>
+          <span class="section-subtitle">12 Debunked Myths · Timeline 0.1.0 → 1.0.1</span>
+        </div>
+
+        <h3 class="subsection-title">Top 12 PoE1 Myths &amp; Outdated Early Access Traps</h3>
+        <div class="myths-grid" id="myths-grid"></div>
+
+        <h3 class="subsection-title" style="margin-top:30px;">Filterable Patch History Timeline (0.1.0 → 1.0.1)</h3>
+        <div class="controls-bar">
+          <div class="pill-group" id="patch-filters" role="group" aria-label="Filter Patch Timeline">
+            <button type="button" class="filter-pill active" data-patch-filter="all">All Patches (10)</button>
+            <button type="button" class="filter-pill" data-patch-filter="gear">Equipment &amp; Gear</button>
+            <button type="button" class="filter-pill" data-patch-filter="jewellery">Jewellery &amp; Catalysts</button>
+            <button type="button" class="filter-pill" data-patch-filter="flasks">Flasks &amp; Charms</button>
+            <button type="button" class="filter-pill" data-patch-filter="gems">Gems &amp; Ascendancies</button>
+            <button type="button" class="filter-pill" data-patch-filter="endgame">Endgame &amp; Caps</button>
+          </div>
+        </div>
+        <div class="timeline-list" id="patch-timeline"></div>
+      </section>
+
+      <!-- ==================== SECTION 9: FLAGGED EDGE CASES ==================== -->
+      <section class="guide-section" id="sec-edge-cases">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">09</span>Explicitly Flagged Edge Cases</h2>
+          <span class="section-subtitle">Verify In-Game Before Mirror-Tier Crafts</span>
+        </div>
+
+        <p>
+          To keep this compendium 100% honest where official tooltips or Patch 1.0.x notes omit exact constants, verify these five edge cases directly in the live PoE2 client before committing high-value currency:
+        </p>
+
+        <div class="edge-cases-grid" id="edge-cases-grid"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div>
+          <strong>Path of Exile 2 Complete Quality Guide</strong> · Verified Baseline: <strong>Patch 1.0.1</strong> (Dec 23, 2026) · 100% Local Standalone Webapp (<span class="mono">file://</span> &amp; <span class="mono">http://</span> ready)
+        </div>
+        <div>
+          Cross-checked against <span class="mono">poe2db.tw</span>, <span class="mono">poe2wiki.net</span>, &amp; official <span class="mono">pathofexile.com</span> / <span class="mono">pathofexile2.com</span> patch notes.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== FLOATING POE2 TOOLTIP CONTAINER ==================== -->
+  <div class="poe-tooltip" id="poe-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- ==================== TOOLTIP CODEX MODAL ==================== -->
+  <div class="codex-modal" id="codex-modal" role="dialog" aria-modal="true" aria-labelledby="codex-modal-title">
+    <div class="codex-dialog">
+      <div class="codex-header">
+        <div>
+          <h2 id="codex-modal-title">PoE2 Quality Item &amp; Mechanic Codex</h2>
+          <span style="font-size:12px; color:var(--text-secondary);">Browse and search all 86 verified Path of Exile 2 tooltips (Patch 1.0.1)</span>
+        </div>
+        <button type="button" class="codex-close" id="codex-close-btn" aria-label="Close Codex">&times;</button>
+      </div>
+      <div class="codex-toolbar">
+        <input type="search" class="codex-search" id="codex-search" placeholder="Search item name, currency, unique, catalyst, or effect..." aria-label="Search Tooltip Codex">
+        <div class="pill-group" id="codex-cat-filters">
+          <button type="button" class="filter-pill active" data-codex-cat="all">All</button>
+          <button type="button" class="filter-pill" data-codex-cat="currency">Currency &amp; Catalysts</button>
+          <button type="button" class="filter-pill" data-codex-cat="unique">Uniques</button>
+          <button type="button" class="filter-pill" data-codex-cat="gem">Gems &amp; Ascendancy</button>
+          <button type="button" class="filter-pill" data-codex-cat="corrupted">Corrupted &amp; Infusers</button>
+          <button type="button" class="filter-pill" data-codex-cat="rare-magic">Bases &amp; Magic</button>
+          <button type="button" class="filter-pill" data-codex-cat="mechanic">Mechanics &amp; Atlas</button>
+          <button type="button" class="filter-pill" data-codex-cat="special">Warnings &amp; Omens</button>
+        </div>
+      </div>
+      <div class="codex-grid" id="codex-grid"></div>
+    </div>
+  </div>
+
+  <!-- Standard non-module scripts for zero-CORS file:// compatibility -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
