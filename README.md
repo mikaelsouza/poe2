@@ -18,13 +18,15 @@ A zero-build, static interactive web companion for **Path of Exile 2 (Patch 1.0.
    - **12-Slot Drop Cheat Sheet**, Beginner-to-Endgame Crafting Ladder, Active vs. Removed Omens filter, Top 10 Beginner Traps, and Loot Filter setup.
    - **85 interactive PoE2 tooltips** + searchable Tooltip Codex.
 
-## Deployment (Cloudflare Pages / Static Hosting)
+## Deployment (Cloudflare Workers Static Assets)
 
-This project is 100% static HTML, CSS, and vanilla JavaScript with zero build steps or external runtime dependencies:
+Live site: **https://poe2.webmikas.com**
 
-- **Framework preset:** None
+Configured via `wrangler.jsonc` and `.assetsignore` for zero-build deployment on Cloudflare Workers Builds:
+
 - **Build command:** *(leave empty)*
-- **Build output directory:** `/` (repository root)
+- **Deploy command:** `npx wrangler deploy`
+- **Custom Domain:** `poe2.webmikas.com`
 
 ## Local Preview
 
