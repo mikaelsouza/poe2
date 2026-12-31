@@ -64,12 +64,13 @@
           <li><a href="#sec-bases" class="toc-link active">1. Base items first</a></li>
           <li><a href="#sec-anatomy" class="toc-link">2. Reading items with Alt</a></li>
           <li><a href="#sec-ilvl" class="toc-link">3. Item level vs. required level</a></li>
-          <li><a href="#sec-triage" class="toc-link">4. Everyday loot triage</a></li>
-          <li><a href="#sec-filters" class="toc-link">5. Loot filters &amp; hotkeys</a></li>
-          <li><a href="#sec-crafting" class="toc-link">6. Crafting ladder &amp; benches</a></li>
-          <li><a href="#sec-mistakes" class="toc-link">7. Top 10 beginner mistakes</a></li>
-          <li><a href="#sec-slots" class="toc-link">8. Reference: 12-slot cheat sheet</a></li>
-          <li><a href="#sec-edge-cases" class="toc-link">9. Flagged 1.0.1 edge cases</a></li>
+          <li><a href="#sec-drop-tiers" class="toc-link">4. Unidentified drop tiers</a></li>
+          <li><a href="#sec-triage" class="toc-link">5. Everyday loot triage</a></li>
+          <li><a href="#sec-filters" class="toc-link">6. Loot filters &amp; hotkeys</a></li>
+          <li><a href="#sec-crafting" class="toc-link">7. Crafting ladder &amp; benches</a></li>
+          <li><a href="#sec-mistakes" class="toc-link">8. Top 10 beginner mistakes</a></li>
+          <li><a href="#sec-slots" class="toc-link">9. Reference: 12-slot cheat sheet</a></li>
+          <li><a href="#sec-edge-cases" class="toc-link">10. Flagged 1.0.1 edge cases</a></li>
         </ul>
       </nav>
       <div class="toc-footer-tip">
@@ -89,7 +90,7 @@
       <header class="editorial-header">
         <h1>Understanding Dropped Items &amp; Crafting Bases in Path of Exile 2</h1>
         <p>
-          Every monster pack in Path of Exile 2 drops gear that could be your next upgrade, a clean crafting base, or quick fuel for orbs. Because this game builds strong gear from the ground up rather than wiping weak drops clean, fast loot checks save hundreds of orbs. This guide takes you step by step from base frames and <span class="inline-code">Alt</span> checks through loot sorting, filters, crafting rules, and a full slot sheet. Throughout this guide, hover or click any underlined game term to open its real PoE2 card.
+          Every monster pack in Path of Exile 2 drops gear that could be your next upgrade, a clean crafting base, or quick fuel for orbs. Because this game builds strong gear from the ground up rather than wiping weak drops clean, fast loot checks save hundreds of orbs. This guide takes you step by step from base frames, <span class="inline-code">Alt</span> checks, and drop tiers through loot sorting, filters, crafting rules, and a full slot sheet. Throughout this guide, hover or click any underlined game term to open its real PoE2 card.
         </p>
         <div class="editorial-meta">Verified for Path of Exile 2 Patch 1.0.1 (Conquerors of Wraeclast, December 23, 2026) · 83 interactive tooltips</div>
       </header>
@@ -121,7 +122,7 @@
         <aside class="editorial-note is-warning">
           <div class="editorial-note-title">Watch the tier number flip between ground labels and Alt view</div>
           <p>
-            On the floor before you check a drop, higher tier numbers win: a <span class="poe-term" data-tooltip="unidentified-tier" tabindex="0" role="button">(Tier 5)</span> drop cuts weak low rolls on its first check, beating <span class="inline-code">(Tier 2)</span>. Once you check that drop in your bag, however, the tier scale flips completely. Inside the <span class="inline-code">Alt</span> view, that flipped tier scale marks <span class="poe-term" data-tooltip="modifier-tier-t1" tabindex="0" role="button">T1</span> as the best roll rank and <span class="inline-code">T9</span> as the worst. Since the ground tier boost ends right after that first check, never keep a bad Rare hoping later orbs stay high tier.
+            On the floor before you check a drop, higher tier numbers win: a <span class="poe-term" data-tooltip="unidentified-tier" tabindex="0" role="button">(Tier 5)</span> drop cuts weak low rolls on its first check, beating <span class="inline-code">(Tier 2)</span>. Once you check that drop in your bag, however, the tier scale flips completely. Inside the <span class="inline-code">Alt</span> view, that flipped tier scale marks <span class="poe-term" data-tooltip="modifier-tier-t1" tabindex="0" role="button">T1</span> as the best roll rank and <span class="inline-code">T9</span> as the worst. Since that floor boost ends right after first identify, never keep a bad Rare hoping later orbs stay high tier; see <a href="#sec-drop-tiers">Chapter 4</a> for the full breakdown.
           </p>
         </aside>
 
@@ -491,12 +492,213 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 4: EVERYDAY LOOT TRIAGE ==================== -->
-      <section class="guide-section" id="sec-triage">
-        <h2>4. Everyday loot triage: the 5-step wizard &amp; 7-way fate matrix</h2>
+      <!-- ==================== CHAPTER 4: UNIDENTIFIED DROP TIERS ==================== -->
+      <section class="guide-section" id="sec-drop-tiers">
+        <h2>4. Unidentified drop tiers: how (Tier 2)–(Tier 5) raise the roll floor</h2>
 
         <p>
-          Now that you can read Line 2, blue local stats, and hidden item level, you can sort a full bag of map drops in seconds. Every drop belongs to seven clear fates. You can wear it, craft it, sell it, salvage it, disenchant it, mix three copies at the bench, or vendor it for Gold. Never guess at town. Rather than guessing each drop, run it down the three fast gates mapped in the flowchart below.
+          Once you understand how hidden <span class="poe-term" data-tooltip="item-level" tabindex="0" role="button">Item Level</span> sets your upper roll limit, ground labels from <span class="poe-term" data-tooltip="unidentified-tier" tabindex="0" role="button">(Tier&nbsp;2)</span> to <span class="inline-code">(Tier&nbsp;5)</span> make instant sense. Every drop relies on three clear parts. Line 2's <span class="poe-term" data-tooltip="base-item-chassis" tabindex="0" role="button">Base Item</span> decides which stat types can roll at all, since Movement Speed rolls only on boots while base Energy Shield or Physical Damage belongs to the chassis. Item level then sets the permanent <strong>ceiling</strong> from level 1 upward, and drop tiers never raise, lower, or limit that level. Instead, a drop tier raises the <strong>floor</strong> on first identify only, cutting weak low tiers so <span class="inline-code">Tier&nbsp;5</span> beats <span class="inline-code">Tier&nbsp;4</span> down to untiered gear.
+        </p>
+
+        <p>
+          That floor-raising rule works just like <span class="poe-term" data-tooltip="greater-perfect-orbs" tabindex="0" role="button">Greater and Perfect crafting orbs</span> later in the game. For example, a Perfect <span class="poe-term" data-tooltip="orb-of-transmutation" tabindex="0" role="button">Orb of Transmutation</span> lifts the modifier floor to level 70, narrowing an item level 82 pool from <span class="mono">1–82</span> to <span class="mono">70–82</span>. Unidentified <span class="inline-code">(Tier&nbsp;2–5)</span> drops apply that same principle automatically on first identify, except they print no fixed minimum level number. Once you identify the drop, that bonus vanishes for good. Any normal Regal, Exalted, or Chaos Orb afterward draws from the full level 1 pool again unless you spend Greater or Perfect orbs, as the range diagram below shows.
+        </p>
+
+        <!-- BESPOKE INLINE SVG #3: UNIDENTIFIED DROP TIER FLOOR VS ILVL CEILING -->
+        <figure class="visual-figure">
+          <svg id="svg-drop-tier-floor" class="guide-svg" viewBox="0 0 840 404" role="img" aria-labelledby="svg-drop-tier-floor-title svg-drop-tier-floor-desc">
+            <title id="svg-drop-tier-floor-title">Unidentified Drop Tiers vs. Item Level Ceiling Range Diagram</title>
+            <desc id="svg-drop-tier-floor-desc">Horizontal modifier level range chart from Level 1 to Level 82 comparing five cases: an untiered ilvl 82 drop spanning the full Level 1 to 82 pool, a Tier 2 ilvl 82 drop with light low-tier pruning, a Tier 5 ilvl 82 drop with wide low-tier pruning on first identify only, a Perfect Orb of Transmutation or Augmentation locking an exact Level 70 to 82 crafting floor, and a Tier 5 ilvl 40 drop hard-stopped by a vermilion ilvl 40 ceiling line so it still cannot roll Level 82 35% Movement Speed or 41 to 45% Resistances.</desc>
+
+            <defs>
+              <pattern id="dt-pruned" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="8" height="8" fill="#101216"/>
+                <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(143,147,158,0.16)" stroke-width="2"/>
+              </pattern>
+            </defs>
+
+            <!-- Title & Inline Key -->
+            <text x="20" y="24" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#f2f1ed">Modifier level pool: drop-tier floor vs. permanent ilvl ceiling</text>
+
+            <rect x="20" y="35" width="14" height="10" rx="2" fill="url(#dt-pruned)" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="2 2"/>
+            <text x="40" y="44" font-family="Inter, sans-serif" font-size="10.8" fill="#b0b3be">Pruned low-tier zone</text>
+
+            <rect x="178" y="35" width="14" height="10" rx="2" fill="rgba(240,168,48,0.22)" stroke="#f0a830" stroke-width="1"/>
+            <text x="198" y="44" font-family="Inter, sans-serif" font-size="10.8" fill="#b0b3be">Active rollable pool</text>
+
+            <line x1="328" y1="34" x2="328" y2="46" stroke="#22b58b" stroke-width="2"/>
+            <text x="338" y="44" font-family="Inter, sans-serif" font-size="10.8" fill="#b0b3be">ilvl 82 ceiling</text>
+
+            <line x1="434" y1="34" x2="434" y2="46" stroke="#e8684a" stroke-width="2.2"/>
+            <text x="444" y="44" font-family="Inter, sans-serif" font-size="10.8" fill="#b0b3be">ilvl 40 hard ceiling</text>
+
+            <!-- Top Modifier-Level Scale Axis (Lvl 1 = x:226, Lvl 82 = x:802, width = 576) -->
+            <line x1="226" y1="76" x2="802" y2="76" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+
+            <line x1="226" y1="72" x2="226" y2="76" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+            <text x="226" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#b0b3be">Lvl 1</text>
+
+            <line x1="361" y1="72" x2="361" y2="76" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+            <text x="361" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8f939e">Lvl 20</text>
+
+            <line x1="503" y1="72" x2="503" y2="76" stroke="#e8684a" stroke-width="1.2"/>
+            <text x="503" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#e8684a">Lvl 40</text>
+
+            <line x1="646" y1="72" x2="646" y2="76" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+            <text x="646" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8f939e">Lvl 60</text>
+
+            <line x1="717" y1="72" x2="717" y2="76" stroke="#22b58b" stroke-width="1.2"/>
+            <text x="717" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#22b58b">Lvl 70</text>
+
+            <line x1="802" y1="72" x2="802" y2="76" stroke="#22b58b" stroke-width="1.5"/>
+            <text x="802" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#22b58b">Lvl 82</text>
+
+            <!-- Subtle Vertical Gridlines -->
+            <line x1="226" y1="76" x2="226" y2="366" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="361" y1="76" x2="361" y2="366" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="503" y1="76" x2="503" y2="304" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="646" y1="76" x2="646" y2="366" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="717" y1="76" x2="717" y2="304" stroke="rgba(34,181,139,0.18)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="802" y1="76" x2="802" y2="304" stroke="#22b58b" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.75"/>
+
+            <!-- ROW 1: Untiered ilvl 82 drop -->
+            <text x="20" y="103" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f2f1ed">Untiered ilvl 82 drop</text>
+            <text x="20" y="119" font-family="Inter, sans-serif" font-size="10.8" fill="#8f939e">Full pool · no floor boost</text>
+
+            <rect x="226" y="88" width="576" height="38" rx="4" fill="rgba(143,147,158,0.15)" stroke="#8f939e" stroke-width="1.3"/>
+            <text x="514" y="111" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#e6e4de">Full Lvl 1–82 pool · weak Act 1 tiers still in pool</text>
+
+            <!-- ROW 2: (Tier 2) ilvl 82 drop -->
+            <text x="20" y="157" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#56b4e9">(Tier 2) ilvl 82 drop</text>
+            <text x="20" y="173" font-family="Inter, sans-serif" font-size="10.8" fill="#b0b3be">Light low-tier pruning</text>
+
+            <rect x="226" y="142" width="124" height="38" rx="4" fill="url(#dt-pruned)" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="288" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.8" fill="#8f939e">Pruned</text>
+            <rect x="350" y="142" width="452" height="38" rx="4" fill="#101216"/>
+            <rect x="350" y="142" width="452" height="38" rx="4" fill="rgba(86,180,233,0.16)" stroke="#56b4e9" stroke-width="1.4"/>
+            <text x="576" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#e6e4de">Narrowed active pool up to Lvl 82 (first identify only)</text>
+
+            <!-- ROW 3: (Tier 5) ilvl 82 drop -->
+            <text x="20" y="211" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#f0a830">(Tier 5) ilvl 82 drop</text>
+            <text x="20" y="227" font-family="Inter, sans-serif" font-size="10.8" fill="#b0b3be">Strongest drop pruning</text>
+
+            <rect x="226" y="196" width="348" height="38" rx="4" fill="url(#dt-pruned)" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="400" y="219" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8f939e">Wide low-tier zone cut out on first identify</text>
+            <rect x="574" y="196" width="228" height="38" rx="4" fill="#101216"/>
+            <rect x="574" y="196" width="228" height="38" rx="4" fill="rgba(240,168,48,0.18)" stroke="#f0a830" stroke-width="1.5"/>
+            <text x="688" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#f0a830">Tight top pool → Lvl 82</text>
+            <text x="688" y="227" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.2" fill="#e6e4de">1st ID only · no printed floor</text>
+
+            <!-- ROW 4: Perfect Transmute / Aug (ilvl 82) -->
+            <text x="20" y="265" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#22b58b">Perfect Transmute / Aug</text>
+            <text x="20" y="281" font-family="Inter, sans-serif" font-size="10.8" fill="#b0b3be">ilvl 82 · fixed craft floor</text>
+
+            <rect x="226" y="250" width="491" height="38" rx="4" fill="url(#dt-pruned)" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="471" y="273" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8f939e">Orb analogy: Lvl 1–69 excluded by fixed craft floor</text>
+            <rect x="717" y="250" width="85" height="38" rx="4" fill="#101216"/>
+            <rect x="717" y="250" width="85" height="38" rx="4" fill="rgba(34,181,139,0.22)" stroke="#22b58b" stroke-width="1.6"/>
+            <text x="759.5" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#22b58b">Lvl 70–82</text>
+            <text x="759.5" y="281" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#e6e4de">fixed floor</text>
+
+            <!-- Divider separating ilvl 82 pool from ilvl 40 ceiling warning -->
+            <line x1="20" y1="304" x2="816" y2="304" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+            <!-- ROW 5: (Tier 5) ilvl 40 drop -->
+            <text x="20" y="334" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#e8684a">(Tier 5) ilvl 40 drop</text>
+            <text x="20" y="350" font-family="Inter, sans-serif" font-size="10.8" fill="#b0b3be">Low ceiling stops rolls</text>
+
+            <rect x="226" y="318" width="152" height="40" rx="4" fill="url(#dt-pruned)" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="302" y="342" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.8" fill="#8f939e">Low tiers pruned</text>
+
+            <rect x="378" y="318" width="125" height="40" rx="4" fill="#101216"/>
+            <rect x="378" y="318" width="125" height="40" rx="4" fill="rgba(197,139,224,0.18)" stroke="#c58be0" stroke-width="1.4"/>
+            <text x="440.5" y="342" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#f2f1ed">Active ≤ Lvl 40</text>
+
+            <rect x="503" y="318" width="299" height="40" rx="4" fill="rgba(232,104,74,0.10)" stroke="#e8684a" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="652.5" y="335" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#e8684a">Blocked by ilvl 40 ceiling</text>
+            <text x="652.5" y="350" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#e6e4de">Cannot roll Lvl 82 35% MS or 41–45% Res</text>
+
+            <!-- Hard Vermilion Ceiling Stop Bar -->
+            <line x1="503" y1="311" x2="503" y2="365" stroke="#e8684a" stroke-width="2.5"/>
+
+            <!-- Bottom Footnote -->
+            <text x="420" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.8" fill="#8f939e">Note: Tier 2–5 floor positions are illustrative (no fixed level is printed); ilvl 40, Lvl 70, and ilvl 82 bounds are exact.</text>
+          </svg>
+          <figcaption>Figure 3. Unidentified drop tiers narrow each stat family from the bottom up on first identify only—mirroring Greater and Perfect orbs while keeping every stat family's top tier (T1) alive and leaving the permanent item level ceiling untouched.</figcaption>
+        </figure>
+
+        <p>
+          Look at the top three bars in Figure 3 to see how two twin bases split apart on the floor. Suppose two Rare level 82 <strong>Sekhema Sandals</strong> (base <span class="mono">83</span> Energy Shield, Req. Level 80) drop in the same map. Because an untiered pair leaves Act 1 brackets open, it can still roll <span class="mono">10%</span> Movement Speed, <span class="mono">+14</span> maximum Energy Shield, and <span class="mono">+9%</span> Fire Resistance. By contrast, a <span class="inline-code">(Tier&nbsp;5)</span> pair trims those bottom brackets away on first identify. As a result, its rolls cluster near the level 82 ceiling, hitting top brackets like <span class="mono">T1 35%</span> Movement Speed, <span class="mono">T1 +54</span> Energy Shield (<span class="mono">48–60</span>), and <span class="mono">T1 +43%</span> Fire Resistance (<span class="mono">41–45%</span>).
+        </p>
+
+        <p>
+          Even a level 82 <span class="inline-code">(Tier&nbsp;5)</span> drop can still brick completely, however, because raising the floor never deletes an entire stat family from the roll pool. Instead, both drop tiers and Greater or Perfect orbs only prune weaker lower tiers inside each stat family. Even if all tiers sit below that floor—like Light Radius, Reduced Attribute Requirements, or a useful level 41 unlock—the game always preserves at least that family's highest tier (<span class="mono">T1</span>). High ranks never rescue bad stat choices.
+        </p>
+
+        <p>
+          Because every stat family on a slot owns its own <span class="mono">T1</span> rank, <span class="mono">T1</span> never guarantees a useful stat. For example, <span class="inline-code">(Tier&nbsp;5)</span> boots can still roll Life Regeneration, cutting Act 1 <span class="mono">+3–5</span> tiers up toward their verified top <span class="mono">18.1–23</span> Life per second Suffix. Likewise, a <span class="poe-term" data-tooltip="warmonger-bow" tabindex="0" role="button">Warmonger Bow</span> <span class="inline-code">(Tier&nbsp;5)</span> can roll <span class="mono">T1</span> Reduced Attribute Requirements, <span class="mono">T2</span> Light Radius plus Accuracy, <span class="mono">T1</span> Mana on Kill, and <span class="mono">T2</span> Stun Duration. Meanwhile, Figure 3's bottom bar proves item level still caps the ceiling. A level 40 <span class="inline-code">(Tier&nbsp;5)</span> boot still cannot roll <span class="mono">35%</span> Movement Speed or <span class="mono">41–45%</span> Resistances, whereas level 82+ <span class="inline-code">(Tier&nbsp;4–5)</span> pairs both peaks.
+        </p>
+
+        <p>
+          That same floor boost explains why blue Magic <span class="inline-code">(Tier&nbsp;4–5)</span> drops are prized by endgame crafters. Since Magic items roll only one or two stats while pruning weak low tiers away on first identify, they give you the cleanest starter bases in the game. For example, one click can reveal <span class="mono">T1 35%</span> Movement Speed on boots or <span class="mono">+3</span> Spell Skills on wands and amulets. Best of all, zero junk mods clog your other slots before your next <span class="poe-term" data-tooltip="orb-of-augmentation" tabindex="0" role="button">Orb of Augmentation</span> or <span class="poe-term" data-tooltip="essences-rework" tabindex="0" role="button">Essence</span>.
+        </p>
+
+        <p>
+          When two unidentified drops land together on the floor, compare their base and item level before chasing a higher tier label. On the exact same base and item level, <span class="mono">Tier&nbsp;5 &gt; Tier&nbsp;4 &gt; Tier&nbsp;3 &gt; Tier&nbsp;2 &gt; untiered</span> always wins. Across different bases or levels, however, a premier endgame base at level 82 <span class="inline-code">(Tier&nbsp;4)</span> still beats a weak low-level <span class="inline-code">(Tier&nbsp;5)</span> drop. Base chassis stats and item level stay permanent forever, whereas the drop tier fires just once on first identify. Compare all five Patch 1.0.1 drop-tier scenarios in the summary table below.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Drop comparison</th>
+                <th>What actually rolls</th>
+                <th>Why &amp; practical takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Same base &amp; ilvl 82</strong></td>
+                <td>Untiered vs. <span class="inline-code">(Tier&nbsp;5)</span> Rare <strong>Sekhema Sandals</strong> (<span class="mono">83</span> ES, Req. 80)</td>
+                <td>Untiered allows <span class="mono">10%</span> MS, <span class="mono">+14</span> ES, <span class="mono">+9%</span> Fire Res; <span class="inline-code">(Tier&nbsp;5)</span> pushes toward <span class="mono">T1 35%</span> MS, <span class="mono">+54</span> ES (<span class="mono">48–60</span>), <span class="mono">+43%</span> Fire Res (<span class="mono">41–45%</span>).</td>
+                <td>Same <span class="mono">ilvl 82</span> ceiling, higher floor — <span class="inline-code">(Tier&nbsp;5)</span> trims weak Act 1 tiers on first identify.</td>
+              </tr>
+              <tr>
+                <td><strong>2. High floor, wrong stats</strong></td>
+                <td><span class="poe-term" data-tooltip="warmonger-bow" tabindex="0" role="button">Warmonger Bow</span> <span class="inline-code">(Tier&nbsp;5)</span> or <span class="inline-code">(Tier&nbsp;5)</span> Boots at <span class="mono">ilvl 82</span></td>
+                <td>Bow: <span class="mono">T1</span> Reduced Attr. Req., <span class="mono">T2</span> Light Radius + Acc., <span class="mono">T1</span> Mana on Kill, <span class="mono">T2</span> Stun Duration. Boots: top <span class="mono">18.1–23</span> Life Regen/s Suffix instead of <span class="mono">+3–5</span>.</td>
+                <td>Floor pruning never deletes a stat family—every family keeps at least its own <span class="mono">T1</span>, even unwanted ones.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Low ilvl ceiling</strong></td>
+                <td><span class="mono">ilvl 40</span> <span class="inline-code">(Tier&nbsp;5)</span> vs. <span class="mono">ilvl 82</span> <span class="inline-code">(Tier&nbsp;5)</span> Boots</td>
+                <td><span class="mono">ilvl 40</span> still cannot roll <span class="mono">T1 35%</span> MS or <span class="mono">41–45%</span> Res; <span class="mono">ilvl 82</span> <span class="inline-code">(Tier&nbsp;4–5)</span> pairs top ceiling with top floor.</td>
+                <td>Drop tiers never raise <span class="mono">ilvl</span> — check item level with <span class="inline-code">Alt</span> before crafting.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Magic crafting bases</strong></td>
+                <td>Blue Magic <span class="inline-code">(Tier&nbsp;4–5)</span> <span class="mono">ilvl 82</span> Boots, Wands, or Amulets</td>
+                <td>Rolls only 1–2 stats with lows pruned, priming clean <span class="mono">T1 35%</span> MS or <span class="mono">+3</span> Spell Skills.</td>
+                <td>Zero junk mods blocking your next Augmentation, Essence, or Regal craft.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Choosing on the floor</strong></td>
+                <td>Premier <span class="mono">ilvl 82</span> <span class="inline-code">(Tier&nbsp;4)</span> vs. weak low-<span class="mono">ilvl</span> <span class="inline-code">(Tier&nbsp;5)</span></td>
+                <td>Same base &amp; <span class="mono">ilvl</span>: <span class="mono">Tier&nbsp;5 &gt; 4 &gt; 3 &gt; 2 &gt; untiered</span>; mixed drops: premier <span class="mono">ilvl 82</span> <span class="inline-code">(Tier&nbsp;4)</span> wins.</td>
+                <td>Base chassis and <span class="mono">ilvl</span> stay permanent forever; drop-tier pruning fires once.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 5: EVERYDAY LOOT TRIAGE ==================== -->
+      <section class="guide-section" id="sec-triage">
+        <h2>5. Everyday loot triage: the 5-step wizard &amp; 7-way fate matrix</h2>
+
+        <p>
+          Now that you can read Line 2, blue local stats, hidden item level, and drop tiers, you can sort a full bag of map drops in seconds. Every drop belongs to seven clear fates. You can wear it, craft it, sell it, salvage it, disenchant it, mix three copies at the bench, or vendor it for Gold. Never guess at town. Rather than guessing each drop, run it down the three fast gates mapped in the flowchart below.
         </p>
 
         <!-- BESPOKE INLINE SVG #3: 5-STEP DROP TRIAGE DECISION FLOWCHART -->
@@ -606,7 +808,7 @@
             <text x="330" y="373" font-family="Inter, sans-serif" font-size="11.8" font-weight="700" fill="#b0b3be">#7 Vendor for Gold</text>
             <text x="488" y="373" font-family="Inter, sans-serif" font-size="11.5" fill="#e6e4de">Plain junk → Gold for trade fees, respecs &amp; vendor Q</text>
           </svg>
-          <figcaption>Figure 3. Follow these three quick gates to route every drop in seconds. Always check for junk Uniques and quality or socket recycling before selling plain gear for Gold.</figcaption>
+          <figcaption>Figure 4. Follow these three quick gates to route every drop in seconds. Always check for junk Uniques and quality or socket recycling before selling plain gear for Gold.</figcaption>
         </figure>
 
         <p>
@@ -706,9 +908,9 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 5: LOOT FILTERS & HOTKEYS ==================== -->
+      <!-- ==================== CHAPTER 6: LOOT FILTERS & HOTKEYS ==================== -->
       <section class="guide-section" id="sec-filters">
-        <h2>5. Loot filters &amp; 5 essential in-game hotkeys</h2>
+        <h2>6. Loot filters &amp; 5 essential in-game hotkeys</h2>
 
         <p>
           Even after you learn loot triage, checking every drop by hand slows your maps down fast. A cloud-synced <span class="poe-term" data-tooltip="filterblade-neversink" tabindex="0" role="button">Loot Filter</span> solves that speed wall right away by doing most of your sorting on the floor. Good filters save hours. It marks <span class="inline-code">(Tier 2–5)</span> drops, Exceptional whites, level 81–82+ bases, Salvage gear, and top orbs with clear beams and sounds. At the same time, that filter hides low junk once you hit maps so you click less and clear faster.
@@ -791,9 +993,9 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 6: CRAFTING LADDER, TWO BENCHES & STOP-LOSS ==================== -->
+      <!-- ==================== CHAPTER 7: CRAFTING LADDER, TWO BENCHES & STOP-LOSS ==================== -->
       <section class="guide-section" id="sec-crafting">
-        <h2>6. Beginner-to-endgame crafting ladder, two benches &amp; stop-loss rules</h2>
+        <h2>7. Beginner-to-endgame crafting ladder, two benches &amp; stop-loss rules</h2>
 
         <p>
           Because Path of Exile 2 has no orb that wipes a Rare back to white, smart crafting climbs up in small, cheap steps. Start by testing a clean level 81–82+ white base with an <span class="poe-term" data-tooltip="orb-of-transmutation" tabindex="0" role="button">Orb of Transmutation</span> and an <span class="poe-term" data-tooltip="orb-of-augmentation" tabindex="0" role="button">Orb of Augmentation</span> (or check a <span class="inline-code">(Tier 4–5)</span> Magic drop). Once those two rolls fit your build, upgrade Magic to Rare with a <span class="poe-term" data-tooltip="regal-orb" tabindex="0" role="button">Regal Orb</span> or a Lesser, Normal, or Greater <span class="poe-term" data-tooltip="essences-rework" tabindex="0" role="button">Essence</span>. Those starter Essences work on Magic gear only and lock in a sure third stat.
@@ -890,11 +1092,11 @@
             <text x="446" y="326" font-family="Inter, sans-serif" font-size="11.5" fill="#e6e4de">• Upgrades 3 Waystones (+1 tier), Runes, Essences, Catalysts</text>
             <text x="446" y="352" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#e8684a">Trap: Output gear inherits the LOWEST ilvl of all 3 inputs!</text>
           </svg>
-          <figcaption>Figure 4. Craft upward from clean bases, obey both stop-loss gates, and keep Act 1's single-item Varric's Reforging Bench separate from Act 3's 3-to-1 Forgemaster's Bench.</figcaption>
+          <figcaption>Figure 5. Craft upward from clean bases, obey both stop-loss gates, and keep Act 1's single-item Varric's Reforging Bench separate from Act 3's 3-to-1 Forgemaster's Bench.</figcaption>
         </figure>
 
         <p>
-          As you enter maps, <span class="poe-term" data-tooltip="greater-perfect-orbs" tabindex="0" role="button">Greater and Perfect Currency Orbs</span> raise the lowest stat level a new roll can hit, cutting weak act rolls off top bases. Notice, however, that Transmute and Augment jump to higher floors (<span class="mono">44</span> and <span class="mono">70</span>) than Regal, Exalt, and Chaos (<span class="mono">35</span> and <span class="mono">50</span>). Meanwhile, <span class="poe-term" data-tooltip="orb-of-alchemy" tabindex="0" role="button">Orb of Alchemy</span> works on White or Magic gear and has no Greater or Perfect tier. Since item level still sets the ceiling, new players should sell early Perfect Orbs on Ange. Check every floor in the table below.
+          As you enter maps, <span class="poe-term" data-tooltip="greater-perfect-orbs" tabindex="0" role="button">Greater and Perfect Currency Orbs</span> raise the roll floor inside each stat family, cutting weak act tiers off top bases. Like <a href="#sec-drop-tiers">Chapter 4's</a> drop tiers, they never delete a stat family and always preserve at least each family's highest tier (<span class="mono">T1</span>), even below the floor. Notice, however, that Transmute and Augment use higher floors (<span class="mono">44</span> and <span class="mono">70</span>) than Regal, Exalt, and Chaos (<span class="mono">35</span> and <span class="mono">50</span>), while <span class="poe-term" data-tooltip="orb-of-alchemy" tabindex="0" role="button">Orb of Alchemy</span> has none. Since item level still caps the ceiling, sell early Perfect Orbs on Ange and check every floor in the table below.
         </p>
 
         <div class="table-scroll">
@@ -997,9 +1199,9 @@
         </details>
       </section>
 
-      <!-- ==================== CHAPTER 7: TOP 10 BEGINNER MISTAKES ==================== -->
+      <!-- ==================== CHAPTER 8: TOP 10 BEGINNER MISTAKES ==================== -->
       <section class="guide-section" id="sec-mistakes">
-        <h2>7. Top 10 beginner item &amp; crafting mistakes</h2>
+        <h2>8. Top 10 beginner item &amp; crafting mistakes</h2>
 
         <p>
           Even skilled players burn dozens of Exalts during their first week in Path of Exile 2 because old habits clash with ground-up crafting. Most costly crafting traps come down to three habits. First, players try to fix weak Rares instead of starting on clean high-level bases. Second, they mix up ground <span class="inline-code">(Tier 5)</span> tags with <span class="inline-code">Alt</span> <span class="inline-code">T1</span> ranks, and skip a fast <span class="inline-code">/</span> Market check before crafting. Read the ten common crafting mistakes below to dodge every trap right away.
@@ -1008,9 +1210,9 @@
         <ol class="prose-list mistakes-list" id="bases-mistakes-list" style="list-style:none; padding-left:0;"></ol>
       </section>
 
-      <!-- ==================== CHAPTER 8: REFERENCE APPENDIX — PREMIER BASES & 12-SLOT CHEAT SHEET ==================== -->
+      <!-- ==================== CHAPTER 9: REFERENCE APPENDIX — PREMIER BASES & 12-SLOT CHEAT SHEET ==================== -->
       <section class="guide-section" id="sec-slots">
-        <h2>8. Reference appendix: premier bases &amp; 12-slot drop cheat sheet</h2>
+        <h2>9. Reference appendix: premier bases &amp; 12-slot drop cheat sheet</h2>
 
         <p>
           Now that you see how base frames, item levels, triage gates, and crafting steps fit together, keep this reference handy during maps. Before reading individual rolls, scan the top bases table below to see which endgame frames veterans prize most. Bases like <span class="poe-term" data-tooltip="gemini-bow" tabindex="0" role="button">Gemini Bows</span>, <span class="poe-term" data-tooltip="vile-robe" tabindex="0" role="button">Vile Robes</span>, <span class="poe-term" data-tooltip="falconers-jacket" tabindex="0" role="button">Falconer's Jackets</span>, <span class="poe-term" data-tooltip="tasalian-focus" tabindex="0" role="button">Tasalian Focuses</span>, <span class="poe-term" data-tooltip="breach-ring" tabindex="0" role="button">Breach Rings</span>, and <span class="poe-term" data-tooltip="solar-amulet" tabindex="0" role="button">Solar Amulets</span> carry far higher ceilings than trap bases beside them.
@@ -1049,9 +1251,9 @@
         <div class="slot-list" id="slot-reference-list" style="max-width:var(--wide-max, 880px);"></div>
       </section>
 
-      <!-- ==================== CHAPTER 9: FLAGGED PATCH 1.0.1 EDGE CASES ==================== -->
+      <!-- ==================== CHAPTER 10: FLAGGED PATCH 1.0.1 EDGE CASES ==================== -->
       <section class="guide-section" id="sec-edge-cases">
-        <h2>9. Flagged Patch 1.0.1 edge cases</h2>
+        <h2>10. Flagged Patch 1.0.1 edge cases</h2>
 
         <p>
           Every core rule, threshold, and orb floor in this guide is checked against live <strong>Patch 1.0.1</strong> (<em>Conquerors of Wraeclast</em>, December 23, 2026). Even so, three narrow league or per-base details can shift in future patches or differ slightly across item types. Checking these three spots right in-game or on <span class="mono">poe2db.tw</span> before spending Divine Orbs keeps big crafts safe from rare edge bugs.

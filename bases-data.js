@@ -35,18 +35,22 @@ window.BASES_TOOLTIPS = {
   },
   "unidentified-tier": {
     name: "Unidentified Drop Tier (Tier 2 – Tier 5)",
-    subtitle: "Ground Loot Label — Higher Number Is BETTER",
+    subtitle: "Ground Loot Label — Raises Roll Floor, Never ilvl Ceiling",
     category: "rare",
     patch: "Patch 1.0.1",
-    props: ["Applies To: Unidentified Magic (Blue) & Rare (Yellow) Drops", "Direction: Tier 5 > Tier 4 > Tier 3 > Tier 2"],
+    props: [
+      "Applies To: Unidentified Magic (Blue) & Rare (Yellow) Drops",
+      "Direction: Tier 5 > Tier 4 > Tier 3 > Tier 2 > Untiered",
+      "Model: ilvl = Permanent Ceiling | Drop Tier = One-Time Floor"
+    ],
     explicits: [
-      "Cuts out weak low-tier filler stats when you first identify the drop. Higher numbers cut more junk.",
-      "Check every (Tier 4) and (Tier 5) Magic drop. They are the cheapest way to find clean 1–2 T1 starters."
+      "Prunes weaker low tiers inside each stat family on first identify (like Greater or Perfect orbs, without a printed floor level), while never raising, lowering, or limiting Item Level (ilvl).",
+      "Never deletes an entire stat family! Even if all tiers sit below the floor, every family keeps at least its own T1 (so Tier 5 boots can still roll top 18.1–23 Life Regen/s instead of +3–5)."
     ],
     warnings: [
-      "Works on first identify ONLY! The tier bonus ends right away and never carries to later orbs."
+      "Fires on first identify ONLY! Once identified, the floor boost vanishes and later normal Regal, Exalt, or Chaos clicks draw from Lvl 1 again."
     ],
-    note: "Watch the flip: on the ground, Tier 5 is best. Inside the Alt view, T1 is best!"
+    note: "Watch the flip: on the ground, (Tier 5) is best. Inside Alt view, T1 is best — and ilvl 82+ (Tier 4–5) Magic drops make the cleanest 1–2 T1 starters!"
   },
   "modifier-tier-t1": {
     name: "Identified Modifier Tier (T1 = BEST)",
@@ -580,12 +584,13 @@ window.BASES_TOOLTIPS = {
   },
   "greater-perfect-orbs": {
     name: "Greater & Perfect Currency Orbs",
-    subtitle: "Minimum Stat Level Floors",
+    subtitle: "Minimum Stat Level Floors (Preserves Each Family's T1)",
     category: "currency",
     patch: "Patch 1.0.1",
     props: ["Transmute & Augment: Greater = Lvl 44 | Perfect = Lvl 70", "Regal, Exalt & Chaos: Greater = Lvl 35 | Perfect = Lvl 50"],
     explicits: [
-      "Sets a guaranteed minimum stat level floor on the new roll, blocking weak Act 1 rolls on endgame gear."
+      "Prunes weaker lower tiers inside each stat family below the orb's level floor, blocking weak Act 1 rolls on endgame bases.",
+      "Never deletes an entire stat family! Even if all tiers of a family sit below the floor (e.g. Light Radius or a Lvl 41 T1 unlock), at least its highest available tier (T1) stays in the pool."
     ],
     warnings: [
       "Item level is still the ceiling! A Perfect Orb on an ilvl 40 item cannot roll above level 40. Sell Perfect Orbs early on Ange!"
@@ -1099,7 +1104,7 @@ window.FATE_MATRIX_DATA = [
     badgeClass: "badge-patch",
     when: `High-level or ${bt("exceptional-items", "Exceptional")} White base, 1–2 T1 Magic base, 3+ matching Rare with an ${bt("open-affix-slot", "open slot")}, or T1 ${bt("fractured-item", "Fractured")} base.`,
     output: "Turns clean drops into endgame upgrades or big sales.",
-    watchout: "Follow the 5 Stop-Loss Guardrails in Chapter 6 and walk away early if early rolls miss."
+    watchout: "Follow the 5 Stop-Loss Guardrails in Chapter 7 and walk away early if early rolls miss."
   },
   {
     num: 3,
