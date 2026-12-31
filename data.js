@@ -13,13 +13,13 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Drop Level: 5", "Standard Cap: 20% (40% on Serle's Grit 1H Maces)"],
     explicits: [
-      "Improves the quality of a Martial Weapon (Axes, Bows, Crossbows, Claws, Daggers, Flails, Maces, Quarterstaves, Spears, Swords, Druid Talismans).",
-      "Each 1% Quality grants +1% MORE local Physical Damage (multiplicative with local % increased Phys & Iron Runes)."
+      "Adds quality to any Martial Weapon, including Bows, Swords, Maces, Spears, and Druid Talismans.",
+      "Each 1% quality gives +1% MORE local Physical damage. It multiplies your base damage, flat rolls, and Iron Runes."
     ],
     warnings: [
-      "Scales Physical Damage ONLY — pure Elemental/Chaos bases (Crackling Quarterstaff, Cultist Bow) gain 0 base damage unless they roll flat local Physical Damage."
+      "Boosts Physical damage ONLY. Pure elemental or chaos bases (like Crackling Quarterstaff or Cultist Bow) gain zero base damage."
     ],
-    note: "Salvaging quality martial weapons returns 1 Whetstone per full 5% quality + proportional remainder chance."
+    note: "Salvage quality weapons for 1 Whetstone per 5% quality, plus a 20% chance per leftover 1%."
   },
   "armourers-scrap": {
     name: "Armourer's Scrap",
@@ -28,13 +28,13 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Drop Level: 5", "Standard Cap: 20%"],
     explicits: [
-      "Improves the quality of Body Armour, Helmets, Gloves, Boots, Shields, Bucklers, and Focuses.",
-      "Each 1% Quality grants +1% MORE local Defences: Armour, Evasion Rating, Energy Shield, and Runic Ward."
+      "Adds quality to Body Armour, Helmets, Gloves, Boots, Shields, Bucklers, and Focuses.",
+      "Each 1% quality gives +1% MORE local Armour, Evasion, Energy Shield, or Runic Ward."
     ],
     warnings: [
-      "Does NOT scale Block Chance, Spirit, Attributes, Resistances, Life, Mana, or Movement Speed. Use on Focuses (NOT Arcanist's Etcher!)."
+      "Never boosts Block Chance, Spirit, Life, Mana, Resists, or Move Speed. Use Scraps on Focuses — not Arcanist's Etchers!"
     ],
-    note: "Salvaging quality armour/shields/bucklers/focuses returns 1 Scrap per full 5% quality + remainder chance."
+    note: "Salvage quality armour or focuses for 1 Scrap per 5% quality, plus a 20% chance per leftover 1%."
   },
   "arcanists-etcher": {
     name: "Arcanist's Etcher",
@@ -43,13 +43,13 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Drop Level: 5", "Standard Cap: 20%"],
     explicits: [
-      "Improves the quality of Wands, Staves, and Sceptres exclusively.",
-      "Each 1% Quality grants +1% Quality to the inherent skill granted by that weapon."
+      "Adds quality to Wands, Staves, and Sceptres only.",
+      "Each 1% quality gives +1% quality to the weapon's built-in skill."
     ],
     warnings: [
-      "Does NOT apply to Focuses (use Armourer's Scrap) and NEVER scales Sceptre Spirit. Does not scale Spell Damage, Cast Speed, Mana, or +Level affixes."
+      "Does not work on Focuses (use Armourer's Scrap). Never scales Sceptre Spirit, Spell Damage, Cast Speed, Mana, or +Skill Levels."
     ],
-    note: "Hold Alt / expand Advanced Details on the granted skill card to inspect exact quality scaling."
+    note: "Hold Alt on the weapon's built-in skill card to see what its quality boosts."
   },
   "glassblowers-bauble": {
     name: "Glassblower's Bauble",
@@ -58,13 +58,13 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Standard Cap: 20%"],
     explicits: [
-      "Improves the quality of a Life Flask or Mana Flask.",
-      "Each 1% Quality grants +1% MORE Life or Mana recovery (multiplicative with increased Amount Recovered mods & passive tree flask nodes)."
+      "Adds quality to a Life Flask or Mana Flask.",
+      "Each 1% quality gives +1% MORE Life or Mana healed. It multiplies your flask mods and tree nodes."
     ],
     warnings: [
-      "CANNOT be applied to Charms! Charms gain quality strictly from natural drops (up to 20%) or Vaal Orbs (up to 23%) — even though salvaging quality Charms returns Baubles."
+      "CANNOT be used on Charms! Charms only drop with quality (up to 20%) or roll it from a Vaal Orb (up to 23%)."
     ],
-    note: "Does not directly alter flask duration, recovery rate, or charge consumption. Salvage quality flasks and charms at the Salvage Bench."
+    note: "Does not change flask duration or charges. Salvage quality flasks and charms at the Salvage Bench for Baubles."
   },
   "gemcutters-prism": {
     name: "Gemcutter's Prism (GCP)",
@@ -73,56 +73,56 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Gain per Click: +5% Quality (4 GCPs = 20%)", "Stack Size: 20", "Drop Level: 12"],
     explicits: [
-      "Applies uniformly to Active Skill Gems, Persistent Buff / Spirit Gems, and Meta Gems.",
-      "Quality persists when upgrading the gem with higher-level Uncut Skill Gems."
+      "Works on Active Skill Gems, Spirit Buff Gems, and trigger Meta Gems.",
+      "Your quality stays intact when you level the gem up with higher Uncut Skill Gems."
     ],
     warnings: [
-      "CANNOT be used on Standard or Lineage Support Gems (no quality stat) or Item/Ascendancy-Granted Skills. Gems CANNOT be salvaged or vendored for GCPs."
+      "Cannot be used on Support Gems, Lineage Supports, or built-in item skills. Gems cannot be salvaged or sold for GCPs."
     ],
-    note: "Farmed via world drops (ilvl 12+), bosses, strongboxes, and Currency Exchange (Ange in Act 4 Kingsmarch)."
+    note: "Drops from Level 12+ monsters, bosses, and strongboxes. You can also buy GCPs from Ange in Act 4 Kingsmarch."
   },
   "vaal-orb": {
     name: "Vaal Orb",
     subtitle: "Stackable Currency — Corruption",
     category: "corrupted",
     patch: "Patch 1.0.1",
-    props: ["Outcomes: ~4 Mutually Exclusive Buckets (~25% each)"],
+    props: ["Outcomes: ~4 Equal Buckets (~25% each)"],
     explicits: [
-      "Permanently modifies an item unpredictably and stamps it Corrupted.",
-      "Caster Weapons, Flasks & Charms: Can nudge Quality by ±10% (clamped 0%–23%).",
-      "Skill Gems: Quality shift (capped at 23%), ±1 Level, ±1 Socket, or No Change.",
-      "Martial Weapons & Armour: Adds +1 Augment Socket instead of altering quality."
+      "Changes an item at random and locks it as Corrupted for good.",
+      "Caster weapons, flasks, and charms can shift quality by ±10% (clamped at 0%–23%).",
+      "Skill gems can shift quality (up to 23%), gain or lose 1 Level, gain or lose 1 Socket, or stay the same.",
+      "Martial weapons and armour can gain +1 Augment Socket instead of changing quality."
     ],
-    corrupted: "Corrupted — Locks item from standard currencies & Catalysts",
+    corrupted: "Corrupted — Locks gear from normal orbs and Catalysts",
     warnings: [
-      "Always finish maxing quality, sockets, runes, and crafting BEFORE Vaaling. Corrupted Skill Gems CAN still be leveled via Uncut Skill Gems."
+      "Finish maxing quality, sockets, runes, and stats BEFORE clicking a Vaal Orb. Corrupted Skill Gems CAN still be leveled with Uncut Gems."
     ]
   },
   "crystallised-corruption": {
     name: "Crystallised Corruption",
-    subtitle: "Vaal Currency — Skill Gem Double Corruption",
+    subtitle: "Vaal Currency — Skill Gem Double Corrupt",
     category: "corrupted",
     patch: "Atziri's Temple",
     props: ["Target: Already-Corrupted Skill Gems Only"],
     explicits: [
-      "Modifies a Corrupted Skill Gem unpredictably or destroys it.",
-      "Eliminates BOTH 'No Change' and any outcome bucket already rolled on the gem."
+      "Rolls a second corruption on an already-corrupted Skill Gem, or destroys it.",
+      "Skips both 'No Change' and any roll the gem already hit."
     ],
-    corrupted: "Double-Corruption Gem Gamble (Destruction Risk)",
-    note: "Endgame loop: Start from a corrupted 23% Quality gem to eliminate the Quality bucket and boost odds of landing +1 Level (Level 21 / 23% Quality)."
+    corrupted: "High-Risk Gem Gamble (Can Destroy the Gem)",
+    note: "Best loop: start with a 23% corrupted gem to skip the Quality roll and raise your odds of hitting +1 Level."
   },
   "architects-orb": {
     name: "Architect's Orb",
-    subtitle: "Vaal Currency — Equipment Double Corruption",
+    subtitle: "Vaal Currency — Gear Double Corrupt",
     category: "corrupted",
     patch: "Atziri's Temple",
     props: ["Source: Fate of the Vaal / Locus of Corruption"],
     explicits: [
-      "Double-corrupts an already-Corrupted equipment piece or jewel (50% chance to add a 2nd corruption enchantment, or destroys the item).",
-      "Can still be used on items corrupted by a failed Vaal Infuser."
+      "Has a 50% chance to add a second corrupt bonus to Corrupted gear or a jewel, or destroys the item.",
+      "Still works on items corrupted by a failed Vaal Infuser."
     ],
-    corrupted: "Does not unlock or restore quality crafting",
-    note: "Finish all quality, sockets, and affixes before initial corruption."
+    corrupted: "Does not unlock or fix quality crafting",
+    note: "Finish all quality, sockets, and mods before the first Vaal Orb."
   },
   "artificers-orb": {
     name: "Artificer's Orb & Shards",
@@ -131,10 +131,10 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["10 Artificer's Shards = 1 Artificer's Orb"],
     explicits: [
-      "Adds an Augment/Rune Socket to a Martial Weapon or Armour piece (up to base socket cap).",
-      "Salvaging any item with Augment Sockets at the Salvage Bench yields 1 Artificer's Shard per socket."
+      "Adds one Rune or Augment Socket to a Martial Weapon or Armour piece, up to its socket limit.",
+      "Salvaging gear with Rune Sockets at the Salvage Bench gives 1 Artificer's Shard per socket."
     ],
-    note: "Not a quality currency itself, but shares the Salvage Bench ecosystem alongside quality gear."
+    note: "Not a quality orb, but it shares the Salvage Bench loop with quality drops."
   },
 
   /* ==================== 4 VAAL INFUSERS ==================== */
@@ -143,38 +143,38 @@ window.POE2_TOOLTIPS = {
     subtitle: "Vaal Over-Quality Currency — Martial Weapons",
     category: "corrupted",
     patch: "Atziri's Temple",
-    props: ["Stack Size: 10", "Prerequisite: Item must be ≥ Max Quality", "Cap: +10% above Max (30% std / 50% on 40%-max 1H Maces)"],
+    props: ["Stack Size: 10", "Must Be: ≥ Max Quality", "Cap: +10% past Max (30% std / 50% on 40%-max 1H Maces)"],
     explicits: [
-      "Improves the quality of a Martial Weapon, exceeding maximum quality by up to +10% with a chance of Corrupting it.",
-      "Non-bricking: Cannot reroll affixes or destroy the item — failure simply adds Corrupted."
+      "Pushes a Martial Weapon up to +10% past its quality cap, with a chance to mark it Corrupted.",
+      "Safe on stats: it can never reroll mods or break the weapon — failure only adds Corrupted."
     ],
-    corrupted: "~0% corrupt risk at 20%; +~5% per point above 20% (~9–15% for clean 30%)",
-    note: "Farmed in Atziri's Temple (Corruption Chamber / T3+ Smithy & Golden Forge / Royal Trove). Pushes Serle's Grit / Legacy of Serle's Grit 1H Maces from 40% → 50%."
+    corrupted: "~0% corrupt chance at 20%; rises ~5% per point (~9–15% for clean 30%)",
+    note: "Drops in Atziri's Temple (Corruption Chamber, Tier 3+ Smithy or Golden Forge, Royal Trove). Pushes 40% Serle's Grit 1H Maces to 50%."
   },
   "vaal-armourers-infuser": {
     name: "Vaal Armourer's Infuser",
     subtitle: "Vaal Over-Quality Currency — Armour & Focuses",
     category: "corrupted",
     patch: "Atziri's Temple",
-    props: ["Stack Size: 10", "Prerequisite: Item must be ≥ Max Quality", "Cap: Up to 30% Quality"],
+    props: ["Stack Size: 10", "Must Be: ≥ Max Quality", "Cap: Up to 30% Quality"],
     explicits: [
-      "Improves the quality of Armour, Shields, Bucklers, or Focuses, exceeding maximum quality by up to +10% with a chance of Corrupting it."
+      "Pushes Armour, Shields, Bucklers, or Focuses up to +10% past their quality cap, with a chance to mark them Corrupted."
     ],
-    corrupted: "Non-bricking corruption risk (~9–15% community odds for uncorrupted 30%)",
-    note: "Best used on blank or cheap Normal/Magic bases before committing expensive affix crafting currency."
+    corrupted: "Never breaks stats (~9–15% odds for a clean uncorrupted 30%)",
+    note: "Use on blank or cheap white/magic bases first before spending big orbs on stats."
   },
   "vaal-arcanists-infuser": {
     name: "Vaal Arcanist's Infuser",
     subtitle: "Vaal Over-Quality Currency — Caster Weapons",
     category: "corrupted",
     patch: "Atziri's Temple",
-    props: ["Stack Size: 10", "Prerequisite: Item must be ≥ Max Quality", "Cap: Up to 30% Quality"],
+    props: ["Stack Size: 10", "Must Be: ≥ Max Quality", "Cap: Up to 30% Quality"],
     explicits: [
-      "Improves the quality of a Wand, Staff, or Sceptre, exceeding maximum quality by up to +10% with a chance of Corrupting it.",
-      "Directly scales the weapon's inherent granted skill up to 30% Quality."
+      "Pushes a Wand, Staff, or Sceptre up to +10% past its quality cap, with a chance to mark it Corrupted.",
+      "Boosts the weapon's built-in skill all the way to 30% quality."
     ],
     warnings: [
-      "Does NOT apply to Focuses (use Vaal Armourer's Infuser). Do not blind-Vaal a 30% caster weapon — interaction with Vaal Orb's 23% cap outcome is unverified."
+      "Does not work on Focuses (use Vaal Armourer's Infuser). Do not blind-Vaal a 30% caster weapon — the 23% Vaal roll rule is unconfirmed."
     ]
   },
   "vaal-catalysing-infuser": {
@@ -182,15 +182,15 @@ window.POE2_TOOLTIPS = {
     subtitle: "Vaal Over-Quality Currency — Rings & Amulets",
     category: "corrupted",
     patch: "Atziri's Temple",
-    props: ["Stack Size: 10", "Prerequisite: Item must be ≥ Max Quality", "Cap: +10% above Max Quality"],
+    props: ["Stack Size: 10", "Must Be: ≥ Max Quality", "Cap: +10% past Max Quality"],
     explicits: [
-      "Improves the Catalyst quality of a Ring or Amulet, exceeding maximum quality by up to +10% with a chance of Corrupting it.",
-      "Pushes Unique Rings/Amulets (20% → 30%), Standard Rares w/ Essence of the Breach (40% → 50%), and Breach / Refined Breach Rings*."
+      "Pushes Catalyst quality on a Ring or Amulet up to +10% past its cap, with a chance to mark it Corrupted.",
+      "Pushes Unique jewellery to 30%, Rare jewellery with Essence of the Breach to 50%, and Breach Rings even higher*."
     ],
     warnings: [
-      "Verify in-game whether Patch 1.0.1 clamps Alternate/Catalyst quality above 50% on Breach Rings (70%/75%*) before committing mirror-tier currency."
+      "Check on a cheap test ring whether Patch 1.0.1 caps Breach Ring Catalyst quality at 50% before big crafts."
     ],
-    note: "Sourced from Atziri's Temple (T3+ Smithy / Golden Forge / Royal Trove after defeating Atziri)."
+    note: "Drops in Atziri's Temple (Tier 3+ Smithy, Golden Forge, or Royal Trove after beating Atziri)."
   },
 
   /* ==================== ALL 13 CATALYST FAMILIES ==================== */
@@ -201,10 +201,10 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Life", "Base Cap: 20%", "Jewel Version: Refined Flesh Catalyst"],
     explicits: [
-      "Adds quality that enhances Life modifiers on a Ring or Amulet (+1% increased magnitude per 1% Q, floored).",
-      "Replaces any other existing Catalyst quality type on the item."
+      "Boosts Life stats on a Ring or Amulet by +1% per 1% quality (always rounded down).",
+      "Clicking a new Catalyst type wipes any old Catalyst quality on the item."
     ],
-    note: "Farmed exclusively via the Genesis Tree (Monastery of the Keepers). Does NOT work on Belts."
+    note: "Drops only from the Genesis Tree (Monastery of the Keepers). Never works on Belts."
   },
   "neural-catalyst": {
     name: "Neural Catalyst",
@@ -213,10 +213,10 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Mana", "Base Cap: 20%", "Jewel Version: Refined Neural Catalyst"],
     explicits: [
-      "Adds quality that enhances Mana modifiers on a Ring or Amulet (+1% increased magnitude per 1% Q, floored).",
-      "High-value pairing with Dream Fragments and Archmage mana-stacking jewellery."
+      "Boosts Mana stats on a Ring or Amulet by +1% per 1% quality (always rounded down).",
+      "Top pick for Dream Fragments and Mana-stacking Archmage builds."
     ],
-    note: "Exclusive to the Genesis Tree. Overwrites prior Catalyst quality."
+    note: "Drops only from the Genesis Tree. Wipes any old Catalyst type."
   },
   "carapace-catalyst": {
     name: "Carapace Catalyst",
@@ -225,9 +225,9 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Defences (Armour, Evasion, Energy Shield)", "Base Cap: 20%", "Jewel Version: Refined Carapace Catalyst"],
     explicits: [
-      "Adds quality that enhances Defence modifiers (Armour, Evasion Rating, Energy Shield) on a Ring or Amulet (+1% per 1% Q, floored)."
+      "Boosts Armour, Evasion, and Energy Shield stats on a Ring or Amulet by +1% per 1% quality (rounded down)."
     ],
-    note: "Exclusive to the Genesis Tree."
+    note: "Drops only from the Genesis Tree. Never works on Belts."
   },
   "uul-netols-catalyst": {
     name: "Uul-Netol's Catalyst",
@@ -236,9 +236,9 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Physical", "Base Cap: 20%", "Jewel Version: Refined Uul-Netol's Catalyst"],
     explicits: [
-      "Adds quality that enhances Physical modifiers (flat physical damage to attacks, physical leech, etc.) on a Ring or Amulet."
+      "Boosts Physical stats (flat attack damage, Physical leech) on a Ring or Amulet by +1% per 1% quality."
     ],
-    note: "Exclusive to the Genesis Tree."
+    note: "Drops only from the Genesis Tree. Rounds down to whole numbers."
   },
   "xophs-catalyst": {
     name: "Xoph's Catalyst",
@@ -247,9 +247,9 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Fire", "Base Cap: 20%", "Jewel Version: Refined Xoph's Catalyst"],
     explicits: [
-      "Adds quality that enhances Fire modifiers (Fire Resistance, flat/increased Fire Damage, etc.) on a Ring or Amulet."
+      "Boosts Fire stats (Fire Resist and Fire Damage) on a Ring or Amulet by +1% per 1% quality."
     ],
-    note: "Scales both Implicits (e.g., Ruby Ring Fire Res) and Explicits carrying the Fire tag."
+    note: "Scales both top Ruby Ring Fire Resist and bottom Fire stats."
   },
   "tuls-catalyst": {
     name: "Tul's Catalyst",
@@ -258,10 +258,10 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Cold", "Base Cap: 20%", "Jewel Version: Refined Tul's Catalyst"],
     explicits: [
-      "Adds quality that enhances Cold modifiers (Cold Resistance, Cold Damage) on a Ring or Amulet.",
-      "Popular choice on Dream Fragments (Sapphire Ring) for Cold Resistance scaling."
+      "Boosts Cold stats (Cold Resist and Cold Damage) on a Ring or Amulet by +1% per 1% quality.",
+      "Great pick for Dream Fragments when you want extra Cold Resist."
     ],
-    note: "Exclusive to the Genesis Tree."
+    note: "Drops only from the Genesis Tree."
   },
   "eshs-catalyst": {
     name: "Esh's Catalyst",
@@ -270,9 +270,9 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Lightning", "Base Cap: 20%", "Jewel Version: Refined Esh's Catalyst"],
     explicits: [
-      "Adds quality that enhances Lightning modifiers (e.g., Topaz Ring Lightning Resistance implicit and Lightning Damage explicits)."
+      "Boosts Lightning stats (such as Topaz Ring Resist and Lightning Damage) on a Ring or Amulet."
     ],
-    note: "Exclusive to the Genesis Tree."
+    note: "Drops only from the Genesis Tree."
   },
   "chayulas-catalyst": {
     name: "Chayula's Catalyst",
@@ -281,9 +281,9 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Chaos", "Base Cap: 20%", "Jewel Version: Refined Chayula's Catalyst"],
     explicits: [
-      "Adds quality that enhances Chaos modifiers (Chaos Resistance, Chaos Damage) on a Ring or Amulet."
+      "Boosts Chaos stats (Chaos Resist and Chaos Damage) on a Ring or Amulet by +1% per 1% quality."
     ],
-    note: "Exclusive to the Genesis Tree."
+    note: "Drops only from the Genesis Tree."
   },
   "reaver-catalyst": {
     name: "Reaver Catalyst",
@@ -292,9 +292,9 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Attack", "Base Cap: 20%", "Jewel Version: Refined Reaver Catalyst"],
     explicits: [
-      "Adds quality that enhances Attack modifiers (Added Attack Damage, Accuracy, Attack Speed if tagged Attack) on a Ring or Amulet."
+      "Boosts Attack stats (Added Attack Damage, Accuracy, Attack-tagged speed) on a Ring or Amulet."
     ],
-    note: "Exclusive to the Genesis Tree."
+    note: "Drops only from the Genesis Tree."
   },
   "sibilant-catalyst": {
     name: "Sibilant Catalyst",
@@ -303,10 +303,10 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Caster (Spell / Caster)", "Base Cap: 20%", "Jewel Version: Refined Sibilant Catalyst"],
     explicits: [
-      "Adds quality that enhances Caster modifiers on a Ring or Amulet.",
-      "Flagship Endgame Breakpoint: Scales '+3 to Level of all Spell Skills' on Amulets to +4 at ≥34% Quality (via Essence of the Breach)!"
+      "Boosts Caster and Spell stats on a Ring or Amulet by +1% per 1% quality.",
+      "Key breakpoint: turns '+3 to Level of all Spell Skills' into +4 at 34%+ quality (via Essence of the Breach)!"
     ],
-    note: "Flooring rule: floor(3 × 1.20) = 3 (no gain at 20%); floor(3 × 1.34) = 4."
+    note: "Rounding rule: 3 × 1.20 = 3.6 (stays +3 at 20%). At 34%, 3 × 1.34 = 4.02 (jumps to +4!)."
   },
   "skittering-catalyst": {
     name: "Skittering Catalyst",
@@ -315,9 +315,9 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Speed", "Base Cap: 20%", "Jewel Version: Refined Skittering Catalyst"],
     explicits: [
-      "Adds quality that enhances Speed modifiers (Attack Speed, Cast Speed, Skill Speed, Projectile Speed) on a Ring or Amulet."
+      "Boosts Speed stats (Attack Speed, Cast Speed, Skill Speed, Projectile Speed) on a Ring or Amulet."
     ],
-    note: "Exclusive to the Genesis Tree."
+    note: "Drops only from the Genesis Tree."
   },
   "adaptive-catalyst": {
     name: "Adaptive Catalyst",
@@ -326,10 +326,10 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Attribute (Str, Dex, Int)", "Base Cap: 20%", "Jewel Version: Refined Adaptive Catalyst"],
     explicits: [
-      "Adds quality that enhances Attribute modifiers (Strength, Dexterity, Intelligence, All Attributes) on a Ring or Amulet.",
-      "Best-in-slot catalyst for Astramentis (up to 30% with Vaal Catalysing Infuser) and attribute-stacking Breach Rings."
+      "Boosts Strength, Dexterity, Intelligence, and All Attributes on a Ring or Amulet.",
+      "Best pick for Astramentis (up to 30% with Vaal Catalysing Infuser) and stat-stacking Breach Rings."
     ],
-    note: "Exclusive to the Genesis Tree."
+    note: "Drops only from the Genesis Tree."
   },
   "necrotic-catalyst": {
     name: "Necrotic Catalyst",
@@ -338,10 +338,10 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Scaled Tag: Minion", "Base Cap: 20%", "Jewel Version: Refined Necrotic Catalyst (Drop Lvl 50)"],
     explicits: [
-      "Adds quality that enhances Minion modifiers on a Ring or Amulet.",
-      "Flagship Endgame Breakpoint: Scales '+3 to Level of all Minion Skills' on Amulets to +4 at ≥34% Quality (via Essence of the Breach)!"
+      "Boosts Minion stats on a Ring or Amulet by +1% per 1% quality.",
+      "Key breakpoint: turns '+3 to Level of all Minion Skills' into +4 at 34%+ quality (via Essence of the Breach)!"
     ],
-    note: "Farmed exclusively from the Genesis Tree (e.g., Lavish Wombgift)."
+    note: "Drops only from the Genesis Tree (such as Lavish Wombgifts)."
   },
   "refined-catalysts": {
     name: "Refined Catalysts (All 13 Families)",
@@ -350,13 +350,13 @@ window.POE2_TOOLTIPS = {
     patch: "Genesis Tree",
     props: ["Targets: Regular & Time-Lost Jewels", "Cap: 20%", "Families: All 13 (incl. Refined Necrotic)"],
     explicits: [
-      "Applies +1% increased magnitude per 1% quality (floored) to matching modifier tags on Regular and Time-Lost Jewels.",
-      "Cannot be used on Rings, Amulets, or Belts; standard Catalysts cannot be used on Jewels."
+      "Boosts matching tag stats on Regular and Time-Lost Jewels by +1% per 1% quality (rounded down).",
+      "Works only on Jewels. Standard Catalysts cannot be used on Jewels, and Refined Catalysts cannot be used on Rings or Belts."
     ],
     warnings: [
-      "Scales matching tags on both Regular Jewels and allocated passive tree nodes in Time-Lost Jewel radius. Unique Jewel eligibility varies — verify per base in-game."
+      "Scales stats on Regular Jewels and passive tree nodes inside a Time-Lost Jewel ring. Hover before buying bulk for Unique Jewels."
     ],
-    note: "Farmed exclusively via the Genesis Tree. Jewels with Refined Catalysts do NOT salvage at the Salvage Bench."
+    note: "Drops only from the Genesis Tree. Jewels with Refined Catalysts do NOT salvage at the Salvage Bench."
   },
 
   /* ==================== CRAFTING, OMENS, ESSENCES & BASES ==================== */
@@ -367,29 +367,29 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Target: Rare Rings & Amulets ONLY", "Req. Level: 57", "Prefix Modifier"],
     explicits: [
-      "Removes a random modifier from a Rare Ring or Amulet and adds a guaranteed Fractured modifier:"
+      "Removes one random stat from a Rare Ring or Amulet and adds this locked Fractured mod:"
     ],
     fractured: "Jewellery: +20% to Maximum Quality (Fractured)",
     warnings: [
-      "Works ONLY on Rare Rings and Amulets — CANNOT be applied to Unique jewellery like Astramentis."
+      "Works ONLY on Rare Rings and Amulets. You CANNOT use it on Unique jewellery like Astramentis."
     ],
-    note: "Farmed via Essence monsters near Unstable Breaches/Hives (Essence Transference) or Ornate Wombgift (Crystallised Form) on the Genesis Tree."
+    note: "Farm from Essence monsters near Unstable Breaches, or birth via Ornate Wombgift (Crystallised Form) on the Genesis Tree."
   },
   "breach-ring": {
     name: "Breach Ring",
-    subtitle: "Ring Base Type — Elevated Maximum Quality",
+    subtitle: "Ring Base Type — Higher Max Quality",
     category: "rare",
     patch: "Patch 1.0.1",
     props: ["Base Cap: 40% Quality", "With Essence of the Breach: 60%", "With Vaal Catalysing Infuser: 70%*"],
     implicits: ["+20% to Maximum Quality"],
     explicits: [
-      "Allows Catalysts to scale matching modifiers up to 40% natively (double a standard ring's 20% cap).",
-      "Stacks multiplicatively with Ingenuity belt and Kalandra's Touch."
+      "Lets Catalysts reach 40% natively — double a normal ring's 20% cap.",
+      "Pairs with Ingenuity belt and Kalandra's Touch to multiply your ring stats even further."
     ],
     warnings: [
-      "Verify in-game whether Patch 1.0.1 clamps Alternate/Catalyst quality above 50% (see Section 9)."
+      "Test on a cheap ring whether Patch 1.0.1 caps Breach Ring Catalyst quality at 50% (see Section 9)."
     ],
-    note: "40% native Catalyst quality cap (double a standard ring's 20% cap)."
+    note: "40% native Catalyst cap right out of the box."
   },
   "refined-breach-ring": {
     name: "Refined Breach Ring",
@@ -399,10 +399,10 @@ window.POE2_TOOLTIPS = {
     props: ["Base Cap: 45% Quality", "With Essence of the Breach: 65%", "With Vaal Catalysing Infuser: 75%*"],
     implicits: ["+25% to Maximum Quality"],
     explicits: [
-      "Birthed on the Genesis Tree with a 5% chance (Refined Grip passive + Signet Wombgift) when birthing a Breach Ring."
+      "Has a 5% chance to birth on the Genesis Tree (Refined Grip passive + Signet Wombgift) when making a Breach Ring."
     ],
     warnings: [
-      "Reconcile 65%–75%* Alternate Quality stacking against the 50% item quality hard cap in-game (Section 9)."
+      "Check in-game whether 65%–75%* Catalyst stacking is capped at 50% in Patch 1.0.1 (Section 9)."
     ]
   },
   "omen-of-catalysing-exaltation": {
@@ -412,12 +412,13 @@ window.POE2_TOOLTIPS = {
     patch: "Active 1.0.1",
     props: ["Internal ID: OmenOnExaltConsumeQuality", "Source: Ritual Rewards"],
     explicits: [
-      "While active in your inventory, your next Exalted Orb (incl. Greater/Perfect) CONSUMES all Catalyst Quality on a Ring or Amulet to heavily weight the rolled modifier toward the Catalyst's matching tag."
+      "While active in your bag, your next Exalted Orb (including Greater or Perfect) BURNS all Catalyst quality on a Ring or Amulet.",
+      "In return, it strongly boosts the odds of rolling a stat with that Catalyst's tag."
     ],
     warnings: [
-      "THE primary PoE2 exception where normal crafting consumes quality! Weight boost scales with quality consumed — re-catalyze afterward."
+      "Main case where normal crafting uses up quality! Higher quality gives stronger tag odds — re-apply Catalysts right after."
     ],
-    note: "Without this Omen active, Exalted/Chaos/Regal/Alchemy Orbs preserve Catalysts and do not weight rolls."
+    note: "Without this Omen active, Exalt, Chaos, Regal, and Alchemy Orbs keep your Catalysts safe."
   },
   "omen-of-sanctification": {
     name: "Omen of Sanctification",
@@ -426,24 +427,24 @@ window.POE2_TOOLTIPS = {
     patch: "Active 1.0.1",
     props: ["Paired With: Divine Orb on a Rare Item"],
     explicits: [
-      "Causes your next Divine Orb to Sanctify a Rare item, multiplying each explicit modifier by 0.78×–1.22× (can exceed normal tier caps)."
+      "Makes your next Divine Orb Sanctify a Rare item. It scales each stat by 0.78×–1.22× (and can pass normal roll caps)."
     ],
-    sanctified: "Sanctified — Permanently locks the item from further modification",
+    sanctified: "Sanctified — Locks the item from all future changes for good",
     warnings: [
-      "ALWAYS finish Catalysts, quality caps, and Anointments BEFORE Sanctifying! Preserves existing quality, then locks it forever."
+      "ALWAYS finish Catalysts, quality caps, and Anoints BEFORE Sanctifying! It keeps current quality, then locks it forever."
     ]
   },
   "liquid-emotions": {
     name: "Liquid Emotions",
-    subtitle: "Delirium Currency — Amulet Instills & Jewels",
+    subtitle: "Delirium Currency — Amulet Anoints & Jewels",
     category: "currency",
     patch: "Patch 1.0.1",
     props: ["Tiers: Diluted / Standard / Concentrated", "Used at: Decanter of Madness"],
     explicits: [
-      "Instills (Anoints) Amulets with a Notable Passive Skill (e.g., Paragon = +5% Quality of all Skills).",
-      "Single Liquid Emotions can also craft guaranteed modifiers onto Basic Jewels."
+      "Instills (Anoints) a Notable Passive Skill onto an Amulet — like Paragon (+5% Quality of all Skills).",
+      "Single Liquid Emotions also craft guaranteed stats onto Basic Jewels."
     ],
-    note: "Delirium maps use Precursor Tablets. Catalysts do NOT scale Instilled Notable Passives on Amulets, and applying Catalysts never removes an Instilled passive."
+    note: "Delirium maps use Precursor Tablets. Catalysts never scale Anointed passives on Amulets, and never erase them."
   },
   "preserved-vertebrae": {
     name: "Preserved Vertebrae (Desecration)",
@@ -452,10 +453,10 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Item Class: Abyssal / Preserved Bones (No Quality)"],
     explicits: [
-      "Applies Abyssal Desecrated modifiers to Waystones or equipment (e.g., 'of Kurgal' amulet suffix granting +(3–5)% Quality of all Skills).",
-      "Desecrated Waystone implicits add pack size and loot — distinct from item Quality."
+      "Adds Abyssal Desecrated mods to Waystones or gear — like the 'of Kurgal' amulet suffix (+3–5% Quality of all Skills).",
+      "Adds pack size and loot to Waystones, separate from item Quality."
     ],
-    note: "Tag-matching Desecrated modifiers on jewellery follow standard Catalyst scaling rules (verify mod tags on poe2db.tw)."
+    note: "Tag-matching Desecrated mods on rings and amulets follow normal Catalyst scaling rules."
   },
   "orb-of-chance": {
     name: "Orb of Chance",
@@ -464,59 +465,59 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["10 Chance Shards = 1 Orb of Chance (from Disenchanting Uniques)"],
     explicits: [
-      "Upgrades a Normal (white) item into a Unique or destroys it.",
-      "Primary method for >20% Quality Unique Equipment: preserves 21%–30% Exceptional quality and extra sockets on hit!"
+      "Turns a white Normal base into a Unique item, or destroys it.",
+      "Main way to craft 21%–30% Unique gear: it keeps Exceptional quality and extra sockets when it hits!"
     ],
-    note: "Disenchant unwanted Uniques at Una/Zarka/Servi for Chance Shards rather than destroying them at the Salvage Bench."
+    note: "Disenchant junk Uniques at Una, Zarka, or Servi for Chance Shards. Never destroy them at the Salvage Bench."
   },
   "mirror-of-kalandra": {
     name: "Mirror of Kalandra",
-    subtitle: "Stackable Currency — Exact Duplicate",
+    subtitle: "Stackable Currency — Exact Copy",
     category: "currency",
     patch: "Patch 1.0.1",
     props: ["Mirrors drop whole only"],
     explicits: [
-      "Creates an exact, immutable ('Mirrored') copy of a non-unique, non-corrupted item.",
-      "Identically preserves 30%/50% Exceptional/Infused gear quality and elevated Breach Ring Catalyst quality."
+      "Creates an exact, locked ('Mirrored') copy of a non-unique, non-corrupted item.",
+      "Keeps all 30%–50% Exceptional/Infused gear quality and high Breach Ring Catalyst quality."
     ],
     warnings: [
-      "Cannot mirror Corrupted items. Mirrored copies cannot be modified, corrupted, or re-qualitied."
+      "Cannot copy Corrupted items. You cannot craft, corrupt, or change quality on a Mirrored copy."
     ]
   },
   "hinekoras-lock": {
     name: "Hinekora's Lock",
-    subtitle: "Stackable Currency — Outcome Foresight",
+    subtitle: "Stackable Currency — Next-Click Preview",
     category: "currency",
     patch: "Patch 1.0.1",
-    props: ["Preserves Quality: Yes"],
+    props: ["Keeps Quality: Yes"],
     explicits: [
-      "Allows you to foresee the exact outcome of the next currency item applied to the target item.",
-      "Essential safeguard before high-risk Vaal Orb, Vaal Infuser, or Sanctification clicks on mirror-tier quality bases."
+      "Lets you preview the exact result of the next orb you hover over the item.",
+      "Key safety check before risky Vaal Orb, Vaal Infuser, or Sanctified clicks on top-end bases."
     ]
   },
   "iron-rune": {
     name: "Iron Rune",
-    subtitle: "Socketable Augment — Local % Increased Scaling",
+    subtitle: "Socketable Augment — Local % Increased Boost",
     category: "currency",
     patch: "Patch 1.0.1",
     props: ["Item Class: Rune (Cannot hold quality itself)"],
     explicits: [
-      "Sockets into Martial Weapons (% increased Physical Damage) or Armour (% increased Armour/Evasion/ES).",
-      "Stacks ADDITIVELY with local % increased prefixes — and then Quality multiplies the ENTIRE combined sum as a separate MORE multiplier!"
+      "Sockets into Martial Weapons (% Physical Damage) or Armour (% Armour, Evasion, or ES).",
+      "Adds into your local % increased bucket — then Quality multiplies the ENTIRE combined total at the end!"
     ],
-    note: "Formula: (Base + Flat) × (1 + (Prefixes% + IronRunes%)/100) × (1 + Quality%/100)."
+    note: "Formula: (Base + Flat) × (1 + (Mods% + IronRunes%)/100) × (1 + Quality%/100)."
   },
   "verisium-anvil": {
     name: "Verisium Anvil / Runeforging",
-    subtitle: "Kalguuran Crafting Hazard — Quality Wipe Warning",
+    subtitle: "Kalguuran Crafting Trap — Quality Wipe Warning",
     category: "warning",
     patch: "Patch 1.0.1",
     props: ["System: Runes of Aldur / Verisium Anvil"],
     explicits: [
-      "Alters an item base (such as adding Runic Ward or upgrading specific unique bases)."
+      "Changes an item base, such as adding Runic Ward or upgrading a unique base."
     ],
     warnings: [
-      "CRITICAL HAZARD: Runeforging can STRIP/WIPE existing item quality and Catalysts! ALWAYS perform Runeforging in Step 1 BEFORE applying Whetstones, Scraps, Catalysts, or Vaal Infusers."
+      "BIG TRAP: Runeforging can WIPE existing quality and Catalysts! Always Runeforge in Step 1 before using Whetstones, Scraps, Catalysts, or Infusers."
     ]
   },
 
@@ -526,25 +527,25 @@ window.POE2_TOOLTIPS = {
     subtitle: "Kalguuran Forgehammer — Unique One-Hand Mace",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Requires Level 47", "3 Augment Sockets", "Reachable Quality: 50% w/ Vaal Blacksmith's Infuser"],
+    props: ["Requires Level 47", "3 Augment Sockets", "Max Quality: 50% w/ Vaal Blacksmith's Infuser"],
     implicits: ["Grants Skill: Level 12 Runic Tempering"],
     explicits: [
-      "Maximum Quality is 40%",
-      "Pushing 40% → 50% with Vaal Blacksmith's Infuser grants a 1.50× local Physical Damage multiplier — matching the 50% item quality hard cap."
+      "Maximum Quality is 40%.",
+      "Pushing 40% to 50% with Vaal Blacksmith's Infuser gives a 1.50× Physical boost — matching the 50% item hard cap."
     ],
-    note: "Can be destroyed with an Aldur's Legacy rune to create Legacy of Serle's Grit for any One-Hand Mace."
+    note: "Destroy it with an Aldur's Legacy rune to craft Legacy of Serle's Grit for any One-Hand Mace."
   },
   "legacy-of-serles-grit": {
     name: "Legacy of Serle's Grit",
     subtitle: "Aldur's Legacy Unique Socket-Bound Rune (1H Maces)",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Requires Level 65", "Target: Any One-Hand Mace", "Crafted by destroying Serle's Grit with Aldur's Legacy"],
+    props: ["Requires Level 65", "Target: Any One-Hand Mace", "Craft: Destroy Serle's Grit w/ Aldur's Legacy"],
     explicits: [
-      "One-Hand Maces: Maximum Quality is 40%",
-      "Bonded: Empowered Attacks have 20% chance not to count that Attack"
+      "One-Hand Maces: Maximum Quality is 40%.",
+      "Bonded: Empowered Attacks have a 20% chance not to count that Attack."
     ],
-    note: "Allows any mirror-tier rare One-Hand Mace to reach 40% via Whetstones and 50% via Vaal Blacksmith's Infuser."
+    note: "Lets any rare One-Hand Mace hit 40% with Whetstones and 50% with Vaal Blacksmith's Infuser."
   },
   "ingenuity": {
     name: "Ingenuity",
@@ -554,12 +555,11 @@ window.POE2_TOOLTIPS = {
     props: ["Requires Level 55", "Cannot take Catalysts (Belts have 0% Quality)"],
     implicits: ["Has (1–2) Charm Slots (max 6 total equipped Charms)"],
     explicits: [
-      "(20–30)% increased bonuses gained from left Equipped Ring",
-      "(20–30)% increased bonuses gained from right Equipped Ring",
-      "20% of Flask Recovery applied Instantly",
-      "(-20–20)% Charm Charges gained | (-10–10)% Charm Charges used"
+      "(20–30)% increased bonuses gained from your left Ring.",
+      "(20–30)% increased bonuses gained from your right Ring.",
+      "20% of Flask Recovery happens right away; rolls Charm charge speed and cost."
     ],
-    note: "Double-scales every stat amplified by Catalyst quality on both equipped rings — massive synergy with 40%–75%* Breach Rings."
+    note: "Multiplies every Catalyst-boosted stat on both rings a second time — huge with 40%–75%* Breach Rings."
   },
   "kalandras-touch": {
     name: "Kalandra's Touch",
@@ -567,9 +567,9 @@ window.POE2_TOOLTIPS = {
     category: "unique",
     patch: "Patch 1.0.1",
     explicits: [
-      "Reflects your other Equipped Ring — mirroring all Catalyst-scaled modifiers, including elevated Breach Ring / Essence of the Breach / Vaal Catalysing Infuser quality!"
+      "Copies your other Ring — including all stats boosted by Catalysts, Breach Rings, Essence of the Breach, and Infusers!"
     ],
-    note: "Pair with one mirror-tier high-quality Breach Ring (and Ingenuity) to multiply your Catalyst investment twice."
+    note: "Pair with one top-end high-quality Breach Ring (and Ingenuity) to double your Catalyst gains."
   },
   "astramentis": {
     name: "Astramentis",
@@ -578,10 +578,10 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Best Catalyst: Adaptive Catalyst (Attributes)", "Max Quality: 20% std / 30% w/ Vaal Catalysing Infuser"],
     explicits: [
-      "Massive flat All Attributes bonus directly amplified by Adaptive Catalyst quality."
+      "Huge flat All Attributes bonus that scales directly with Adaptive Catalyst quality."
     ],
     warnings: [
-      "Cannot use Essence of the Breach (Rare Rings/Amulets ONLY) — caps at 30% via Vaal Catalysing Infuser."
+      "Cannot use Essence of the Breach (Rare Rings and Amulets ONLY). Caps at 30% via Vaal Catalysing Infuser."
     ]
   },
   "dream-fragments": {
@@ -591,7 +591,7 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Best Catalysts: Tul's (Cold) or Neural (Mana)", "Max Quality: 20% std / 30% w/ Vaal Catalysing Infuser"],
     explicits: [
-      "Cold Resistance & Maximum Mana scaling — choose Tul's Catalyst for Cold Resistance or Neural Catalyst for Mana scaling."
+      "Boosts Cold Resist and Max Mana. Pick Tul's Catalyst for Cold Resist, or Neural Catalyst for more Mana."
     ]
   },
   "loreweave": {
@@ -599,11 +599,11 @@ window.POE2_TOOLTIPS = {
     subtitle: "Ornate Ringmail — Unique Body Armour",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Crafted via: 60 Unique Rings to Dannig", "Armour Quality: Armourer's Scrap"],
+    props: ["Craft: Trade 60 Unique Rings to Dannig", "Armour Quality: Armourer's Scrap"],
     explicits: [
-      "+(2–5)% to Quality of all Skills (community reports up to ~7% via Ventor's Gamble ring variance — verify in-game)"
+      "Grants +(2–5)% to Quality of all Skills (up to ~7% reported via Ventor's Gamble ring rolls — check in-game)."
     ],
-    note: "Stacks additively on top of base gem quality and all other external skill quality sources."
+    note: "Adds straight on top of your base gem quality and all other skill quality gear."
   },
   "fox-idol": {
     name: "Fox Idol",
@@ -612,17 +612,17 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Slot for Skill Quality: Body Armour (Bonded)", "Cannot hold quality itself"],
     explicits: [
-      "Body Armour (Bonded): +5% to Quality of all Skills",
-      "When socketed in Body Armour, enables other Idols in the same Body Armour to grant their Bonded modifiers.",
-      "Sceptre: 50% Presence AoE (Bonded: 30% Minion AoE)"
+      "Body Armour (Bonded): +5% to Quality of all Skills.",
+      "Also turns on Bonded mods for other Idols socketed in the same Body Armour.",
+      "Sceptre: 50% Presence area (Bonded: 30% Minion area)."
     ],
     warnings: [
-      "PoE2DB restricts the +5% Bonded skill quality strictly to Body Armours — belt / Darkness Enthroned interaction is unverified (Section 9)."
+      "PoE2DB lists the +5% skill quality only for Body Armour. Belt use with Darkness Enthroned is unconfirmed (Section 9)."
     ]
   },
   "darkness-enthroned": {
     name: "Darkness Enthroned",
-    subtitle: "Unique Belt — Socketable Augment Amplifier",
+    subtitle: "Unique Belt — Socketable Augment Booster",
     category: "unique",
     patch: "Verify in 1.0.1",
     props: ["Belt Slot (Cannot take Catalysts)"],
@@ -630,7 +630,7 @@ window.POE2_TOOLTIPS = {
       "(50–100)% increased effect of Socketed Augment Items."
     ],
     warnings: [
-      "Section 9 Flagged Edge Case: PoE2DB lists Fox Idol's +5% Skill Quality strictly under Body Armour Bonded — verify in-game before buying Fox Idol for a belt."
+      "Section 9 Edge Case: PoE2DB restricts Fox Idol's +5% Skill Quality to Body Armour. Test in-game before buying Fox Idol for a belt."
     ]
   },
   "bijouborne": {
@@ -640,11 +640,11 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Cannot take Catalysts (Belt Slot)"],
     explicits: [
-      "Grants Skill: Cast on Charm Use",
-      "(50–10)% reduced Charm Effect Duration"
+      "Grants Skill: Cast on Charm Use.",
+      "(50–10)% reduced Charm Effect Duration."
     ],
     warnings: [
-      "Negative-Synergy Trap: Charm Quality (+1% increased duration) stacks ADDITIVELY against Bijouborne's reduced duration — extra Charm quality LENGTHENS duration and slows self-ignite re-trigger loops (e.g., Beira's Anguish)!"
+      "Loop Trap: Charm quality adds duration and fights Bijouborne's reduced duration! Extra quality makes charms last longer and slows self-ignite loops like Beira's Anguish."
     ]
   },
   "smiths-masterwork": {
@@ -653,8 +653,8 @@ window.POE2_TOOLTIPS = {
     category: "mechanic",
     patch: "Patch 1.0.1",
     explicits: [
-      "Locks equipped Body Armour to Normal (white) rarity while adding custom Ascendancy modifiers onto it.",
-      "Still accepts Armourer's Scrap quality (and 30% Exceptional Normal bases!)."
+      "Keeps your Body Armour white (Normal) while adding custom Ascendancy stats onto it.",
+      "Still takes Armourer's Scrap quality — and works with 30% Exceptional white bases!"
     ]
   },
   "asphyxias-wrath": {
@@ -663,10 +663,10 @@ window.POE2_TOOLTIPS = {
     category: "unique",
     patch: "Patch 1.0.1",
     explicits: [
-      "Quivers CANNOT accept Blacksmith's Whetstone, Armourer's Scrap, Arcanist's Etcher, or Catalysts in PoE2."
+      "Quivers CANNOT take Whetstones, Scraps, Etchers, or Catalysts in PoE2."
     ],
     warnings: [
-      "Any 'Quality: +20%' shown on third-party database unique quiver entries (like Asphyxia's Wrath) is a template display bug — quivers always have 0% quality in-game."
+      "Any '+20% Quality' on database pages for unique quivers like Asphyxia's Wrath is a website bug. Quivers are always 0% in-game."
     ]
   },
 
@@ -676,91 +676,85 @@ window.POE2_TOOLTIPS = {
     subtitle: "Transcendent Mana Flask — Unique Flask (High Quality Value)",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Requires Level 50", "Quality: Glassblower's Bauble (1% MORE recovery/Q)"],
+    props: ["Requires Level 50", "Quality: Glassblower's Bauble (1% MORE healing/Q)"],
     explicits: [
-      "(200–300)% increased Amount Recovered",
-      "70% reduced Recovery Rate | Reduced Charges",
-      "Lose 5% Life per second without Runic Ward",
-      "Mana recovery can overflow Maximum Mana"
+      "(200–300)% more Mana healed, with 70% slower heal speed and fewer charges.",
+      "Lose 5% Life per second without Runic Ward; Mana healed can overflow Max Mana."
     ],
-    note: "VERY HIGH quality value: 20% Q (×1.20) or 23% Vaal Q (×1.23) multiplies the massive (200–300)% Mana recovery for huge overflow Mana."
+    note: "Huge quality value: 20% Q (×1.20) or 23% Vaal Q (×1.23) multiplies its massive Mana pool for big overflow."
   },
   "opportunity": {
     name: "Opportunity",
     subtitle: "Ultimate Life Flask — Unique Flask (High Quality Value)",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Requires Level 60", "Quality: Glassblower's Bauble (1% MORE recovery/Q)"],
+    props: ["Requires Level 60", "Quality: Glassblower's Bauble (1% MORE healing/Q)"],
     explicits: [
-      "Not removed on Full Life | Cannot be used manually",
-      "Triggers on Perfect Timing release | (80–120)% longer Perfect Timing window",
-      "(100–150)% increased Amount Recovered | Reduced recovery rate & charges per use"
+      "Cannot be clicked by hand; triggers on Perfect Timing release and stays on at Full Life.",
+      "(80–120)% longer timing window and (100–150)% more Life healed."
     ],
-    note: "High quality value: quality multiplies its boosted (100–150)% Life recovery amount. Does NOT scale the Perfect Timing window."
+    note: "High quality value: Baubles multiply its big Life heal (×1.20 / ×1.23). Does not change the timing window."
   },
   "olroths-resolve": {
     name: "Olroth's Resolve",
     subtitle: "Ultimate Life Flask — Unique Flask (High Quality Value)",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Requires Level 60", "Quality: Glassblower's Bauble (1% MORE recovery/Q)"],
+    props: ["Requires Level 60", "Quality: Glassblower's Bauble (1% MORE healing/Q)"],
     explicits: [
-      "Instant Recovery | (100–150)% increased Charges per use",
-      "Interacts with Runic Ward / Guard conversion"
+      "Heals right away; uses (100–150)% more charges per sip.",
+      "Pairs with Runic Ward and Guard builds."
     ],
-    note: "Quality multiplies instant Life recovery (×1.20 at 20% Q, ×1.23 at 23% Vaal Q). Does NOT scale Runic Ward or Guard."
+    note: "Quality multiplies its instant Life heal (×1.20 at 20%, ×1.23 at 23% Vaal). Does not scale Runic Ward or Guard."
   },
   "laviangas-spirits": {
     name: "Lavianga's Spirits",
     subtitle: "Gargantuan Mana Flask — Unique Flask (High Quality Value)",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Requires Level 49", "Quality: Glassblower's Bauble (1% MORE recovery/Q)"],
+    props: ["Requires Level 49", "Quality: Glassblower's Bauble (1% MORE healing/Q)"],
     explicits: [
-      "Cannot be used manually — applies Effect constantly",
-      "(70–80)% reduced Amount Recovered"
+      "Cannot be clicked by hand — heals Mana non-stop in the background.",
+      "Rolls (70–80)% less Mana healed."
     ],
-    note: "Quality multiplies constant passive Mana recovery (×1.20 / ×1.23), directly helping offset the heavy 70–80% reduced recovery penalty."
+    note: "Quality multiplies your steady Mana gain by 1.20× (or 1.23×), helping fight the heavy 70–80% penalty."
   },
   "melting-maelstrom": {
     name: "Melting Maelstrom",
     subtitle: "Ultimate Mana Flask — Unique Flask (High Quality Value)",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Requires Level 60", "Quality: Glassblower's Bauble (1% MORE recovery/Q)"],
+    props: ["Requires Level 60", "Quality: Glassblower's Bauble (1% MORE healing/Q)"],
     explicits: [
-      "Not removed on Full Mana | (200–250)% increased Duration",
-      "Every 3s deals 100% of Mana spent as Chaos Damage within 3m",
-      "Deals 25% of current Mana as Chaos Damage to you on end"
+      "Stays on at Full Mana with (200–250)% longer duration.",
+      "Deals 100% of Mana spent as Chaos every 3s, and hits you for 25% of current Mana when it ends."
     ],
-    note: "Quality multiplies Mana recovered (×1.20 / ×1.23). Does NOT directly scale the Chaos damage proc."
+    note: "Quality multiplies Mana healed (×1.20 / ×1.23). Does not directly scale the Chaos hit."
   },
   "blood-of-the-warrior": {
     name: "Blood of the Warrior",
     subtitle: "Gargantuan Life Flask — Unique Flask (Low Quality Value)",
     category: "unique",
     patch: "Patch 1.0.1",
-    props: ["Requires Level 40", "Quality: Glassblower's Bauble (1% MORE recovery/Q)"],
+    props: ["Requires Level 40", "Quality: Glassblower's Bauble (1% MORE healing/Q)"],
     explicits: [
-      "90% less Life Recovered | Not removed on Full Life",
-      "(15–30)% of Damage Recouped as Life | Rage on hit | No inherent Rage loss",
-      "(25–50)% increased Duration"
+      "90% less Life healed, but stays on at Full Life for (25–50)% longer.",
+      "Grants (15–30)% Life Recoup, Rage on hit, and stops Rage decay."
     ],
-    note: "Low quality value: multiplies only its heavily reduced (90% less) Life recovery. Does NOT scale Recoup, Rage, or Duration."
+    note: "Low quality value: boosts only its tiny (90% less) Life heal. Does not scale Recoup, Rage, or Duration."
   },
   "cradle-of-blood": {
     name: "Cradle of Blood",
-    subtitle: "Anemic Flask — Unique Flask (Niche / Verify In-Game)",
+    subtitle: "Anemic Flask — Unique Flask (Check In-Game)",
     category: "unique",
     patch: "Section 9 Flagged",
     props: ["Requires Level 60", "Base Mana Recovery: 0"],
     explicits: [
-      "No Mana Recovery | No charge requirement / 1s cooldown",
-      "Gains charges from upfront Life cost of skills | (200–400)% inc. max charges",
-      "Consumes all charges to grant Bloodwell (8–12s)"
+      "Has NO Mana healing; 1s cooldown; gains charges from Life spent on skills.",
+      "Spends all charges to grant Bloodwell for 8–12s."
     ],
     warnings: [
-      "Section 9 Flagged: Has 0 base Mana recovery, so quality likely has zero practical effect. Check in-game whether Baubles alter any displayed stat."
+      "Section 9 Edge Case: With 0 base Mana healed, Baubles likely do nothing. Hover a Bauble in-game to check."
     ]
   },
 
@@ -772,10 +766,10 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Requires Level 32", "Base Duration: ~3.0s (Ignited ground 4.0s)", "Quality: Drops or Vaal Orb ONLY"],
     explicits: [
-      "Each 1% Quality grants +1% increased Charm Effect Duration (truncated to 0.1s)."
+      "Each 1% quality adds +1% increased Charm duration, rounded down to 0.1s steps."
     ],
     warnings: [
-      "Bijouloop Trap: On self-ignite re-trigger builds paired with Bijouborne, extra Charm quality LENGTHENS duration and SLOWS your loop! Also at 3.0s base, 20% → 23% Vaal yields +0.0s."
+      "Loop Trap: With Bijouborne, extra quality slows down self-ignite loops! Also at 3.0s base, 20% to 23% Vaal adds +0.0s."
     ]
   },
   "rite-of-passage": {
@@ -785,8 +779,8 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Requires Level 50", "Base Duration: 10–20s", "Quality: Natural Drops or Vaal Orb ONLY"],
     explicits: [
-      "Grants random Azmeri spirit possession for 10–20s base duration.",
-      "High natural uncorrupted quality rolls carry massive trade premiums because Glassblower's Baubles CANNOT be used on Charms."
+      "Grants a random Azmeri spirit buff for 10–20s base duration.",
+      "High natural quality rolls sell for big trade value since Baubles cannot be used on Charms."
     ]
   },
   "valakos-roar": {
@@ -797,21 +791,21 @@ window.POE2_TOOLTIPS = {
     props: ["Base Duration: 4.0–4.5s", "Quality: Drops or Vaal Orb ONLY"],
     explicits: [
       "Grants a Frenzy Charge on use.",
-      "At 4.0s base, 20% Q = 4.8s and 23% Vaal Q = 4.92s → 4.9s (+0.1s gained)."
+      "At 4.0s base, 20% quality gives 4.8s and 23% Vaal rounds 4.92s down to 4.9s (+0.1s gained)."
     ]
   },
   "charms-mechanic": {
-    name: "Charms & 0.1s Truncation",
-    subtitle: "PoE2 Defensive Utility System (Max 6 Equipped)",
+    name: "Charms & 0.1s Rounding",
+    subtitle: "PoE2 Defensive Belt System (Max 6 Equipped)",
     category: "mechanic",
     patch: "Patch 1.0.1",
     props: ["Quality Effect: +1% INCREASED Duration per 1% Q", "Max Quality: 20% (drops) / 23% (Vaal Orb)"],
     explicits: [
-      "Charm duration always truncates DOWN to multiples of 0.1 seconds.",
-      "4.0s base: 20% = 4.8s → 23% = 4.9s (+0.1s gain). 3.0s base: 20% = 3.6s → 23% = 3.69s → 3.6s (+0.0s wasted!)."
+      "Charm duration always rounds DOWN to 0.1s steps.",
+      "At 4.0s base, 20% = 4.8s and 23% = 4.9s (+0.1s gain). At 3.0s base, 20% = 3.6s and 23% = 3.69s → 3.6s (+0.0s wasted!)."
     ],
     warnings: [
-      "Glassblower's Baubles CANNOT be used on Charms! Max equipped Charm slots: 6."
+      "Glassblower's Baubles CANNOT be used on Charms! Max equipped Charms: 6."
     ]
   },
 
@@ -823,34 +817,34 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Minor Nodes: 3× +2% = +6% Quality of all Skills"],
     explicits: [
-      "Advanced Thaumaturgy: Gem Quality grants every socketed skill a SECOND unique quality effect (hold Alt on a gem to view).",
-      "Standouts: Arc (+2% more hit dmg/remaining chain), Ball Lightning (circle projectiles), Cluster Grenade (near-instant detonation), Ancestral Warrior Totem (+6% Atk Spd/totem), Arctic Armour (+5% Armour/stage), Cast on Dodge (roll distance), Barrage (charge retention)."
+      "Advanced Thaumaturgy gives every socketed skill a SECOND unique quality bonus. Hold Alt on a gem to read it.",
+      "Top picks: Arc (more dmg per chain), Ball Lightning (8-orb ring), Cluster Grenade (fast fuse), and Cast on Dodge (roll range)."
     ],
-    note: "The 50% item quality hard cap applies only to quality ON items — Gemling external skill quality stacks uncapped (54%–56%+)."
+    note: "The 50% hard cap applies only to quality ON one item. Gemling skill quality stacks uncapped past 54%–56%+."
   },
   "way-of-the-stonefist": {
     name: "Way of the Stonefist / Fists of Stone",
     subtitle: "Monk (Martial Artist) Ascendancy — Transformed Gloves",
     category: "gem",
     patch: "Patch 1.0.1",
-    props: ["Bonus: +(10–12)% to Quality of all Skills", "Mutually Exclusive with Gemling Legionnaire"],
+    props: ["Bonus: +(10–12)% to Quality of all Skills", "Pick Either This or Gemling"],
     explicits: [
-      "Transforms equipped gloves into Fists of Stone, deterministically converting glove skill-level modifiers into skill levels + +(10–12)% Quality of all Skills.",
-      "Preserves existing Armourer's Scrap quality on the transformed gloves."
+      "Turns your gloves into Fists of Stone, changing glove skill-level mods into skill levels plus +(10–12)% Quality of all Skills.",
+      "Keeps your existing Armourer's Scrap quality on the gloves."
     ],
-    note: "Highest single non-GCP skill quality source in PoE2 — enables 60%–62% total effective skill quality."
+    note: "Biggest single gear source of skill quality in PoE2 — lets builds reach 60%–62% total skill quality."
   },
   "paragon": {
     name: "Paragon",
     subtitle: "Hidden Amulet-Anoint Notable Passive",
     category: "mechanic",
     patch: "Patch 1.0.1",
-    props: ["Slot: Amulet Instillment (Decanter of Madness)"],
+    props: ["Slot: Amulet Anoint (Decanter of Madness)"],
     explicits: [
-      "+5% to Quality of all Skills",
-      "+5 to all Attributes"
+      "+5% to Quality of all Skills.",
+      "+5 to all Attributes."
     ],
-    note: "Exact Liquid Emotions recipe order: Potent Liquid Ferocity → Concentrated Liquid Isolation → Liquid Despair."
+    note: "Anoint order: Potent Liquid Ferocity, then Concentrated Liquid Isolation, then Liquid Despair."
   },
   "of-kurgal": {
     name: "of Kurgal",
@@ -859,9 +853,9 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Requires Level 65", "Mod Family: GlobalSkillGemQuality", "Slot: Amulet Suffix"],
     explicits: [
-      "+(3–5)% to Quality of all Skills"
+      "+(3–5)% to Quality of all Skills."
     ],
-    note: "Targetable via Abyss / Well of Souls Desecration crafting (e.g., Omen of the Blackblooded)."
+    note: "Roll this suffix at the Well of Souls using Abyss crafting and Omen of the Blackblooded."
   },
   "diallas-desire": {
     name: "Dialla's Desire",
@@ -870,10 +864,10 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Requires Level 65 | +5 Int | 90% Cost/Res Mult", "Support Gems themselves cannot take GCPs"],
     explicits: [
-      "+5% to Quality of Supported Skills",
-      "+1 to Level of Supported Skill Gems"
+      "+5% to Quality of Supported Skills.",
+      "+1 to Level of Supported Skill Gems."
     ],
-    note: "Grants quality to Active, Spirit, Meta, and Item-Granted Skills."
+    note: "Boosts Active, Spirit, Meta, and built-in Item-Granted skills."
   },
   "cast-on-elemental-ailment": {
     name: "Cast on Elemental Ailment",
@@ -882,8 +876,8 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Accepts GCPs: Yes (+5% per prism)"],
     explicits: [
-      "Base Quality (0–20%): (0–15)% increased Energy gained (0.75% per 1% Q).",
-      "Scales past 20%: reaches +30% Energy gained at 40% Q and +45% Energy gained at 60% Q!"
+      "Gives 0.75% more Energy gained per 1% quality (+15% at 20% quality).",
+      "Keeps scaling past 20%: hits +30% Energy at 40% Q and +45% Energy at 60% Q!"
     ]
   },
   "archmage": {
@@ -891,23 +885,23 @@ window.POE2_TOOLTIPS = {
     subtitle: "Persistent Buff / Spirit Gem (100 Spirit)",
     category: "gem",
     patch: "Patch 1.0.1",
-    props: ["Accepts GCPs: Yes", "Base Spirit Reservation: 100"],
+    props: ["Accepts GCPs: Yes", "Base Spirit Cost: 100"],
     explicits: [
-      "Base Quality (0–20%): (0–10)% increased Reservation Efficiency.",
-      "Push 20% → 23% → 30%+ to cross integer Spirit cost breakpoints and fit an additional Herald/Aura."
+      "Quality grants Reservation Efficiency (+10% at 20% Q), which cuts its Spirit cost.",
+      "Push past 20% (to 23% or 30%+) to save enough Spirit for an extra Herald or Buff."
     ]
   },
   "orb-of-storms": {
     name: "Orb of Storms",
-    subtitle: "Active Skill Gem — Discrete Chain Breakpoints",
+    subtitle: "Active Skill Gem — Whole-Number Chain Steps",
     category: "gem",
     patch: "Patch 1.0.1",
-    props: ["Accepts GCPs: Yes", "Scaling: Discrete Integer Breakpoints (Floored)"],
+    props: ["Accepts GCPs: Yes", "Scaling: Whole-Number Steps (Rounded Down)"],
     explicits: [
-      "Base Quality (0–20%): Chains +(0–3) times.",
-      "Integer Chain Breakpoints: +3 at 20% Q → +4 at 27% Q → +5 at 34% Q → +6 at 40% Q!"
+      "Adds extra Chains as quality climbs (+3 Chains at 20% Q).",
+      "Next chain steps: +4 at 27% Q, +5 at 34% Q, and +6 at 40% Q!"
     ],
-    note: "Alt-hover '(0–3)' is only the 0%–20% reference range, NOT a cap."
+    note: "The '(0–3)' shown when you hold Alt is just the 0%–20% preview, NOT a cap."
   },
   "cluster-grenade": {
     name: "Cluster Grenade",
@@ -916,23 +910,23 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Accepts GCPs: Yes"],
     explicits: [
-      "Base Quality (0–20%): (0–10)% Damage gained as Extra Cold & (0–10)% as Extra Lightning.",
-      "Advanced Thaumaturgy (Gemling): Reduced detonation time — at high stacked quality, grenades detonate nearly instantaneously for overlapping shotgun burst!"
+      "Base quality adds extra Cold and Lightning damage (up to 10% each at 20% Q).",
+      "With Gemling's Advanced Thaumaturgy, high quality cuts fuse time so grenades blast at once for huge burst hits!"
     ]
   },
 
   /* ==================== GEAR BASES, SYSTEMS, ATLAS & FARMING ==================== */
   "exceptional-items": {
     name: "Exceptional Items",
-    subtitle: "Endgame Over-Quality / Extra-Socket Normal Bases",
+    subtitle: "Endgame 21%–30% Quality / Extra-Socket White Bases",
     category: "rare",
     patch: "Patch 1.0.1",
-    props: ["Area Level: 75+", "Quality Roll: 21%–30% natively (OR +1 extra Augment Socket)"],
+    props: ["Area Level: 75+", "Quality Roll: 21%–30% natively (OR +1 extra Rune Socket)"],
     explicits: [
-      "Drops naturally as Normal (white) bases in ilvl 75+ areas (enabled/boosted via Atlas node Environment of the Exceptional).",
-      "Standard quality currency still caps at 20%; Vaal Infusers cap standard bases at 30% (no 40% stacking on 20%-max bases)."
+      "Drops as white Normal bases in Level 75+ maps. Boost drops with Environment of the Exceptional on your Atlas.",
+      "Normal orbs still stop at 20%, and Vaal Infusers cap normal gear at 30%."
     ],
-    note: "Using Orb of Chance on a 30% Exceptional base preserves the 30% quality on Unique hit!"
+    note: "Hitting a Unique with an Orb of Chance on a 30% Exceptional base keeps the full 30% quality!"
   },
   "salvage-bench": {
     name: "Salvage Bench",
@@ -941,23 +935,23 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Unlocked via: 'Finding the Forge' (Clearfell Encampment)"],
     explicits: [
-      "Weapons, Armour, Focuses, Shields, Bucklers, Talismans (incl. Corrupted): 1 matching currency per full 5% Quality + proportional remainder chance for +1, plus 1 Artificer's Shard per socket.",
-      "Quality Flasks & Charms: Glassblower's Baubles (5% rule).",
-      "Catalyzed Rings & Amulets: Returns a portion of Catalysts used."
+      "Weapons and Armour (including Focuses, Talismans, and Corrupted gear) yield 1 orb per 5% quality, plus a 20% chance per extra 1%, and 1 Artificer's Shard per socket.",
+      "Quality Flasks and Charms return Glassblower's Baubles using the same 5% rule.",
+      "Catalyzed Rings and Amulets return part of the Catalysts spent on them."
     ],
     warnings: [
-      "REJECTS Gems! Permanently destroys Uniques with NO buyback — Disenchant unwanted Uniques at Una/Zarka/Servi for Chance Shards instead."
+      "REJECTS all Gems! Destroys Uniques with NO buyback — Disenchant junk Uniques at Una, Zarka, or Servi for Chance Shards instead."
     ]
   },
   "genesis-tree": {
     name: "Genesis Tree",
-    subtitle: "Breach Progression & Crafting — Monastery of the Keepers",
+    subtitle: "Breach Crafting Station — Monastery of the Keepers",
     category: "mechanic",
     patch: "Genesis Tree",
-    props: ["Fueled by: Hiveblood & Wombgifts"],
+    props: ["Fuel: Hiveblood & Wombgifts"],
     explicits: [
-      "Exclusive farming source for all 13 Standard Catalysts and 13 Refined Catalysts.",
-      "Births Refined Breach Rings (5% chance via Refined Grip + Signet Wombgift), Necrotic Catalysts (Lavish Wombgift), and Essence of the Breach (Ornate Wombgift + Crystallised Form)."
+      "The ONLY place to farm all 13 Standard Catalysts and all 13 Refined Catalysts.",
+      "Also births Refined Breach Rings (5% chance with Refined Grip), Necrotic Catalysts, and Essence of the Breach."
     ]
   },
   "environment-of-the-exceptional": {
@@ -965,10 +959,10 @@ window.POE2_TOOLTIPS = {
     subtitle: "Atlas Passive Tree Notable (75-pt Core Atlas)",
     category: "mechanic",
     patch: "Patch 1.0.1",
-    props: ["Requirement: Level 75+ areas, post–Burning Monolith"],
+    props: ["Requirement: Level 75+ maps, post–Burning Monolith"],
     explicits: [
-      "Enables Weapons and Armour to drop as Exceptional Items (21%–30% quality or extra Augment Socket).",
-      "Also lets Precursor Tablets roll Rare with +1 max modifier and boosts boss Waystone drops."
+      "Lets Weapons and Armour drop as Exceptional Items (21%–30% quality or an extra Rune Socket).",
+      "Also lets Precursor Tablets roll Rare with +1 max mod and boosts boss Waystone drops."
     ]
   },
   "jados-spycraft": {
@@ -977,8 +971,8 @@ window.POE2_TOOLTIPS = {
     category: "mechanic",
     patch: "Patch 1.0.1",
     explicits: [
-      "Each grants: 50% increased Exceptional Items found.",
-      "Pair with Environment of the Exceptional to target-farm 21%–30% over-quality crafting bases."
+      "Each node gives 50% more Exceptional Item drops.",
+      "Take these alongside Environment of the Exceptional to farm 21%–30% crafting bases."
     ]
   },
   "virtueless": {
@@ -987,10 +981,10 @@ window.POE2_TOOLTIPS = {
     category: "mechanic",
     patch: "Genesis Tree",
     explicits: [
-      "500% increased chance to Birth Quality Currency",
-      "Downside: Cannot Birth Gemcutter's Prisms"
+      "500% higher chance to birth Quality Currency orbs.",
+      "Tradeoff: Cannot birth Gemcutter's Prisms."
     ],
-    note: "Best Genesis Tree allocation when target-farming Blacksmith's Whetstones, Armourer's Scraps, and Arcanist's Etchers."
+    note: "Best Genesis Tree pick when farming Whetstones, Scraps, and Etchers."
   },
   "runic-ward": {
     name: "Runic Ward",
@@ -999,11 +993,11 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Scaled by: Armourer's Scrap (+1% MORE per 1% Q)"],
     explicits: [
-      "Local defence added via Kalguuran/Verisium Runeforging or Runic Ward Runes.",
-      "Directly multiplied by Armourer's Scrap quality alongside Armour, Evasion, and Energy Shield."
+      "Local defence added via Verisium Runeforging or Runic Ward Runes.",
+      "Multiplies with Armourer's Scrap quality just like Armour, Evasion, and Energy Shield."
     ],
     warnings: [
-      "Always Runeforge Runic Ward onto your base BEFORE applying Armourer's Scraps or Vaal Armourer's Infusers (Runeforging can strip quality!)."
+      "Always Runeforge Runic Ward onto your item BEFORE using Scraps or Infusers — Runeforging can wipe quality!"
     ]
   },
   "crackling-quarterstaff": {
@@ -1013,10 +1007,10 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Base Damage: Pure Lightning (0 Base Physical)"],
     explicits: [
-      "Accepts Blacksmith's Whetstones, BUT Whetstones scale Physical Damage ONLY."
+      "Accepts Blacksmith's Whetstones, but Whetstones boost Physical damage ONLY."
     ],
     warnings: [
-      "Pure Elemental Trap: Gains ZERO base damage from quality unless it rolls flat local added Physical Damage (and only that physical portion scales)."
+      "Elemental Trap: Gains ZERO base damage from quality unless it rolls flat local Physical damage (and only that part scales)."
     ]
   },
   "cultist-bow": {
@@ -1026,24 +1020,24 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Base Damage: Pure Chaos (0 Base Physical)"],
     explicits: [
-      "Accepts Blacksmith's Whetstones, BUT Whetstones scale Physical Damage ONLY."
+      "Accepts Blacksmith's Whetstones, but Whetstones boost Physical damage ONLY."
     ],
     warnings: [
-      "Pure Chaos Trap: Gains ZERO base Chaos damage from quality. Only flat local added Physical Damage (if rolled) benefits from Whetstones."
+      "Chaos Trap: Gains ZERO base Chaos damage from quality. Only flat local Physical damage (if rolled) gets scaled."
     ]
   },
   "focus": {
     name: "Focus",
-    subtitle: "INT Defensive Off-Hand — Classified as Armour",
+    subtitle: "INT Defensive Off-Hand — Treated as Armour",
     category: "magic",
     patch: "Patch 1.0.1",
-    props: ["Quality Currency: Armourer's Scrap (NOT Etcher!)", "Over-Quality: Vaal Armourer's Infuser (30%)"],
+    props: ["Quality Orb: Armourer's Scrap (NOT Etcher!)", "Over-Quality: Vaal Armourer's Infuser (30%)"],
     explicits: [
-      "Provides local Energy Shield (no innate Block Chance).",
-      "Each 1% Armourer's Scrap quality grants +1% MORE local Energy Shield."
+      "Grants local Energy Shield with no built-in Block Chance.",
+      "Each 1% Armourer's Scrap quality gives +1% MORE local Energy Shield."
     ],
     warnings: [
-      "Top PoE2 Trap: Even though Focuses are caster off-hands, they are classified as ARMOUR — never try using Arcanist's Etcher on them."
+      "Top Trap: Focuses are caster off-hands, but PoE2 counts them as ARMOUR. Always use Armourer's Scrap — never Arcanist's Etcher!"
     ]
   },
   "talisman": {
@@ -1051,37 +1045,37 @@ window.POE2_TOOLTIPS = {
     subtitle: "2H STR/INT Martial Weapon (Shapeshift Conduit)",
     category: "rare",
     patch: "Patch 1.0.1",
-    props: ["Quality Currency: Blacksmith's Whetstone", "Over-Quality: Vaal Blacksmith's Infuser (30%)"],
+    props: ["Quality Orb: Blacksmith's Whetstone", "Over-Quality: Vaal Blacksmith's Infuser (30%)"],
     explicits: [
-      "Two-Handed Druid martial weapons for Bear/Wolf/Wyvern shapeshifting.",
-      "Whetstones scale the Talisman's local Physical Damage (1% MORE per 1% Q)."
+      "Two-Handed Druid weapon used for Bear, Wolf, and Wyvern shapeshift forms.",
+      "Whetstones give +1% MORE local Physical damage per 1% quality."
     ],
     warnings: [
-      "Whetstone quality on a Talisman does NOT grant quality to item-granted skills — use GCPs on shapeshift skill gems (Shred, Rend, Maul)."
+      "Whetstones on a Talisman do NOT boost built-in skills. Use GCPs on your shapeshift skill gems (Shred, Rend, Maul)."
     ]
   },
   "time-lost-jewels": {
     name: "Time-Lost Jewels",
-    subtitle: "Passive Tree Radius Jewels — Refined Catalyst Eligible",
+    subtitle: "Passive Tree Radius Jewels — Refined Catalyst Ready",
     category: "magic",
     patch: "Patch 1.0.1",
-    props: ["Quality Currency: Refined Catalysts (13 families)", "Cap: 20%"],
+    props: ["Quality Orb: Refined Catalysts (13 families)", "Cap: 20%"],
     explicits: [
-      "Accepts Refined Catalysts up to 20% to enhance matching modifier tags.",
-      "Refined Catalyst quality scales both direct jewel modifiers and allocated passive tree nodes in radius."
+      "Takes Refined Catalysts up to 20% to boost matching tag stats.",
+      "Scales both stats on the jewel and allocated passive tree nodes inside its ring."
     ]
   },
   "strongbox-quality": {
     name: "Strongbox Quality Suffix",
-    subtitle: "Strongbox Modifier — Pre-Qualitied Loot",
+    subtitle: "Strongbox Mod — Pre-Qualitied Loot",
     category: "rare",
     patch: "Patch 1.0.1",
     explicits: [
-      "Rare Strongboxes can roll the Suffix: 'Contained Items have (15–20)% Quality'.",
-      "Great source of pre-qualitied crafting gear or Salvage Bench fodder."
+      "Rare Strongboxes can roll 'Contained Items have (15–20)% Quality'.",
+      "Great way to drop high-quality crafting bases or Salvage Bench gear."
     ],
     warnings: [
-      "Strongboxes cannot receive manual quality currency; roll this Rare suffix instead."
+      "You cannot click quality orbs onto Strongboxes. Roll this Rare mod instead."
     ]
   },
   "waystones": {
@@ -1091,7 +1085,8 @@ window.POE2_TOOLTIPS = {
     patch: "Patch 1.0.1",
     props: ["Can Have Quality: NO"],
     explicits: [
-      "Waystones have no quality stat — scale maps instead via Rarity/Affixes, Precursor Tablets (Delirium & league mechanics), Desecration (Preserved Vertebrae), and Vaal Orbs (e.g., T15 → T16)."
+      "Waystones have no quality stat.",
+      "Boost maps using Rare mods, Precursor Tablets, Preserved Vertebrae, and Vaal Orbs (Tier 15 to Tier 16)."
     ]
   }
 };
@@ -1113,7 +1108,7 @@ window.MASTER_MATRIX_DATA = [
     canHave: true,
     group: "gear",
     category: "Martial Weapons",
-    classes: `Axes, Bows, Crossbows, Claws, Daggers, Flails, Maces, Quarterstaves, Spears, Swords (1H/2H), ${window.poeTermHtml("talisman", "Druid Talismans")} (2H)`,
+    classes: `Axes, Bows, Crossbows, Claws, Daggers, Flails, Maces, Quarterstaves, Spears, Swords, ${window.poeTermHtml("talisman", "Druid Talismans")}`,
     currency: window.poeTermHtml("blacksmiths-whetstone"),
     effect: "<strong>+1% <em>more</em> local Physical Damage</strong>",
     stdCap: `20% <span class="text-muted">(40% on ${window.poeTermHtml("serles-grit")} / ${window.poeTermHtml("legacy-of-serles-grit", "Legacy")} 1H Maces)</span>`,
@@ -1124,7 +1119,7 @@ window.MASTER_MATRIX_DATA = [
   {
     canHave: true,
     group: "gear",
-    category: "Armour & Defensive Off-Hands",
+    category: "Armour & Off-Hands",
     classes: `Body Armour, Helmets, Gloves, Boots, Shields, Bucklers, ${window.poeTermHtml("focus", "Focuses")}`,
     currency: window.poeTermHtml("armourers-scrap"),
     effect: `<strong>+1% <em>more</em> local Defences</strong> (Armour, Evasion, ES, ${window.poeTermHtml("runic-ward")})`,
@@ -1139,7 +1134,7 @@ window.MASTER_MATRIX_DATA = [
     category: "Caster Weapons",
     classes: "Wands, Staves, Sceptres",
     currency: window.poeTermHtml("arcanists-etcher"),
-    effect: "<strong>+1% Quality to inherent granted skill</strong> <em>(does NOT scale Sceptre Spirit)</em>",
+    effect: "<strong>+1% Quality to built-in skill</strong> <em>(never scales Sceptre Spirit)</em>",
     stdCap: "20%",
     maxCap: `<strong>23%</strong> (${window.poeTermHtml("vaal-orb")}); <strong>30%</strong> (${window.poeTermHtml("exceptional-items", "Exceptional")} / ${window.poeTermHtml("vaal-arcanists-infuser")})`,
     salvage: window.poeTermHtml("arcanists-etcher"),
@@ -1150,20 +1145,20 @@ window.MASTER_MATRIX_DATA = [
     group: "jewellery",
     category: "Jewellery",
     classes: `<strong>Rings & Amulets</strong> <em>(NOT Belts)</em>`,
-    currency: `Catalysts (13 families, e.g. ${window.poeTermHtml("sibilant-catalyst")}, ${window.poeTermHtml("adaptive-catalyst")})`,
-    effect: "<strong>+1% increased</strong> magnitude of matching tag mods <em>(floored)</em>",
+    currency: `Catalysts (13 types, e.g. ${window.poeTermHtml("sibilant-catalyst")}, ${window.poeTermHtml("adaptive-catalyst")})`,
+    effect: "<strong>+1% increased</strong> matching tag stats <em>(rounded down)</em>",
     stdCap: `20% (${window.poeTermHtml("breach-ring", "40% Breach")} / ${window.poeTermHtml("refined-breach-ring", "45% Refined")})`,
     maxCap: `<strong>50%</strong> std Ring/Amulet (${window.poeTermHtml("essence-of-the-breach")} + ${window.poeTermHtml("vaal-catalysing-infuser")}); <strong>70%/75%*</strong> Breach Rings`,
-    salvage: `Portion of Catalysts`,
+    salvage: `Part of Catalysts`,
     search: "jewellery rings amulets catalysts breach ring refined essence vaal catalysing infuser 50% 70% 75% floored"
   },
   {
     canHave: true,
     group: "jewellery",
     category: "Jewels",
-    classes: `Regular & ${window.poeTermHtml("time-lost-jewels")} <em>(Uniques: verify per base)</em>`,
-    currency: window.poeTermHtml("refined-catalysts", "Refined Catalysts (13 families)"),
-    effect: "<strong>+1% increased</strong> magnitude of matching tag mods <em>(floored)</em>",
+    classes: `Regular & ${window.poeTermHtml("time-lost-jewels")} <em>(Uniques: check in-game)</em>`,
+    currency: window.poeTermHtml("refined-catalysts", "Refined Catalysts (13 types)"),
+    effect: "<strong>+1% increased</strong> matching tag stats <em>(rounded down)</em>",
     stdCap: "20%",
     maxCap: "<strong>20%</strong>",
     salvage: "None",
@@ -1175,7 +1170,7 @@ window.MASTER_MATRIX_DATA = [
     category: "Flasks",
     classes: "Life Flasks, Mana Flasks, Unique Flasks (all 7)",
     currency: window.poeTermHtml("glassblowers-bauble"),
-    effect: "<strong>+1% <em>more</em> Life/Mana recovery</strong>",
+    effect: "<strong>+1% <em>more</em> Life or Mana healed</strong>",
     stdCap: "20%",
     maxCap: `<strong>23%</strong> (${window.poeTermHtml("vaal-orb")} ±10%, clamped 0–23%)`,
     salvage: window.poeTermHtml("glassblowers-bauble"),
@@ -1187,7 +1182,7 @@ window.MASTER_MATRIX_DATA = [
     category: "Charms",
     classes: `All ${window.poeTermHtml("charms-mechanic", "Charms")} & 12 Unique Charms`,
     currency: `<strong>None</strong> <em>(Drops or ${window.poeTermHtml("vaal-orb")} only!)</em>`,
-    effect: "<strong>+1% <em>increased</em> duration</strong> <em>(truncated to 0.1s)</em>",
+    effect: "<strong>+1% <em>increased</em> duration</strong> <em>(rounds down to 0.1s)</em>",
     stdCap: "20% (drops)",
     maxCap: `<strong>23%</strong> (${window.poeTermHtml("vaal-orb")} ±10%, clamped 0–23%)`,
     salvage: window.poeTermHtml("glassblowers-bauble"),
@@ -1197,12 +1192,12 @@ window.MASTER_MATRIX_DATA = [
     canHave: true,
     group: "gems",
     category: "Skill Gems",
-    classes: "Active Skill, Persistent Buff / Spirit, & Meta Gems",
-    currency: `${window.poeTermHtml("gemcutters-prism")} (+5% per prism)`,
-    effect: `Skill-specific custom bonus <em>(+2nd bonus with ${window.poeTermHtml("gemling-legionnaire", "Gemling")})</em>`,
+    classes: "Active Skill, Spirit Buff, & Meta Gems",
+    currency: `${window.poeTermHtml("gemcutters-prism")} (+5% per click)`,
+    effect: `Skill-specific bonus <em>(+2nd bonus with ${window.poeTermHtml("gemling-legionnaire", "Gemling")})</em>`,
     stdCap: "20%",
-    maxCap: `<strong>23%</strong> base (${window.poeTermHtml("vaal-orb")}); <strong>54%–62%+</strong> total with external global/support quality`,
-    salvage: "<strong>Not salvageable</strong>",
+    maxCap: `<strong>23%</strong> base (${window.poeTermHtml("vaal-orb")}); <strong>54%–62%+</strong> with gear/support bonuses`,
+    salvage: "<strong>Rejected</strong>",
     search: "skill gems active spirit persistent buff meta gemcutter prism gcp +5% 23% 54% 62% gemling"
   },
   {
@@ -1210,20 +1205,20 @@ window.MASTER_MATRIX_DATA = [
     group: "gems",
     category: "Granted Skills",
     classes: "Item-Granted & Ascendancy-Granted Skills",
-    currency: `Indirect only (${window.poeTermHtml("arcanists-etcher")} on caster weapons, global +% Quality, ${window.poeTermHtml("diallas-desire")})`,
-    effect: "Skill-specific custom bonus",
+    currency: `Indirect only (${window.poeTermHtml("arcanists-etcher")} on caster weapons, global +% Q, ${window.poeTermHtml("diallas-desire")})`,
+    effect: "Skill-specific bonus",
     stdCap: "20% via Etcher",
-    maxCap: "Up to <strong>30%</strong> via Exceptional/Infused caster weapons + <strong>uncapped</strong> external bonuses",
-    salvage: "N/A (salvage host weapon)",
+    maxCap: "Up to <strong>30%</strong> via caster weapons + <strong>uncapped</strong> gear bonuses",
+    salvage: "N/A (salvage weapon)",
     search: "granted skills item ascendancy arcanist etcher dialla desire 30%"
   },
   {
     canHave: true,
     group: "gear",
     category: "Fishing Rods <em>(Easter Egg)</em>",
-    classes: "Fishing Rods (2H weapon class, datamined)",
-    currency: "<span class='inline-code'>Quality.max_quality = 20</span> on PoE2DB",
-    effect: "Unverified in normal play",
+    classes: "Fishing Rods (2H weapon, datamined)",
+    currency: "<span class='inline-code'>max_quality = 20</span> on PoE2DB",
+    effect: "Not verified in normal play",
     stdCap: "20%",
     maxCap: "20%",
     salvage: "Unverified",
@@ -1237,7 +1232,7 @@ window.MASTER_MATRIX_DATA = [
     category: "Quivers",
     classes: "All Normal, Magic, Rare, & Unique Quivers",
     currency: "None",
-    effect: `Cannot take Whetstones, Scraps, Etchers, or Catalysts. <em>(Any +20% Quality shown on third-party database pages for unique quivers like ${window.poeTermHtml("asphyxias-wrath", "Asphyxia's Wrath")} is a display template bug — always 0% in-game.)</em>`,
+    effect: `Cannot take quality orbs or Catalysts. Ignore database pages showing 20% on ${window.poeTermHtml("asphyxias-wrath", "Asphyxia's Wrath")} — always 0% in-game.`,
     stdCap: "0%",
     maxCap: "N/A",
     salvage: "N/A",
@@ -1248,8 +1243,8 @@ window.MASTER_MATRIX_DATA = [
     group: "jewellery",
     category: "Belts",
     classes: "All Belts (incl. Ingenuity, Bijouborne, Darkness Enthroned)",
-    currency: "None (No Belt Catalysts in PoE2)",
-    effect: "<strong>Belts cannot have quality.</strong> Belts scale utility via <strong>Charm Slot implicits</strong> (<strong>+1–2</strong> per belt; reach max <strong>6 equipped Charms</strong> via Ancient Vows, Hunter's Talisman, Rune of Liberation, Idol of Maxarius, or Bloodforged suffixes).",
+    currency: "None (No Belt Catalysts)",
+    effect: "<strong>Belts cannot hold quality.</strong> Instead they roll <strong>+1–2 Charm Slots</strong> (stack up to <strong>6</strong> Charms via quests, runes, and idols).",
     stdCap: "0%",
     maxCap: "N/A",
     salvage: "N/A",
@@ -1258,10 +1253,10 @@ window.MASTER_MATRIX_DATA = [
   {
     canHave: false,
     group: "gems",
-    category: "Support Gems (Standard & Lineage)",
+    category: "Support Gems (All)",
     classes: `All Standard Supports & Lineage Supports (e.g. ${window.poeTermHtml("diallas-desire")})`,
-    currency: "None (Cannot take GCPs)",
-    effect: "Support gems have Tiers (1–5) and attribute costs, <strong>never</strong> Quality. Cannot take Gemcutter's Prisms.",
+    currency: "None (No GCPs)",
+    effect: "Support gems have Tiers (1–5) and stat costs, <strong>never</strong> Quality. They reject Gemcutter's Prisms.",
     stdCap: "0%",
     maxCap: "N/A",
     salvage: "N/A",
@@ -1273,7 +1268,7 @@ window.MASTER_MATRIX_DATA = [
     category: "Waystones (Maps)",
     classes: window.poeTermHtml("waystones", "All Waystones (T1–T16)"),
     currency: "None",
-    effect: `<strong>Waystones have no quality stat.</strong> Scale maps via Rarity/Affixes, <strong>Precursor Tablets</strong> (Delirium &amp; league mechanics), Desecration (${window.poeTermHtml("preserved-vertebrae")}), and ${window.poeTermHtml("vaal-orb", "Vaal Orbs")} (T15 → T16).`,
+    effect: `<strong>No quality stat.</strong> Scale maps with Rare mods, <strong>Precursor Tablets</strong>, ${window.poeTermHtml("preserved-vertebrae")}, and ${window.poeTermHtml("vaal-orb", "Vaal Orbs")} (T15 → T16).`,
     stdCap: "0%",
     maxCap: "N/A",
     salvage: "N/A",
@@ -1285,7 +1280,7 @@ window.MASTER_MATRIX_DATA = [
     category: "Strongboxes / Chests",
     classes: "All Strongboxes, Lockboxes, & Chests",
     currency: "None",
-    effect: `<strong>Strongboxes cannot take quality currency.</strong> Instead, Rare Strongboxes can roll the suffix ${window.poeTermHtml("strongbox-quality", "Contained Items have (15–20)% Quality")}.`,
+    effect: `<strong>No manual quality orbs.</strong> Rare Strongboxes can roll ${window.poeTermHtml("strongbox-quality", "Contained Items have (15–20)% Quality")}.`,
     stdCap: "0%",
     maxCap: "N/A",
     salvage: "N/A",
@@ -1295,9 +1290,9 @@ window.MASTER_MATRIX_DATA = [
     canHave: false,
     group: "endgame",
     category: "Endgame Keys & Tablets",
-    classes: "Precursor Tablets, Expedition Logbooks, Djinn Barya, Relics, Inscribed Ultimatums, Breachstones/Splinters, Simulacrum, Audience with the King, Crisis Fragments, Reliquary Keys, Conquerors Treasury Keys / Army Supplies",
+    classes: "Precursor Tablets, Logbooks, Djinn Barya, Relics, Ultimatums, Breachstones, Simulacrum, Audience, Crisis &amp; Reliquary Keys, Conquerors Supplies",
     currency: "None",
-    effect: "All endgame keys, fragments, tablets, logbooks, relics, and Conquerors keys have <strong>no quality stat</strong>.",
+    effect: "All endgame keys, tablets, logbooks, relics, and Conquerors keys have <strong>no quality stat</strong>.",
     stdCap: "0%",
     maxCap: "N/A",
     salvage: "N/A",
@@ -1306,10 +1301,10 @@ window.MASTER_MATRIX_DATA = [
   {
     canHave: false,
     group: "endgame",
-    category: "Socketables & Crafting Items",
-    classes: `Runes, Soul Cores, Azmeri Idols, Essences, Abyssal / ${window.poeTermHtml("preserved-vertebrae", "Preserved Bones")}`,
+    category: "Socketables & Crafting",
+    classes: `Runes, Soul Cores, Azmeri Idols, Essences, ${window.poeTermHtml("preserved-vertebrae", "Preserved Bones")}`,
     currency: "None",
-    effect: `Cannot hold quality themselves <em>(though specific ones modify quality on their host or skills — e.g. ${window.poeTermHtml("legacy-of-serles-grit")}, ${window.poeTermHtml("fox-idol")}, ${window.poeTermHtml("essence-of-the-breach")})</em>.`,
+    effect: `Cannot hold quality themselves. A few boost quality on gear or skills, like ${window.poeTermHtml("legacy-of-serles-grit")}, ${window.poeTermHtml("fox-idol")}, and ${window.poeTermHtml("essence-of-the-breach")}.`,
     stdCap: "0%",
     maxCap: "N/A",
     salvage: "N/A",
@@ -1325,12 +1320,12 @@ window.CEILING_TIERS = [
     id: 1,
     step: "Tier 1",
     cap: "20%",
-    label: "Standard Currency Cap",
+    label: "Standard Orb Cap",
     barPct: 28,
     color: "#aa9e82",
-    title: "20% — Standard Currency Cap",
-    badge: "Base Ceiling",
-    body: `${window.poeTermHtml("blacksmiths-whetstone")}, ${window.poeTermHtml("armourers-scrap")}, ${window.poeTermHtml("arcanists-etcher")}, ${window.poeTermHtml("glassblowers-bauble")}, ${window.poeTermHtml("gemcutters-prism")} (+5%/click), Standard Catalysts, and ${window.poeTermHtml("refined-catalysts")} all stop at <strong>20%</strong> on standard bases. Natural Charm drops also cap at 20%.`
+    title: "20% — Standard Quality Orb Cap",
+    badge: "Campaign & Early Maps",
+    body: `Standard orbs stop at <strong>20%</strong> on normal gear: ${window.poeTermHtml("blacksmiths-whetstone")}, ${window.poeTermHtml("armourers-scrap")}, ${window.poeTermHtml("arcanists-etcher")}, ${window.poeTermHtml("glassblowers-bauble")}, ${window.poeTermHtml("gemcutters-prism")} (+5%/click), Catalysts, and ${window.poeTermHtml("refined-catalysts")}. Natural Charm drops also cap at 20%.`
   },
   {
     id: 2,
@@ -1339,9 +1334,9 @@ window.CEILING_TIERS = [
     label: "Vaal Orb Cap",
     barPct: 36,
     color: "#e03232",
-    title: "23% — Vaal Orb Corruption Cap",
+    title: "23% — Vaal Orb Corrupt Cap",
     badge: "Corrupted",
-    body: `${window.poeTermHtml("vaal-orb", "Vaal Orbs")} can nudge quality by <strong>±10% (clamped 0%–23%)</strong> on <strong>Skill Gems</strong>, <strong>Caster Weapons</strong>, <strong>Flasks</strong>, and <strong>Charms</strong>. They do <em>not</em> alter quality on martial weapons or armour (they add +1 Augment Socket instead).`
+    body: `${window.poeTermHtml("vaal-orb", "Vaal Orbs")} can nudge quality by <strong>±10% (clamped 0%–23%)</strong> on Skill Gems, Caster Weapons, Flasks, and Charms. On martial weapons and armour, Vaal Orbs add +1 Rune Socket instead of changing quality.`
   },
   {
     id: 3,
@@ -1350,9 +1345,9 @@ window.CEILING_TIERS = [
     label: "Over-Quality Gear",
     barPct: 48,
     color: "#f5e27a",
-    title: "30% — Over-Quality Standard Equipment & Unique Jewellery",
-    badge: "Over-Quality",
-    body: `${window.poeTermHtml("exceptional-items")} (ilvl 75+ drops) roll <strong>21%–30%</strong> natively, and the 4 Vaal Infusers (${window.poeTermHtml("vaal-blacksmiths-infuser")}, ${window.poeTermHtml("vaal-armourers-infuser")}, ${window.poeTermHtml("vaal-arcanists-infuser")}, ${window.poeTermHtml("vaal-catalysing-infuser")}) push items already at max quality <strong>up to +10% above max</strong> (20% → <strong>30%</strong>) with non-bricking corruption risk (~9–15% odds for clean 30%).`
+    title: "30% — Over-Quality Gear & Unique Jewellery",
+    badge: "Level 75+ Maps",
+    body: `${window.poeTermHtml("exceptional-items")} drop in Level 75+ maps with <strong>21%–30%</strong> built in. The four Vaal Infusers (${window.poeTermHtml("vaal-blacksmiths-infuser")}, ${window.poeTermHtml("vaal-armourers-infuser")}, ${window.poeTermHtml("vaal-arcanists-infuser")}, ${window.poeTermHtml("vaal-catalysing-infuser")}) also push maxed gear up to <strong>+10% higher</strong> (20% → 30%). Failure never breaks stats (~9–15% chance for clean 30%).`
   },
   {
     id: 4,
@@ -1361,31 +1356,31 @@ window.CEILING_TIERS = [
     label: "Item Quality Hard Cap",
     barPct: 68,
     color: "#c8a45c",
-    title: "50% — Standard Item Quality Hard Cap",
+    title: "50% — Hard Cap on One Item",
     badge: "Item Hard Cap",
-    body: `Path of Exile 2 sets a <strong>50% hard cap</strong> on item quality itself — external skill quality granted by another source remains uncapped. This lets 40%-max 1H Maces (${window.poeTermHtml("serles-grit")} / ${window.poeTermHtml("legacy-of-serles-grit")}) + ${window.poeTermHtml("vaal-blacksmiths-infuser")} reach <strong>50%</strong>, and matches standard Rare Rings/Amulets (20% + 20% ${window.poeTermHtml("essence-of-the-breach")} + 10% ${window.poeTermHtml("vaal-catalysing-infuser")} = <strong>50%</strong>).`
+    body: `PoE2 sets a <strong>50% hard cap</strong> on quality stored on one item. That lets 40%-max 1H Maces (${window.poeTermHtml("serles-grit")} / ${window.poeTermHtml("legacy-of-serles-grit")}) reach <strong>50%</strong> with ${window.poeTermHtml("vaal-blacksmiths-infuser")}. Rare Rings and Amulets also hit <strong>50%</strong> via ${window.poeTermHtml("essence-of-the-breach")} (+20%) plus ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%).`
   },
   {
     id: 5,
     step: "Tier 5",
     cap: "70%/75%*",
-    label: "Breach Ring Alternate Q*",
+    label: "Breach Ring Catalyst*",
     barPct: 86,
     color: "#c99eff",
-    title: "70% / 75%* — Alternate (Catalyst) Quality on Breach Rings",
-    badge: "Verify in 1.0.1*",
-    body: `Endgame crafts stack ${window.poeTermHtml("breach-ring")} (+20% = 40%) or ${window.poeTermHtml("refined-breach-ring")} (+25% = 45%) + ${window.poeTermHtml("essence-of-the-breach")} (+20% Fractured) + ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%) to reach <strong>70% / 75%*</strong> Alternate Quality. <strong>Flagged in Section 9:</strong> verify on a test ring whether Patch 1.0.1 clamps Alternate Quality at 50%.`
+    title: "70% / 75%* — Breach Ring Catalyst Quality",
+    badge: "Check in 1.0.1*",
+    body: `Top crafts stack ${window.poeTermHtml("breach-ring")} (40%) or ${window.poeTermHtml("refined-breach-ring")} (45%) with ${window.poeTermHtml("essence-of-the-breach")} (+20%) and ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%) for <strong>70% or 75%*</strong>. <strong>Section 9 check:</strong> test on a cheap ring whether Patch 1.0.1 clamps Catalyst quality at 50%.`
   },
   {
     id: 6,
     step: "Tier 6",
     cap: "54–62%+",
-    label: "External Skill Quality",
+    label: "Total Skill Quality",
     barPct: 100,
     color: "#1ba29b",
-    title: "54%–62%+ — Uncapped External Skill Quality",
+    title: "54%–62%+ — Uncapped Skill Quality From Gear",
     badge: "Uncapped",
-    body: `Because the 50% hard cap applies only to quality <em>on the item itself</em>, external <span class="inline-code">+% to Quality of all/Supported Skills</span> bonuses stack additively past 50% on top of a 23% corrupted gem: ${window.poeTermHtml("gemling-legionnaire", "Gemling (+6%)")} or ${window.poeTermHtml("way-of-the-stonefist", "Fists of Stone (+10–12%)")} + ${window.poeTermHtml("paragon", "Paragon (+5%)")} + ${window.poeTermHtml("of-kurgal", "of Kurgal (+3–5%)")} + ${window.poeTermHtml("loreweave", "Loreweave (+2–5% / ~7%)")} + ${window.poeTermHtml("fox-idol", "Fox Idol (+5%)")} + ${window.poeTermHtml("diallas-desire", "Dialla's Desire (+5%)")}.`
+    body: `The 50% cap covers only quality <em>on one item</em>. Global skill quality from your build stacks past 50% on top of a 23% gem! Combine ${window.poeTermHtml("gemling-legionnaire", "Gemling (+6%)")} or ${window.poeTermHtml("way-of-the-stonefist", "Fists of Stone (+10–12%)")} with ${window.poeTermHtml("paragon", "Paragon (+5%)")}, ${window.poeTermHtml("of-kurgal", "of Kurgal (+3–5%)")}, ${window.poeTermHtml("loreweave", "Loreweave (+2–5%)")}, ${window.poeTermHtml("fox-idol", "Fox Idol (+5%)")}, and ${window.poeTermHtml("diallas-desire", "Dialla's Desire (+5%)")}.`
   }
 ];
 
@@ -1393,88 +1388,88 @@ window.CEILING_TIERS = [
    Section 4: All 13 Catalyst Families
    ========================================================================== */
 window.CATALYST_FAMILIES = [
-  { num: 1, key: "flesh-catalyst", std: "Flesh Catalyst", ref: "Refined Flesh Catalyst", tag: "Life", source: "Genesis Tree", note: "Maximum Life, Life Regen, Life Recoup/Leech (if Life-tagged)" },
-  { num: 2, key: "neural-catalyst", std: "Neural Catalyst", ref: "Refined Neural Catalyst", tag: "Mana", source: "Genesis Tree", note: "Maximum Mana, Mana Regen (top pick for Dream Fragments / Archmage)" },
-  { num: 3, key: "carapace-catalyst", std: "Carapace Catalyst", ref: "Refined Carapace Catalyst", tag: "Defences", source: "Genesis Tree", note: "Armour, Evasion Rating, Energy Shield" },
+  { num: 1, key: "flesh-catalyst", std: "Flesh Catalyst", ref: "Refined Flesh Catalyst", tag: "Life", source: "Genesis Tree", note: "Max Life, Life Regen, Life Recoup, and Life Leech" },
+  { num: 2, key: "neural-catalyst", std: "Neural Catalyst", ref: "Refined Neural Catalyst", tag: "Mana", source: "Genesis Tree", note: "Max Mana and Mana Regen (top pick for Dream Fragments / Archmage)" },
+  { num: 3, key: "carapace-catalyst", std: "Carapace Catalyst", ref: "Refined Carapace Catalyst", tag: "Defences", source: "Genesis Tree", note: "Armour, Evasion Rating, and Energy Shield" },
   { num: 4, key: "uul-netols-catalyst", std: "Uul-Netol's Catalyst", ref: "Refined Uul-Netol's Catalyst", tag: "Physical", source: "Genesis Tree", note: "Flat & % Physical Damage, Physical Leech" },
-  { num: 5, key: "xophs-catalyst", std: "Xoph's Catalyst", ref: "Refined Xoph's Catalyst", tag: "Fire", source: "Genesis Tree", note: "Fire Resistance (incl. Ruby Ring implicit), Fire Damage" },
-  { num: 6, key: "tuls-catalyst", std: "Tul's Catalyst", ref: "Refined Tul's Catalyst", tag: "Cold", source: "Genesis Tree", note: "Cold Resistance (incl. Sapphire Ring / Dream Fragments), Cold Damage" },
-  { num: 7, key: "eshs-catalyst", std: "Esh's Catalyst", ref: "Refined Esh's Catalyst", tag: "Lightning", source: "Genesis Tree", note: "Lightning Resistance (incl. Topaz Ring implicit), Lightning Damage" },
-  { num: 8, key: "chayulas-catalyst", std: "Chayula's Catalyst", ref: "Refined Chayula's Catalyst", tag: "Chaos", source: "Genesis Tree", note: "Chaos Resistance, Chaos Damage" },
-  { num: 9, key: "reaver-catalyst", std: "Reaver Catalyst", ref: "Refined Reaver Catalyst", tag: "Attack", source: "Genesis Tree", note: "Added Attack Damage, Accuracy, Attack-tagged modifiers" },
-  { num: 10, key: "sibilant-catalyst", std: "Sibilant Catalyst", ref: "Refined Sibilant Catalyst", tag: "Caster", source: "Genesis Tree", note: "Spell/Caster mods — scales +3 Spell Skills → +4 at ≥34% Q!" },
-  { num: 11, key: "skittering-catalyst", std: "Skittering Catalyst", ref: "Refined Skittering Catalyst", tag: "Speed", source: "Genesis Tree", note: "Attack Speed, Cast Speed, Skill/Projectile Speed" },
-  { num: 12, key: "adaptive-catalyst", std: "Adaptive Catalyst", ref: "Refined Adaptive Catalyst", tag: "Attribute", source: "Genesis Tree", note: "Strength, Dexterity, Intelligence, All Attributes (Astramentis BiS)" },
-  { num: 13, key: "necrotic-catalyst", std: "Necrotic Catalyst", ref: "Refined Necrotic Catalyst", tag: "Minion", source: "Genesis Tree", note: "Minion mods — scales +3 Minion Skills → +4 at ≥34% Q! (Lavish Wombgift)" }
+  { num: 5, key: "xophs-catalyst", std: "Xoph's Catalyst", ref: "Refined Xoph's Catalyst", tag: "Fire", source: "Genesis Tree", note: "Fire Resist (incl. Ruby Ring top mod) and Fire Damage" },
+  { num: 6, key: "tuls-catalyst", std: "Tul's Catalyst", ref: "Refined Tul's Catalyst", tag: "Cold", source: "Genesis Tree", note: "Cold Resist (Sapphire Ring / Dream Fragments) and Cold Damage" },
+  { num: 7, key: "eshs-catalyst", std: "Esh's Catalyst", ref: "Refined Esh's Catalyst", tag: "Lightning", source: "Genesis Tree", note: "Lightning Resist (Topaz Ring top mod) and Lightning Damage" },
+  { num: 8, key: "chayulas-catalyst", std: "Chayula's Catalyst", ref: "Refined Chayula's Catalyst", tag: "Chaos", source: "Genesis Tree", note: "Chaos Resist and Chaos Damage" },
+  { num: 9, key: "reaver-catalyst", std: "Reaver Catalyst", ref: "Refined Reaver Catalyst", tag: "Attack", source: "Genesis Tree", note: "Added Attack Damage, Accuracy, and Attack-tagged mods" },
+  { num: 10, key: "sibilant-catalyst", std: "Sibilant Catalyst", ref: "Refined Sibilant Catalyst", tag: "Caster", source: "Genesis Tree", note: "Spell mods — turns +3 Spell Skills into +4 at 34%+ Q!" },
+  { num: 11, key: "skittering-catalyst", std: "Skittering Catalyst", ref: "Refined Skittering Catalyst", tag: "Speed", source: "Genesis Tree", note: "Attack Speed, Cast Speed, Skill Speed, and Projectile Speed" },
+  { num: 12, key: "adaptive-catalyst", std: "Adaptive Catalyst", ref: "Refined Adaptive Catalyst", tag: "Attribute", source: "Genesis Tree", note: "Str, Dex, Int, and All Attributes (Best pick for Astramentis)" },
+  { num: 13, key: "necrotic-catalyst", std: "Necrotic Catalyst", ref: "Refined Necrotic Catalyst", tag: "Minion", source: "Genesis Tree", note: "Minion mods — turns +3 Minion Skills into +4 at 34%+ Q!" }
 ];
 
 /* ==========================================================================
    Section 5: All 7 Unique Flasks & All 12 Unique Charms
    ========================================================================== */
 window.UNIQUE_FLASKS_DATA = [
-  { key: "uhtreds-chalice", base: "Transcendent Mana Flask (Lvl 50)", value: "High", effects: "(200–300)% inc. Amount Recovered; 70% reduced recovery rate; lose 5% Life/s without Runic Ward; Mana recovery can overflow max Mana.", interaction: "<strong>Massive value:</strong> Multiplies the (200–300)% Mana recovery (×1.20 / ×1.23) for huge overflow Mana." },
-  { key: "opportunity", base: "Ultimate Life Flask (Lvl 60)", value: "High", effects: "Triggers on Perfect Timing release; not removed on full Life; (80–120)% longer window; (100–150)% inc. Amount Recovered.", interaction: "Multiplies boosted Life recovery (×1.20 / ×1.23). Does <em>not</em> scale Perfect Timing window." },
-  { key: "olroths-resolve", base: "Ultimate Life Flask (Lvl 60)", value: "High", effects: "Instant Recovery; (100–150)% inc. charges per use; Runic Ward / Guard interaction.", interaction: "Multiplies instant Life recovery (×1.20 / ×1.23). Does <em>not</em> scale Runic Ward or Guard." },
-  { key: "laviangas-spirits", base: "Gargantuan Mana Flask (Lvl 49)", value: "High", effects: "Cannot be used; applies Effect constantly; (70–80)% reduced Amount Recovered.", interaction: "Multiplies constant passive Mana recovery, helping offset its heavy 70–80% reduced recovery penalty." },
-  { key: "melting-maelstrom", base: "Ultimate Mana Flask (Lvl 60)", value: "High", effects: "Not removed on full Mana; (200–250)% inc. duration; deals 100% of Mana spent as Chaos every 3s; self-hit on end.", interaction: "Multiplies Mana recovery. Does <em>not</em> directly scale the Chaos damage proc." },
-  { key: "blood-of-the-warrior", base: "Gargantuan Life Flask (Lvl 40)", value: "Low", effects: "90% less Life Recovered; not removed on full Life; (15–30)% damage recouped as Life; Rage on hit; (25–50)% inc. duration.", interaction: "Multiplies only its heavily reduced (90% less) Life recovery. Does <em>not</em> scale Recoup, Rage, or Duration." },
-  { key: "cradle-of-blood", base: "Anemic Flask (Lvl 60)", value: "Verify", effects: "<strong>No Mana Recovery</strong>; 1s cooldown; gains charges from upfront Life cost; (200–400)% inc. max charges; grants Bloodwell (8–12s).", interaction: "<strong>0 base Mana recovery</strong> — quality likely has zero practical effect (verify in-game, Section 9)." }
+  { key: "uhtreds-chalice", base: "Transcendent Mana Flask (Lvl 50)", value: "High", effects: "(200–300)% more Mana healed; 70% slower speed; drains 5% Life/s without Runic Ward; overflows Max Mana.", interaction: "<strong>Huge value:</strong> Multiplies big Mana recovery (×1.20 / ×1.23) for massive Mana overflow." },
+  { key: "opportunity", base: "Ultimate Life Flask (Lvl 60)", value: "High", effects: "Triggers on Perfect Timing release; stays on at Full Life; (80–120)% longer window; (100–150)% more healed.", interaction: "Multiplies boosted Life heal (×1.20 / ×1.23). Does <em>not</em> scale the timing window." },
+  { key: "olroths-resolve", base: "Ultimate Life Flask (Lvl 60)", value: "High", effects: "Instant heal; uses (100–150)% more charges per sip; pairs with Runic Ward and Guard.", interaction: "Multiplies instant Life heal (×1.20 / ×1.23). Does <em>not</em> scale Runic Ward or Guard." },
+  { key: "laviangas-spirits", base: "Gargantuan Mana Flask (Lvl 49)", value: "High", effects: "Cannot be clicked by hand; heals Mana non-stop; (70–80)% less Mana healed.", interaction: "Multiplies steady passive Mana heal, helping fight its heavy 70–80% penalty." },
+  { key: "melting-maelstrom", base: "Ultimate Mana Flask (Lvl 60)", value: "High", effects: "Stays on at Full Mana; (200–250)% longer; deals 100% of Mana spent as Chaos every 3s; self-hit on end.", interaction: "Multiplies Mana healed. Does <em>not</em> directly scale the Chaos hit." },
+  { key: "blood-of-the-warrior", base: "Gargantuan Life Flask (Lvl 40)", value: "Low", effects: "90% less Life healed; stays on at Full Life; (15–30)% Life Recoup; Rage on hit; (25–50)% longer.", interaction: "Boosts only its tiny (90% less) Life heal. Never scales Recoup, Rage, or Duration." },
+  { key: "cradle-of-blood", base: "Anemic Flask (Lvl 60)", value: "Verify", effects: "<strong>No Mana healing</strong>; 1s cooldown; gains charges from Life spent; grants Bloodwell (8–12s).", interaction: "<strong>0 base Mana healed</strong> — quality likely does nothing (check in-game, Section 9)." }
 ];
 
 window.UNIQUE_CHARMS_DATA = [
-  { name: "Ngamahu's Chosen", base: "Ruby Charm", lvl: "5", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: "Breath of the Mountains", base: "Sapphire Charm", lvl: "5", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: "For Utopia", base: "Stone Charm", lvl: "8", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: "The Fall of the Axe", base: "Silver Charm", lvl: "10", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: "Nascent Hope", base: "Thawing Charm", lvl: "12", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: "Sanguis Heroum", base: "Staunching Charm", lvl: "18", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: "Arakaali's Gift", base: "Antidote Charm", lvl: "24", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: window.poeTermHtml("beiras-anguish"), base: "Dousing Charm", lvl: "32", note: "<strong>Loop Trap!</strong> ~3.0s base; with Bijouborne, extra Q lengthens duration & slows re-triggering!" },
-  { name: "The Black Cat", base: "Grounding Charm", lvl: "32", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: window.poeTermHtml("valakos-roar"), base: "Topaz Charm", lvl: "—", note: "4.0–4.5s base (+Frenzy on use); at 4.0s base, 23% Vaal gains +0.1s." },
-  { name: "Forsaken Bangle", base: "Amethyst Charm", lvl: "—", note: "+1% inc. duration per Q (truncated to 0.1s)." },
-  { name: window.poeTermHtml("rite-of-passage"), base: "Golden Charm", lvl: "50", note: "<strong>Chase item (10–20s Azmeri spirit):</strong> high uncorrupted natural quality carries massive trade premiums." }
+  { name: "Ngamahu's Chosen", base: "Ruby Charm", lvl: "5", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: "Breath of the Mountains", base: "Sapphire Charm", lvl: "5", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: "For Utopia", base: "Stone Charm", lvl: "8", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: "The Fall of the Axe", base: "Silver Charm", lvl: "10", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: "Nascent Hope", base: "Thawing Charm", lvl: "12", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: "Sanguis Heroum", base: "Staunching Charm", lvl: "18", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: "Arakaali's Gift", base: "Antidote Charm", lvl: "24", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: window.poeTermHtml("beiras-anguish"), base: "Dousing Charm", lvl: "32", note: "<strong>Loop Trap!</strong> ~3.0s base. With Bijouborne, extra quality slows re-triggers!" },
+  { name: "The Black Cat", base: "Grounding Charm", lvl: "32", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: window.poeTermHtml("valakos-roar"), base: "Topaz Charm", lvl: "—", note: "4.0–4.5s base (+Frenzy on use). At 4.0s base, 23% Vaal gains +0.1s." },
+  { name: "Forsaken Bangle", base: "Amethyst Charm", lvl: "—", note: "+1% increased duration per 1% Q (rounds down to 0.1s)." },
+  { name: window.poeTermHtml("rite-of-passage"), base: "Golden Charm", lvl: "50", note: "<strong>Chase item (10–20s spirit buff):</strong> high natural quality sells for big trade value." }
 ];
 
 /* ==========================================================================
-   Section 7: Golden Crafting Order Checklist & Crafting Preservation Table
+   Section 7: Golden Crafting Order Checklist
    ========================================================================== */
 window.CRAFTING_CHECKLIST_STEPS = [
   {
     id: "step-1",
-    phase: "Step 1 · Base Prep",
-    title: `Perform ${window.poeTermHtml("verisium-anvil", "Verisium Anvil Runeforging")} FIRST (or start on a 30% ${window.poeTermHtml("exceptional-items", "Exceptional")} / ${window.poeTermHtml("breach-ring")} / ${window.poeTermHtml("refined-breach-ring")} base)`,
-    desc: "Runeforging (e.g., adding Runic Ward or upgrading a unique base) can strip/wipe existing item quality and Catalysts. Never apply quality before Runeforging!"
+    phase: "Step 1 · Prep Base",
+    title: `Do ${window.poeTermHtml("verisium-anvil", "Verisium Anvil Runeforging")} FIRST (or start on a 30% ${window.poeTermHtml("exceptional-items", "Exceptional")} / ${window.poeTermHtml("breach-ring")} / ${window.poeTermHtml("refined-breach-ring")} base)`,
+    desc: "Runeforging (like adding Runic Ward) can wipe existing quality and Catalysts. Always finish Runeforging before you spend quality orbs."
   },
   {
     id: "step-2",
-    phase: "Step 2 · Max Quality Cap",
-    title: `Raise Maximum Quality (${window.poeTermHtml("essence-of-the-breach")} on Rare Jewellery, or ${window.poeTermHtml("legacy-of-serles-grit")} on 1H Mace) & cap standard quality`,
-    desc: "Essence of the Breach applies +20% Max Quality as a Fractured prefix on Rare Rings/Amulets. Reach current max quality (20% / 40% / 45% / 60%+) before using any Vaal Infuser."
+    phase: "Step 2 · Max Cap",
+    title: `Raise max quality (${window.poeTermHtml("essence-of-the-breach")} on Rare Jewellery, or ${window.poeTermHtml("legacy-of-serles-grit")} on 1H Mace) &amp; hit base cap`,
+    desc: "Essence of the Breach adds +20% Max Quality as a locked Fractured prefix on Rare Rings and Amulets. Hit your item's full cap (20% / 40% / 45% / 60%+) before using any Vaal Infuser."
   },
   {
     id: "step-3",
-    phase: "Step 3 · Over-Quality Gamble",
-    title: `Apply matching Vaal Infuser (${window.poeTermHtml("vaal-blacksmiths-infuser", "Blacksmith's")} / ${window.poeTermHtml("vaal-armourers-infuser", "Armourer's")} / ${window.poeTermHtml("vaal-arcanists-infuser", "Arcanist's")} / ${window.poeTermHtml("vaal-catalysing-infuser", "Catalysing")}) BEFORE expensive affixes`,
-    desc: "Vaal Infusers cannot brick affixes, but they carry scaling corruption risk (~9–15% for clean +10%). Gamble cheap/blank bases first rather than locking a finished mirror craft."
+    phase: "Step 3 · Over-Quality",
+    title: `Click your matching Vaal Infuser (${window.poeTermHtml("vaal-blacksmiths-infuser", "Blacksmith's")} / ${window.poeTermHtml("vaal-armourers-infuser", "Armourer's")} / ${window.poeTermHtml("vaal-arcanists-infuser", "Arcanist's")} / ${window.poeTermHtml("vaal-catalysing-infuser", "Catalysing")}) BEFORE pricey mods`,
+    desc: "Vaal Infusers never ruin mods, but they carry rising corrupt odds (~9–15% for clean +10%). Gamble cheap bases first so you do not lock a pricey craft early."
   },
   {
     id: "step-4",
-    phase: "Step 4 · Affix Crafting & Omens",
-    title: `Craft affixes (Chaos / Exalt / Fracture / Divine / ${window.poeTermHtml("hinekoras-lock")}) — re-apply Catalysts if you used ${window.poeTermHtml("omen-of-catalysing-exaltation")}`,
-    desc: "Normal crafting orbs preserve quality, EXCEPT Omen of Catalysing Exaltation which consumes ALL Catalyst quality on the next Exalted Orb to weight matching tags."
+    phase: "Step 4 · Craft Mods",
+    title: `Roll stats (Chaos, Exalt, Fracture, Divine, ${window.poeTermHtml("hinekoras-lock")}) — re-apply Catalysts after ${window.poeTermHtml("omen-of-catalysing-exaltation")}`,
+    desc: "Normal orbs keep quality safe. Only Omen of Catalysing Exaltation burns all Catalyst quality on your next Exalted Orb to steer tags."
   },
   {
     id: "step-5",
-    phase: "Step 5 · Sockets, Runes & Anoint",
-    title: `Finish Augment Sockets (${window.poeTermHtml("artificers-orb")}), Runes (${window.poeTermHtml("iron-rune")}), & Amulet Instillment (${window.poeTermHtml("liquid-emotions")} → e.g. ${window.poeTermHtml("paragon")})`,
-    desc: "Double-check all integer Catalyst breakpoints (like ≥34% Sibilant/Necrotic for +3 → +4 Skills) before any locking step."
+    phase: "Step 5 · Finish Gear",
+    title: `Add Sockets (${window.poeTermHtml("artificers-orb")}), Runes (${window.poeTermHtml("iron-rune")}), &amp; Amulet Anoint (${window.poeTermHtml("liquid-emotions")} → e.g. ${window.poeTermHtml("paragon")})`,
+    desc: "Double-check whole-number Catalyst breakpoints (like 34%+ Sibilant or Necrotic for +3 → +4 Skills) before locking the item."
   },
   {
     id: "step-6",
-    phase: "Step 6 · Final Permanent Lock",
-    title: `Lock or duplicate: ${window.poeTermHtml("omen-of-sanctification")} + Divine Orb, ${window.poeTermHtml("vaal-orb")} / ${window.poeTermHtml("architects-orb")}, or ${window.poeTermHtml("mirror-of-kalandra")}`,
-    desc: "Sanctification (0.78×–1.22×) and Vaal Orbs permanently lock the item. Mirror of Kalandra copies non-corrupted high-quality bases identically (cannot mirror Corrupted items)."
+    phase: "Step 6 · Final Lock",
+    title: `Lock or mirror: ${window.poeTermHtml("omen-of-sanctification")} + Divine Orb, ${window.poeTermHtml("vaal-orb")} / ${window.poeTermHtml("architects-orb")}, or ${window.poeTermHtml("mirror-of-kalandra")}`,
+    desc: "Sanctified (0.78×–1.22×) and Vaal Orbs lock gear for good. Mirror of Kalandra copies clean high-quality gear intact, but cannot copy Corrupted items."
   }
 ];
 
@@ -1484,63 +1479,63 @@ window.CRAFTING_CHECKLIST_STEPS = [
 window.MYTHS_DATA = [
   {
     num: 1,
-    myth: "Sceptre quality increases my Spirit.",
-    reality: `<strong>False.</strong> ${window.poeTermHtml("arcanists-etcher")} on Wands, Staves, and Sceptres scales <strong>ONLY</strong> the weapon's inherent granted skill — Sceptre quality <strong>never</strong> scales Spirit.`
+    myth: "Sceptre quality gives me extra Spirit.",
+    reality: `<strong>False.</strong> ${window.poeTermHtml("arcanists-etcher")} on Wands, Staves, and Sceptres boosts <strong>ONLY</strong> the weapon's built-in skill. Sceptre quality <strong>never</strong> scales Spirit.`
   },
   {
     num: 2,
     myth: "Focuses are caster off-hands, so they use Arcanist's Etcher.",
-    reality: `<strong>False.</strong> PoE2 classifies ${window.poeTermHtml("focus", "Focuses")} as <strong>Armour</strong> — always use ${window.poeTermHtml("armourers-scrap")} (and ${window.poeTermHtml("vaal-armourers-infuser")}) to multiply their local Energy Shield.`
+    reality: `<strong>False.</strong> PoE2 counts ${window.poeTermHtml("focus", "Focuses")} as <strong>Armour</strong>. Always use ${window.poeTermHtml("armourers-scrap")} (and ${window.poeTermHtml("vaal-armourers-infuser")}) to boost their Energy Shield.`
   },
   {
     num: 3,
     myth: "Glassblower's Baubles add quality to Charms.",
-    reality: `<strong>False.</strong> ${window.poeTermHtml("glassblowers-bauble", "Glassblower's Baubles")} work strictly on Life &amp; Mana Flasks. ${window.poeTermHtml("charms-mechanic", "Charms")} gain quality <strong>ONLY</strong> via natural drops (up to 20%) or ${window.poeTermHtml("vaal-orb", "Vaal Orbs")} (up to 23%).`
+    reality: `<strong>False.</strong> ${window.poeTermHtml("glassblowers-bauble", "Glassblower's Baubles")} work only on Life and Mana Flasks. ${window.poeTermHtml("charms-mechanic", "Charms")} get quality <strong>ONLY</strong> from natural drops (up to 20%) or ${window.poeTermHtml("vaal-orb", "Vaal Orbs")} (up to 23%).`
   },
   {
     num: 4,
-    myth: "Whetstones boost damage on every Martial Weapon.",
-    reality: `<strong>Physical Damage ONLY!</strong> Pure elemental/chaos bases like ${window.poeTermHtml("crackling-quarterstaff")} (pure Lightning) and ${window.poeTermHtml("cultist-bow")} (pure Chaos) gain <strong>zero</strong> base damage from ${window.poeTermHtml("blacksmiths-whetstone", "Whetstones")} unless they roll flat local Physical Damage.`
+    myth: "Whetstones boost damage on every weapon.",
+    reality: `<strong>Physical Damage ONLY!</strong> Pure elemental or chaos weapons like ${window.poeTermHtml("crackling-quarterstaff")} (Lightning) and ${window.poeTermHtml("cultist-bow")} (Chaos) gain <strong>zero</strong> base damage from ${window.poeTermHtml("blacksmiths-whetstone", "Whetstones")} unless they roll flat local Physical damage.`
   },
   {
     num: 5,
-    myth: "Belts take Catalysts, and Jewels cannot have quality.",
-    reality: `<strong>Backwards!</strong> Belts <strong>cannot</strong> have quality (they roll +1–2 Charm Slots instead). Regular &amp; ${window.poeTermHtml("time-lost-jewels")} <strong>DO</strong> accept ${window.poeTermHtml("refined-catalysts")} up to 20%.`
+    myth: "Belts take Catalysts, and Jewels cannot hold quality.",
+    reality: `<strong>Backwards!</strong> Belts <strong>cannot</strong> hold quality — they roll +1–2 Charm Slots instead. Regular and ${window.poeTermHtml("time-lost-jewels")} <strong>DO</strong> take ${window.poeTermHtml("refined-catalysts")} up to 20%.`
   },
   {
     num: 6,
     myth: "Runeforge gear after maxing quality and Catalysts.",
-    reality: `<strong>Expensive Trap!</strong> ${window.poeTermHtml("verisium-anvil", "Verisium Anvil Runeforging")} can <strong>strip/wipe</strong> existing quality and Catalysts. Always Runeforge <em>before</em> applying Whetstones, Scraps, Catalysts, or Vaal Infusers.`
+    reality: `<strong>Costly Trap!</strong> ${window.poeTermHtml("verisium-anvil", "Verisium Anvil Runeforging")} can <strong>wipe</strong> your existing quality and Catalysts. Always Runeforge <em>before</em> spending Whetstones, Scraps, Catalysts, or Infusers.`
   },
   {
     num: 7,
-    myth: "Catalysts are never consumed during crafting.",
-    reality: `<strong>Check your active Omens!</strong> Standard orbs preserve Catalysts, but having ${window.poeTermHtml("omen-of-catalysing-exaltation")} active in your inventory causes your next Exalted Orb to <strong>consume all Catalyst quality</strong> to weight matching tags. Re-catalyze afterward!`
+    myth: "Crafting orbs never eat my Catalysts.",
+    reality: `<strong>Check your active Omens!</strong> Normal orbs keep Catalysts safe. With ${window.poeTermHtml("omen-of-catalysing-exaltation")} active in your bag, your next Exalted Orb <strong>burns all Catalyst quality</strong> to steer the roll. Re-apply Catalysts right after!`
   },
   {
     num: 8,
-    myth: "20% Sibilant or Necrotic Catalysts push +3 Skills to +4.",
-    reality: `<strong>Flooring Trap!</strong> PoE2 always rounds Catalyst math down: <span class="mono">floor(3 × 1.20) = 3</span>. Reaching <strong>+4 Skills</strong> requires <strong>≥34% quality</strong> (<span class="mono">floor(3 × 1.34) = 4</span>) via ${window.poeTermHtml("essence-of-the-breach")}!`
+    myth: "20% Sibilant or Necrotic Catalysts turn +3 Skills into +4.",
+    reality: `<strong>Rounding Trap!</strong> PoE2 always rounds Catalyst math down: <span class="mono">3 × 1.20 = 3.6 → +3</span>. Hitting <strong>+4 Skills</strong> takes <strong>34%+ quality</strong> (<span class="mono">3 × 1.34 = 4.02 → +4</span>) via ${window.poeTermHtml("essence-of-the-breach")}!`
   },
   {
     num: 9,
     myth: "Always Vaal a 20% Charm for 23% quality.",
-    reality: `<strong>0.1s Truncation Trap!</strong> Charm duration truncates down to 0.1s — on a 3.0s Charm, 20% (3.6s) and 23% (3.69s → 3.6s) give <strong>+0.0s</strong>! On ${window.poeTermHtml("bijouborne")} + ${window.poeTermHtml("beiras-anguish")} loops, extra quality even <em>slows</em> re-triggering.`
+    reality: `<strong>0.1s Rounding Trap!</strong> Charm duration rounds down to 0.1s steps. On a 3.0s Charm, 20% (3.6s) and 23% (3.69s → 3.6s) give <strong>+0.0s</strong>! On ${window.poeTermHtml("bijouborne")} + ${window.poeTermHtml("beiras-anguish")} builds, extra quality even <em>slows</em> triggers.`
   },
   {
     num: 10,
     myth: "Support Gems take GCPs, and Gems can be salvaged.",
-    reality: `<strong>Both False.</strong> Standard &amp; Lineage Support Gems never have quality; ${window.poeTermHtml("gemcutters-prism")} gives <strong>+5%</strong> (4 GCPs = 20%) to Active/Spirit/Meta gems; and the ${window.poeTermHtml("salvage-bench")} <strong>rejects all gems</strong> (town vendors pay Gold ONLY).`
+    reality: `<strong>Both False.</strong> Support Gems never hold quality. ${window.poeTermHtml("gemcutters-prism")} gives <strong>+5%</strong> (4 GCPs = 20%) to Active, Spirit, and Meta gems. The ${window.poeTermHtml("salvage-bench")} <strong>rejects all gems</strong>, and town shops pay Gold only.`
   },
   {
     num: 11,
-    myth: "Salvage unwanted Uniques at the Salvage Bench.",
-    reality: `<strong>Don't Salvage Uniques!</strong> The ${window.poeTermHtml("salvage-bench")} permanently destroys items with no buyback — <strong>Disenchant</strong> unwanted Uniques at Una, Zarka, or Servi for <strong>Chance Shards</strong> instead! (Salvage non-unique quality gear, flasks, charms, &amp; catalyzed jewellery.)`
+    myth: "Salvage junk Uniques at the Salvage Bench.",
+    reality: `<strong>Do Not Salvage Uniques!</strong> The ${window.poeTermHtml("salvage-bench")} destroys items with no buyback. Take junk Uniques to Una, Zarka, or Servi to <strong>Disenchant</strong> them for <strong>Chance Shards</strong> instead!`
   },
   {
     num: 12,
-    myth: "The 50% item quality cap stops external skill quality.",
-    reality: `<strong>False!</strong> The 50% hard cap applies only to quality <em>on the item itself</em>. External global/support skill quality (${window.poeTermHtml("gemling-legionnaire")}, ${window.poeTermHtml("way-of-the-stonefist")}, ${window.poeTermHtml("paragon")}, ${window.poeTermHtml("of-kurgal")}, ${window.poeTermHtml("loreweave")}, ${window.poeTermHtml("fox-idol")}, ${window.poeTermHtml("diallas-desire")}) stacks uncapped to <strong>54%–62%+</strong>!`
+    myth: "The 50% item quality cap stops gear skill quality.",
+    reality: `<strong>False!</strong> The 50% cap limits quality <em>on one item</em>. Global skill quality from ${window.poeTermHtml("gemling-legionnaire")}, ${window.poeTermHtml("way-of-the-stonefist")}, ${window.poeTermHtml("paragon")}, ${window.poeTermHtml("of-kurgal")}, ${window.poeTermHtml("loreweave")}, ${window.poeTermHtml("fox-idol")}, and ${window.poeTermHtml("diallas-desire")} stacks uncapped to <strong>54%–62%+</strong>!`
   }
 ];
 
@@ -1550,33 +1545,33 @@ window.MYTHS_DATA = [
 window.EDGE_CASES_DATA = [
   {
     num: 1,
-    title: "Per-Click Increments on Normal / Magic Non-Unique Gear, Flasks & Jewellery",
-    body: `<code>poe2db.tw</code> does not publish per-click numeric tooltips for ${window.poeTermHtml("blacksmiths-whetstone", "Whetstones")}, ${window.poeTermHtml("armourers-scrap", "Scraps")}, ${window.poeTermHtml("arcanists-etcher", "Etchers")}, ${window.poeTermHtml("glassblowers-bauble", "Baubles")}, or Catalysts, and community guides report varying Normal/Magic click increments. <strong>${window.poeTermHtml("gemcutters-prism", "GCP = +5%")}</strong> and <strong>endgame Rare/Unique = +1%</strong> are rock-solid — inspect Normal/Magic tooltips in-game before batch-applying.`
+    title: "Exact Click Gains on White & Magic Gear, Flasks & Rings",
+    body: `<code>poe2db.tw</code> does not list exact per-click values for ${window.poeTermHtml("blacksmiths-whetstone", "Whetstones")}, ${window.poeTermHtml("armourers-scrap", "Scraps")}, ${window.poeTermHtml("arcanists-etcher", "Etchers")}, ${window.poeTermHtml("glassblowers-bauble", "Baubles")}, or Catalysts on white and blue gear. We know <strong>${window.poeTermHtml("gemcutters-prism", "GCP = +5%")}</strong> and <strong>Rare/Unique = +1%</strong> for sure. Hover the orb in-game before clicking white or magic gear in bulk.`
   },
   {
     num: 2,
-    title: "The 50% Item Quality Hard Cap vs. 70% / 75% Alternate (Catalyst) Quality Breach Rings",
-    body: `Patch 1.0.1 enforces a <strong>50% hard cap</strong> on standard item quality, while endgame ${window.poeTermHtml("breach-ring")} / ${window.poeTermHtml("refined-breach-ring")} crafts stack Alternate/Catalyst quality (+20%/+25% implicit + 20% ${window.poeTermHtml("essence-of-the-breach")} + 10% ${window.poeTermHtml("vaal-catalysing-infuser")}) to <strong>70% / 75%</strong>. Verify on a test ring in-game whether Alternate Quality clamps at 50%.`
+    title: "50% Item Hard Cap vs. 70% / 75% Breach Ring Catalysts",
+    body: `Patch 1.0.1 puts a <strong>50% hard cap</strong> on quality stored on one item. Still, ${window.poeTermHtml("breach-ring")} and ${window.poeTermHtml("refined-breach-ring")} crafts stack Catalysts (+20%/+25% top mod + 20% ${window.poeTermHtml("essence-of-the-breach")} + 10% ${window.poeTermHtml("vaal-catalysing-infuser")}) up to <strong>70% or 75%</strong>. Test on a cheap ring first to see if Patch 1.0.1 clamps Catalyst quality at 50%.`
   },
   {
     num: 3,
-    title: "Unique Jewels & Refined Catalysts",
-    body: `Community reports conflict on which specific Unique Jewels accept ${window.poeTermHtml("refined-catalysts")}. Hover a Refined Catalyst over your exact Unique Jewel in-game before purchasing bulk catalysts.`
+    title: "Which Unique Jewels Take Refined Catalysts",
+    body: `Player reports clash on which exact Unique Jewels take ${window.poeTermHtml("refined-catalysts")}. Hover one Refined Catalyst over your exact Unique Jewel before you buy a stack.`
   },
   {
     num: 4,
-    title: "Exact Catalyst Salvage Ratio",
-    body: `Salvaging Alternate Quality rings/amulets at the ${window.poeTermHtml("salvage-bench")} returns <em>"a portion of the Catalysts used"</em> without a published fixed divisor.`
+    title: "Exact Catalyst Salvage Return Rate",
+    body: `Salvaging a Catalyzed ring or amulet at the ${window.poeTermHtml("salvage-bench")} gives back <em>"a portion of the Catalysts used"</em>. The game does not publish an exact 5% step rule for Catalysts.`
   },
   {
     num: 5,
-    title: "Niche Single-Item Edge Cases (5 Items to Check Before Committing Currency)",
+    title: "Five Niche Items to Check Before Spending Big Orbs",
     body: `<ul style="margin:6px 0 0; padding-left:18px;">
-      <li><strong>${window.poeTermHtml("loreweave")}:</strong> Base roll is +(2–5)% skill quality; up to ~7% is community-reported via <em>Ventor's Gamble</em> vendor variance.</li>
-      <li><strong>${window.poeTermHtml("darkness-enthroned")} + ${window.poeTermHtml("fox-idol")}:</strong> PoE2DB restricts Fox Idol's +5% Bonded skill quality strictly to Body Armour — verify before buying for a belt.</li>
-      <li><strong>${window.poeTermHtml("cradle-of-blood")}:</strong> Has 0 base Mana recovery — verify whether Glassblower's Baubles change any displayed stat.</li>
-      <li><strong>${window.poeTermHtml("vaal-orb")} on already-30% ${window.poeTermHtml("exceptional-items", "Exceptional")}/Infused Caster Weapons:</strong> Exact interaction with Vaal Orb's 23% cap outcome is unverified — do not blind-Vaal a 30% wand/staff/sceptre.</li>
-      <li><strong>Salvaging Socketed Runes / Soul Cores:</strong> Do not assume socketed runes/soul cores are refunded when salvaging gear for Artificer's Shards.</li>
+      <li><strong>${window.poeTermHtml("loreweave")}:</strong> Base roll is +(2–5)% skill quality. Up to ~7% is reported via <em>Ventor's Gamble</em> ring variance.</li>
+      <li><strong>${window.poeTermHtml("darkness-enthroned")} + ${window.poeTermHtml("fox-idol")}:</strong> PoE2DB lists Fox Idol's +5% Bonded skill quality strictly for Body Armour. Test before buying for a belt.</li>
+      <li><strong>${window.poeTermHtml("cradle-of-blood")}:</strong> Has 0 base Mana healing. Check if Baubles change any displayed stat at all.</li>
+      <li><strong>${window.poeTermHtml("vaal-orb")} on 30% Caster Weapons:</strong> The 23% Vaal roll rule on an already-30% ${window.poeTermHtml("exceptional-items", "Exceptional")} or Infused wand/staff is unconfirmed. Do not blind-Vaal one.</li>
+      <li><strong>Salvaging Socketed Runes &amp; Soul Cores:</strong> Do not expect socketed runes or soul cores back when salvaging gear for Artificer's Shards.</li>
     </ul>`
   }
 ];
