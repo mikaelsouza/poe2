@@ -1200,8 +1200,7 @@ window.currTermHtml = function (key, label) {
   const entry = window.CURRENCY_TOOLTIPS[key];
   if (!entry) return label || key;
   const text = label || entry.name;
-  const cat = entry.category || "currency";
-  return `<span class="poe-term cat-${cat}" data-tooltip="${key}" tabindex="0" role="button">${text}</span>`;
+  return `<span class="poe-term" data-tooltip="${key}" tabindex="0" role="button">${text}</span>`;
 };
 
 const ct = window.currTermHtml;

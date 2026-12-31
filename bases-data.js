@@ -1043,12 +1043,12 @@ window.BASES_TOOLTIPS = {
   }
 };
 
-/* Helper for generating consistent inline tooltip HTML */
+/* Helper for generating consistent uniform calm inline tooltip HTML */
 window.basesTermHtml = function (key, labelOverride) {
   const entry = window.BASES_TOOLTIPS[key];
   if (!entry) return labelOverride || key;
   const text = labelOverride || entry.name;
-  return `<span class="poe-term cat-${entry.category}" data-tooltip="${key}" tabindex="0" role="button">${text}</span>`;
+  return `<span class="poe-term" data-tooltip="${key}" tabindex="0" role="button">${text}</span>`;
 };
 
 const bt = window.basesTermHtml;
@@ -1099,7 +1099,7 @@ window.FATE_MATRIX_DATA = [
     badgeClass: "badge-patch",
     when: `High-level or ${bt("exceptional-items", "Exceptional")} White base, 1–2 T1 Magic base, 3+ matching Rare with an ${bt("open-affix-slot", "open slot")}, or T1 ${bt("fractured-item", "Fractured")} base.`,
     output: "Turns clean drops into endgame upgrades or big sales.",
-    watchout: "Follow the 5 Stop-Loss Guardrails in Section 06. Stop early if rolls miss!"
+    watchout: "Follow the 5 Stop-Loss Guardrails in Chapter 6 and walk away early if early rolls miss."
   },
   {
     num: 3,

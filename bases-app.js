@@ -482,7 +482,7 @@
         `List it in a ${bt("ange-merchant-tab", "Merchant's Tab via Ange")} for offline Asynchronous Trade — <strong>sellers pay 0 Gold</strong>!`
       ];
       if (isLocked) {
-        alertHtml = `<div class="callout callout-note" style="margin-bottom:0;"><div class="callout-title">Locked Item Pricing Note</div><p>Price-check strictly against other <strong>as-is</strong> items — buyers cannot fix missing stats on Corrupted/Mirrored/Sanctified gear.</p></div>`;
+        alertHtml = `<div class="editorial-note" style="margin-top:14px; margin-bottom:0;"><div class="editorial-note-title">Locked item pricing note</div><div>Price-check strictly against other <strong>as-is</strong> items — buyers cannot fix missing stats on Corrupted, Mirrored, or Sanctified gear.</div></div>`;
       }
     } else if (
       !isLocked &&
@@ -533,7 +533,7 @@
           `Finish safely with ${bt("exalted-orb", "Exalted Orbs")}, ${bt("abyssal-bones", "Abyssal Desecration")} (${bt("well-of-souls")}), or ${bt("varrics-reforging-bench")} — and check <span class="inline-code">'/'</span> first so you don't overspend!`
         ];
       }
-      alertHtml = `<div class="callout callout-tip" style="margin-bottom:0;"><div class="callout-title">Budget Stop-Loss Check</div><p>Not ready to craft yourself? Clean high-ilvl, Exceptional, and Fractured bases sell fast for pure currency on ${bt("ange-merchant-tab", "Ange's Merchant's Tabs")}!</p></div>`;
+      alertHtml = `<div class="editorial-note" style="margin-top:14px; margin-bottom:0;"><div class="editorial-note-title">Budget stop-loss check</div><div>Not ready to craft yourself? Clean high-ilvl, Exceptional, and Fractured bases sell fast for pure currency on ${bt("ange-merchant-tab", "Ange's Merchant's Tabs")}.</div></div>`;
     } else if (s.rarity === "unique") {
       // Unwanted Unique -> ALWAYS Disenchant for Chance Shards BEFORE Salvage!
       cls = "verdict-disenchant";
@@ -545,7 +545,7 @@
         `Bring unwanted Uniques to a town caster NPC to ${bt("disenchanting", "Disenchant")} into Chance Shards — save those Chance Orbs for Exceptional white bases!`
       ];
       if (s.recycle === "qual-sock") {
-        alertHtml = `<div class="callout callout-danger" style="margin-bottom:0;"><div class="callout-title">NEVER Accidentally Salvage a Unique!</div><p>Even if this Unique has Quality or Sockets, the ${bt("salvage-bench")} destroys it permanently with <strong>no buyback</strong> and gives 0 Chance Shards. Disenchant Uniques unless you deliberately want Scraps/Whetstones more than Chance Shards!</p></div>`;
+        alertHtml = `<div class="editorial-note is-warning" style="margin-top:14px; margin-bottom:0;"><div class="editorial-note-title">Never accidentally salvage a Unique</div><div>Even if this Unique has Quality or Sockets, the ${bt("salvage-bench")} destroys it permanently with <strong>no buyback</strong> and yields 0 Chance Shards. Disenchant Uniques unless you deliberately want Scraps or Whetstones more than Chance Shards.</div></div>`;
       }
     } else if (s.recycle === "qual-sock") {
       cls = "verdict-salvage";
@@ -556,7 +556,7 @@
         `Drop it into Renly's ${bt("salvage-bench")} (Act 1 <em>Finding the Forge</em> / Hideout).`,
         `Collect <span class="mono">floor(Q/5)</span> + remainder chance for Whetstones/Scraps/Etchers/Baubles (or Catalysts) + <strong>1 Artificer's Shard per socket</strong>.`
       ];
-      alertHtml = `<div class="callout callout-warning" style="margin-bottom:0;"><div class="callout-title">Salvage Bench Warning</div><p>Permanently destroys the item AND any socketed Runes/Soul Cores with <strong>no buyback</strong>. (Skill/Support Gems are rejected.)</p></div>`;
+      alertHtml = `<div class="editorial-note is-warning" style="margin-top:14px; margin-bottom:0;"><div class="editorial-note-title">Salvage Bench warning</div><div>Permanently destroys the item and any socketed Runes or Soul Cores with <strong>no buyback</strong>. Skill and Support Gems are rejected.</div></div>`;
     } else if (s.recycle === "three-same" && !isLocked) {
       cls = "verdict-forge3";
       fateNum = "Fate #6 · Forgemaster's 3-to-1";
@@ -566,7 +566,7 @@
         `Take all 3 matching items to the Act 3 ${bt("forgemasters-bench")}.`,
         "For 3 same-tier Waystones, you get a guaranteed <strong>+1 tier Waystone</strong>."
       ];
-      alertHtml = `<div class="callout callout-danger" style="margin-bottom:0;"><div class="callout-title">CRITICAL LOWEST-ilvl RULE!</div><p>The output gear inherits the <strong>LOWEST <span class="mono">ilvl</span></strong> of the 3 input items! Never mix one low-level drop with two <span class="mono">ilvl 82</span> bases.</p></div>`;
+      alertHtml = `<div class="editorial-note is-warning" style="margin-top:14px; margin-bottom:0;"><div class="editorial-note-title">Critical lowest-ilvl rule</div><div>The output gear always inherits the <strong>lowest <span class="mono">ilvl</span></strong> of the 3 input items. Never mix one low-level drop with two <span class="mono">ilvl 82</span> bases.</div></div>`;
     } else if (s.rarity === "rare" || s.rarity === "magic") {
       cls = "verdict-vendor";
       fateNum = "Fate #7 (or #5 Shards)";
@@ -589,7 +589,7 @@
         ${pills.map((p) => `<span class="tag-chip">${escapeHtml(p)}</span>`).join("")}
       </div>
       <div class="verdict-why">${why}</div>
-      <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Exact Next Steps</div>
+      <div style="font-size:12.5px; font-weight:600; color:var(--accent-primary, #dbb160); margin-bottom:6px;">Exact next steps</div>
       <ul class="verdict-steps-list">
         ${steps.map((st) => `<li>${st}</li>`).join("")}
       </ul>
@@ -709,7 +709,7 @@
 
     const uList = document.getElementById("ilvl-unlocked-list");
     if (!unlocked.length) {
-      uList.innerHTML = `<div style="padding:14px; color:var(--text-muted); font-size:13px;">No major breakpoints unlocked yet at ilvl ${currentIlvl}. Slide up to <strong>30+</strong> for Belt 2-Charm Slots or <strong>75–82+</strong> for endgame crafting!</div>`;
+      uList.innerHTML = `<div style="padding:14px; color:var(--text-tertiary, #8f939e); font-size:13.5px;">No major breakpoints unlocked yet at ilvl ${currentIlvl}. Slide up to <strong>30+</strong> for Belt 2-Charm Slots or <strong>75–82+</strong> for endgame crafting.</div>`;
     } else {
       uList.innerHTML = unlocked
         .slice()
@@ -718,11 +718,11 @@
           (bp) => `
         <div class="ilvl-item-card unlocked-card">
           <div class="ilvl-item-top">
-            <strong style="color:#f3eee4;">${bp.title}</strong>
+            <strong style="color:var(--text-heading, #f2f1ed);">${bp.title}</strong>
             <span class="ilvl-req-pill unlocked">ilvl ${bp.ilvl}+ ✓</span>
           </div>
-          <div style="font-size:12px; color:#8faeff; margin-bottom:4px;">${bp.mod}</div>
-          <div style="font-size:12px; color:var(--text-secondary);"><span class="tag-chip" style="margin-right:5px;">${escapeHtml(bp.slotLabel)}</span>${bp.why}</div>
+          <div style="font-size:12.5px; color:var(--viz-sky, #56b4e9); margin-bottom:4px;">${bp.mod}</div>
+          <div style="font-size:12.5px; color:var(--text-secondary, #b0b3be);"><span class="tag-chip" style="margin-right:6px;">${escapeHtml(bp.slotLabel)}</span>${bp.why}</div>
         </div>`
         )
         .join("");
@@ -730,18 +730,18 @@
 
     const lList = document.getElementById("ilvl-locked-list");
     if (!locked.length) {
-      lList.innerHTML = `<div style="padding:14px; color:#6ee0a8; font-size:13px;"><strong>All filtered Patch 1.0.1 breakpoints unlocked!</strong> An ilvl ${currentIlvl} base can roll virtually every pinnacle modifier in this category.</div>`;
+      lList.innerHTML = `<div style="padding:14px; color:var(--viz-teal, #22b58b); font-size:13.5px;"><strong>All filtered Patch 1.0.1 breakpoints unlocked.</strong> An ilvl ${currentIlvl} base can roll virtually every pinnacle modifier in this category.</div>`;
     } else {
       lList.innerHTML = locked
         .map(
           (bp) => `
         <div class="ilvl-item-card locked-card">
           <div class="ilvl-item-top">
-            <strong style="color:#f3eee4;">${bp.title}</strong>
+            <strong style="color:var(--text-heading, #f2f1ed);">${bp.title}</strong>
             <span class="ilvl-req-pill locked">Needs ilvl ${bp.ilvl} (+${bp.ilvl - currentIlvl})</span>
           </div>
-          <div style="font-size:12px; color:#f9ab6f; margin-bottom:4px;">${bp.mod}</div>
-          <div style="font-size:12px; color:var(--text-secondary);"><span class="tag-chip" style="margin-right:5px;">${escapeHtml(bp.slotLabel)}</span>${bp.why}</div>
+          <div style="font-size:12.5px; color:var(--viz-amber, #f0a830); margin-bottom:4px;">${bp.mod}</div>
+          <div style="font-size:12.5px; color:var(--text-secondary, #b0b3be);"><span class="tag-chip" style="margin-right:6px;">${escapeHtml(bp.slotLabel)}</span>${bp.why}</div>
         </div>`
         )
         .join("");
@@ -792,18 +792,18 @@
       <span class="inspector-badge">${escapeHtml(part.badge)}</span>
       <h3 class="inspector-title">${part.title}</h3>
       <div class="inspector-block">
-        <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); text-transform:uppercase; margin-bottom:3px;">What This Part Means</div>
+        <div style="font-size:12.5px; font-weight:600; color:var(--accent-primary, #dbb160); margin-bottom:3px;">What this part means</div>
         <div>${part.what}</div>
       </div>
       <div class="inspector-block">
-        <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); text-transform:uppercase; margin-bottom:3px;">Why It Matters in Patch 1.0.1</div>
+        <div style="font-size:12.5px; font-weight:600; color:var(--accent-primary, #dbb160); margin-bottom:3px;">Why it matters in Patch 1.0.1</div>
         <div>${part.why}</div>
       </div>
       <div class="inspector-rule">
         <strong>Beginner Rule of Thumb:</strong> ${part.rule}
       </div>
-      <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">
-        Tip: Click or hover any other line on the PoE2 item card to inspect it!
+      <div style="margin-top:12px; font-size:12.5px; color:var(--text-tertiary, #8f939e);">
+        Tip: Click or hover any other line on the PoE2 item card to inspect it.
       </div>
     `;
   }
@@ -972,49 +972,50 @@
       </tr>`
     ).join("");
 
-    document.getElementById("orbs-floor-tbody").innerHTML = window.GREATER_PERFECT_ORBS_DATA.map(
-      (o) => `
-      <tr>
-        <td>${o.orb}</td>
-        <td class="mono">${o.std}</td>
-        <td class="mono" style="color:var(--gold-bright);"><strong>${o.greater}</strong></td>
-        <td class="mono" style="color:#6ee0a8;"><strong>${o.perfect}</strong></td>
-        <td>${o.effect}</td>
-      </tr>`
-    ).join("");
+    const orbsTbody = document.getElementById("orbs-floor-tbody");
+    if (orbsTbody) {
+      orbsTbody.innerHTML = window.GREATER_PERFECT_ORBS_DATA.map(
+        (o) => `
+        <tr>
+          <td>${o.orb}</td>
+          <td class="num">${o.std}</td>
+          <td class="num" style="color:var(--accent-primary, #dbb160);"><strong>${o.greater}</strong></td>
+          <td class="num" style="color:var(--viz-teal, #22b58b);"><strong>${o.perfect}</strong></td>
+          <td>${o.effect}</td>
+        </tr>`
+      ).join("");
+    }
 
-    document.getElementById("bases-mistakes-grid").innerHTML = window.BASES_MISTAKES_DATA.map(
-      (m) => `
-      <article class="myth-card" id="mistake-${m.num}">
-        <div class="myth-top">
-          <span class="myth-tag">Mistake #${m.num}</span>
-          <div class="myth-quote">"${escapeHtml(m.myth)}"</div>
-        </div>
-        <div class="myth-bottom">
-          <span class="reality-tag">Patch 1.0.1 Reality</span>
-          <div class="myth-reality">${m.reality}</div>
-        </div>
-      </article>`
-    ).join("");
+    const mistakesEl = document.getElementById("bases-mistakes-list");
+    if (mistakesEl) {
+      mistakesEl.innerHTML = window.BASES_MISTAKES_DATA.map(
+        (m) => `
+        <li id="mistake-${m.num}" style="padding:14px 0; border-bottom:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+          <div style="color:var(--text-heading, #f2f1ed); font-weight:600; margin-bottom:5px;">Mistake ${m.num}: "${escapeHtml(m.myth)}"</div>
+          <div style="color:var(--text-prose, #e6e4de);">${m.reality}</div>
+        </li>`
+      ).join("");
+    }
 
-    document.getElementById("bases-edge-cases-grid").innerHTML = window.BASES_EDGE_CASES_DATA.map(
-      (ec) => `
-      <article class="edge-case-card" id="bases-edge-${ec.num}">
-        <div class="edge-case-head">
-          <h3 class="edge-case-title">${ec.num}. ${ec.title}</h3>
-          <span class="status-badge badge-verify">Verify In-Game</span>
-        </div>
-        <div style="font-size:13.5px; color:var(--text-primary);">${ec.body}</div>
-      </article>`
-    ).join("");
+    const edgeEl = document.getElementById("bases-edge-cases-grid");
+    if (edgeEl) {
+      edgeEl.innerHTML = window.BASES_EDGE_CASES_DATA.map(
+        (ec) => `
+        <article class="edge-case-item" id="bases-edge-${ec.num}">
+          <h3>${ec.num}. ${ec.title}</h3>
+          <div>${ec.body}</div>
+        </article>`
+      ).join("");
+    }
   }
 
-  // --- Section 5: 12-Slot Filterable Cheat Sheet ---
+  // --- Section 8: 12-Slot Filterable Cheat Sheet (Single-Column Stacked Reference) ---
   let currentSlotGroup = "all";
   let currentSlotSearch = "";
 
   function renderSlotCards() {
-    const grid = document.getElementById("slot-cards-grid");
+    const list = document.getElementById("slot-reference-list");
+    if (!list) return;
     const q = currentSlotSearch.trim().toLowerCase();
 
     const matched = window.SLOT_GUIDE_DATA.filter((s) => {
@@ -1025,38 +1026,24 @@
     });
 
     if (!matched.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:var(--text-muted);">No equipment slots match your search filter.</div>`;
+      list.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-tertiary, #8f939e);">No equipment slots match your search filter.</div>`;
       return;
     }
 
-    grid.innerHTML = matched
+    list.innerHTML = matched
       .map(
         (s) => `
-      <article class="slot-card" id="${s.id}">
-        <div class="slot-card-head">
-          <div>
-            <h3 class="slot-card-title">${s.title}</h3>
-            <div style="font-size:11.8px; color:var(--text-secondary); margin-top:2px;">${s.subtitle}</div>
-          </div>
+      <article class="slot-entry" id="${s.id}" style="padding:18px 0; border-top:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+        <div style="margin-bottom:10px;">
+          <h4 style="margin:0 0 2px; font-size:1.02rem; color:var(--text-heading, #f2f1ed);">${s.title}</h4>
+          <div style="font-size:13px; color:var(--text-secondary, #b0b3be);">${s.subtitle}</div>
         </div>
-        <div class="slot-card-body">
-          <div class="slot-affix-split">
-            <div class="slot-affix-box prefix-box">
-              <div class="slot-affix-label">Top Chase Prefixes [P]</div>
-              <div>${s.prefixes}</div>
-            </div>
-            <div class="slot-affix-box suffix-box">
-              <div class="slot-affix-label">Top Chase Suffixes [S]</div>
-              <div>${s.suffixes}</div>
-            </div>
-          </div>
-          <div class="slot-benchmarks">
-            <div><strong style="color:var(--gold-bright);">Campaign / Early Maps:</strong> ${s.campaign}</div>
-            <div style="margin-top:4px;"><strong style="color:#6ee0a8;">Endgame Keep / Sell:</strong> ${s.endgame}</div>
-          </div>
-          <div class="slot-redflag">
-            <strong>Instant Trash / Red Flag:</strong> ${s.redFlag}
-          </div>
+        <div style="display:flex; flex-direction:column; gap:7px; font-size:14.5px; line-height:1.6;">
+          <div><strong style="color:var(--viz-teal, #22b58b);">Top Prefixes [P]:</strong> ${s.prefixes}</div>
+          <div><strong style="color:var(--viz-sky, #56b4e9);">Top Suffixes [S]:</strong> ${s.suffixes}</div>
+          <div><strong style="color:var(--accent-primary, #dbb160);">Campaign &amp; Early Maps:</strong> ${s.campaign}</div>
+          <div><strong style="color:var(--text-heading, #f2f1ed);">Endgame Keep or Sell:</strong> ${s.endgame}</div>
+          <div style="color:var(--text-prose, #e6e4de); border-left:2px solid var(--viz-vermilion, #e8684a); padding-left:10px; margin-top:2px;"><strong style="color:var(--viz-vermilion, #e8684a);">Instant Trash / Red Flag:</strong> ${s.redFlag}</div>
         </div>
       </article>`
       )
@@ -1095,7 +1082,7 @@
     });
 
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--text-muted);">No Omens match your current filter.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--text-tertiary, #8f939e);">No Omens match your current filter.</td></tr>`;
       return;
     }
 
@@ -1229,7 +1216,7 @@
     });
 
     if (!matched.length) {
-      codexGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--text-muted);">No PoE2 cards match your search.</div>`;
+      codexGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--text-tertiary, #8f939e);">No PoE2 cards match your search.</div>`;
       return;
     }
 
@@ -1271,7 +1258,8 @@
   }
 
   document.getElementById("open-codex-btn").addEventListener("click", () => openCodex(null));
-  document.getElementById("hero-open-codex").addEventListener("click", () => openCodex(null));
+  const heroCodexBtn = document.getElementById("hero-open-codex");
+  if (heroCodexBtn) heroCodexBtn.addEventListener("click", () => openCodex(null));
   document.getElementById("codex-close-btn").addEventListener("click", closeCodex);
   codexModal.addEventListener("click", function (e) {
     if (e.target === codexModal) closeCodex();
@@ -1302,15 +1290,15 @@
   let searchActiveIndex = -1;
 
   const SECTIONS_INDEX = [
-    { id: "sec-triage", title: "01. Drop Triage Wizard & 7-Way Fate Matrix", snippet: "5-step triage checklist, Equip, Craft, Sell, Salvage Bench, Disenchant, Forgemaster's 3-to-1, Vendor" },
-    { id: "sec-bases", title: "02. Base Items, Special Drops & 3 Lock Tags", snippet: "Gemini Bow, Warmonger, Vile Robe, Falconer's Jacket, Exceptional, Fractured, Runeforged, Desecrated, Corrupted, Mirrored, Sanctified" },
-    { id: "sec-ilvl", title: "03. Interactive Item Level (ilvl) Breakpoint Explorer", snippet: "ilvl 30 Belt 2-Charm, 41 Quiver, 73 Local Crit, 75 Exceptional +3, 78 Staff/Sceptre +4, 81 Chaos Res Dictator's, 82 35% Move Speed" },
-    { id: "sec-anatomy", title: "04. Alt-Expanded Item Anatomy Explorer", snippet: "Prefixes, Suffixes, Open Slots, T1 vs Tier 5 direction flip, Local vs Global blue numbers, Hybrid stacking, Caster +Skill Prefixes" },
-    { id: "sec-slots", title: "05. Complete 12-Slot 'Is My Drop Good?' Cheat Sheet", snippet: "Martial Weapons, Traps, Wands, Staves, Sceptres, Quivers, Focuses, Shields, Body, Boots, Gloves, Helmets, Amulets, Rings, Belts, Jewels, Flasks, Charms" },
-    { id: "sec-crafting", title: "06. Beginner-to-Endgame Crafting Ladder & Omens", snippet: "Greater/Perfect Orbs, Essences Magic-to-Rare, Alloys 1-Crafted Cap, Forgemaster's vs Varric's Reforging Bench, Active Ritual & Abyss Omens, Guardrails" },
-    { id: "sec-mistakes", title: "07. Top 10 Beginner Mistakes (Patch 1.0.1)", snippet: "Ground-up crafting, T1 vs Tier 5, skipping whites/blues, open affix slots, sunk cost, lowest ilvl 3-to-1, Runeforge wipe" },
-    { id: "sec-filters", title: "08. Loot Filter Setup & 5 In-Game Hotkeys", snippet: "FilterBlade.xyz, NeverSink#3349, Ctrl+Left-Click Hooded One/Doryani, Alt, '/' Market, Ange Merchant Tabs, poe2db.tw" },
-    { id: "sec-edge-cases", title: "09. Flagged Patch 1.0.1 Edge Cases", snippet: "Conquerors permanence, per-base ilvl nuances, Verisium Anvil preview, Catalyst salvage ratio" }
+    { id: "sec-bases", title: "1. Base Items First: Why Line 2 Decides Everything", snippet: "Gemini Bow, Warmonger, Vile Robe, Falconer's Jacket, Acts 5-6 bases, Tier 5 vs T1, Exceptional, Fractured, Runeforged, Desecrated, Corrupted, Mirrored, Sanctified" },
+    { id: "sec-anatomy", title: "2. Reading an Item With Alt: Prefixes, Suffixes & Blue Local Stats", snippet: "Alt-Tooltip Anatomy Explorer, Prefixes, Suffixes, Open Slots, Local vs Global blue numbers, Hybrid stacking, Caster +Skill Prefixes" },
+    { id: "sec-ilvl", title: "3. Item Level (ilvl) vs. Required Level", snippet: "Stellar Amulet ilvl 25 vs 82, ilvl 30 Belt 2-Charm, 41 Quiver, 73 Local Crit, 75 Exceptional +3, 78 Staff/Sceptre +4, 81 Chaos Res Dictator's, 82 35% Move Speed" },
+    { id: "sec-triage", title: "4. Everyday Loot Triage: The 5-Step Wizard & 7-Way Fate Matrix", snippet: "5-step triage wizard, Equip, Craft, Sell, Salvage Bench, Disenchant, Forgemaster's 3-to-1, Vendor Gold" },
+    { id: "sec-filters", title: "5. Loot Filters & 5 Essential In-Game Hotkeys", snippet: "FilterBlade.xyz, NeverSink#3349, Ctrl+Left-Click Hooded One/Doryani, Alt, '/' Market, Ange Merchant Tabs, poe2db.tw" },
+    { id: "sec-crafting", title: "6. Beginner-to-Endgame Crafting Ladder, Two Benches & Stop-Loss Rules", snippet: "Greater/Perfect Orbs 44/70 35/50, Essences Magic-to-Rare, Alloys 1-Crafted Cap, Forgemaster's vs Varric's Reforging Bench, 13 Active Ritual & Abyss Omens, 5 Stop-Loss Guardrails" },
+    { id: "sec-mistakes", title: "7. Top 10 Beginner Item & Crafting Mistakes", snippet: "Ground-up crafting, T1 vs Tier 5, skipping whites/blues, open affix slots, sunk cost, lowest ilvl 3-to-1, Runeforge wipe" },
+    { id: "sec-slots", title: "8. Reference Appendix: Premier Bases & 12-Slot Drop Cheat Sheet", snippet: "Premier vs Trap Bases, Martial Weapons, Traps, Wands, Staves, Sceptres, Quivers, Focuses, Shields, Body, Boots, Gloves, Helmets, Amulets, Rings, Belts, Jewels, Flasks, Charms" },
+    { id: "sec-edge-cases", title: "9. Flagged Patch 1.0.1 Edge Cases", snippet: "Conquerors permanence, per-base ilvl nuances, Verisium Anvil preview, Catalyst salvage ratio" }
   ];
 
   function jumpToElement(elId) {
@@ -1406,7 +1394,9 @@
             b.classList.toggle("active", b.getAttribute("data-omen-filter") === "all");
           });
           renderOmensTable();
-          jumpToElement("sec-crafting");
+          const omensDetails = document.getElementById("omens-tbody") && document.getElementById("omens-tbody").closest("details");
+          if (omensDetails) omensDetails.open = true;
+          jumpToElement("omens-deep-dive");
         }
       }));
     if (omenMatches.length) groups.push({ label: "Ritual & Abyss Omens", items: omenMatches });

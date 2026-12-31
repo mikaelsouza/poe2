@@ -389,16 +389,19 @@
   /* ========================================================================
      2. WIDGET 1 — INTERACTIVE 6-TIER ECONOMIC VALUE PYRAMID
      ======================================================================== */
-  let activePyramidTier = 5; // Default to Tier 5 (Divine Orb) or Tier 3 — let's default to Tier 3 (Exalted Orb '$1 Bill')
+  let activePyramidTier = 3;
 
   function renderPyramid() {
     const stackEl = document.getElementById("pyramid-stack");
     const detailEl = document.getElementById("pyramid-detail-panel");
     const tiers = window.VALUE_PYRAMID_TIERS || [];
+    if (!stackEl || !detailEl) return;
 
     stackEl.innerHTML = tiers
       .map((t) => {
         const isActive = t.tier === activePyramidTier;
+        const rightTag =
+          t.tier === 3 ? "$1 bill" : t.tier === 5 ? "$100 bill" : t.tier === 6 ? "Jackpot" : "Inspect";
         return `
         <button type="button"
                 class="pyramid-tier-btn ${isActive ? "active" : ""}"
@@ -407,13 +410,13 @@
                 data-pyramid-tier="${t.tier}"
                 style="--tier-w:${t.width}; --tier-accent:${t.accent};">
           <div class="pyramid-tier-left">
-            <span class="pyramid-tier-num">TIER ${t.tier}</span>
+            <span class="pyramid-tier-num">Tier ${t.tier}</span>
             <div style="min-width:0;">
               <div class="pyramid-tier-title">${escapeHtml(t.name)}</div>
               <div class="pyramid-tier-sub">${escapeHtml(t.shortLabel)}</div>
             </div>
           </div>
-          <span class="pyramid-tier-right">${t.tier === 3 ? "$1 Bill" : t.tier === 5 ? "$100 Bill" : t.tier === 6 ? "Jackpot" : "Inspect →"}</span>
+          <span class="pyramid-tier-right">${rightTag}</span>
         </button>`;
       })
       .join("");
@@ -424,29 +427,30 @@
     detailEl.style.borderTopColor = selected.accent;
     detailEl.innerHTML = `
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-        <span class="tier-pill tier-pill-${selected.tier}">TIER ${selected.tier} · ${escapeHtml(selected.name.toUpperCase())}</span>
+        <span class="tier-pill tier-pill-${selected.tier}">Tier ${selected.tier} · ${escapeHtml(selected.name)}</span>
         <span class="status-badge ${selected.actionClass}">${escapeHtml(selected.actionBadge)}</span>
       </div>
-      <h3 style="margin:0 0 8px; font-size:1.25rem; color:${selected.accent};">${escapeHtml(selected.shortLabel)}</h3>
-      <div style="padding:9px 12px; border-radius:6px; background:var(--bg-input); border:1px solid var(--border-subtle); font-family:var(--font-mono); font-size:12px; color:var(--gold-bright); margin-bottom:12px;">
-        <strong>Dynamic Anchor (Week 3 1.0.1 · Volatile!):</strong> ${escapeHtml(selected.anchor)}
+      <h3 style="margin:0 0 8px; font-size:1.15rem; color:var(--text-heading, #f2f1ed);">${escapeHtml(selected.shortLabel)}</h3>
+      <div style="padding:9px 12px; border-radius:4px; background:var(--bg-recessed, #101216); border:1px solid var(--border-hairline, rgba(255,255,255,0.09)); font-family:var(--font-mono); font-size:12.5px; color:var(--accent-primary, #dbb160); margin-bottom:12px;">
+        <strong>Week 3 1.0.1 anchor (volatile):</strong> ${escapeHtml(selected.anchor)}
       </div>
-      <p style="font-size:13.5px; margin-bottom:10px;">${escapeHtml(selected.summary)}</p>
-      <p style="font-size:12.8px; color:var(--text-secondary); margin-bottom:12px;"><strong>Why It Holds This Tier:</strong> ${escapeHtml(selected.why)}</p>
-      <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.06em;">Key Currencies (Hover or Click for PoE2 Card)</div>
+      <p style="font-size:14px; margin:0 0 10px; color:var(--text-prose, #e6e4de);">${escapeHtml(selected.summary)}</p>
+      <p style="font-size:13.5px; color:var(--text-secondary, #b0b3be); margin:0 0 14px;"><strong>Why it holds this tier:</strong> ${escapeHtml(selected.why)}</p>
+      <div style="font-size:12px; font-weight:600; color:var(--text-secondary, #b0b3be); margin-bottom:6px;">Key currencies (hover or click for PoE2 card)</div>
       <div class="pyramid-currency-pills">
         ${selected.currencies.map((c) => `<span class="pyramid-currency-chip">${ct(c.key, c.label)}</span>`).join("")}
       </div>
-      <div class="callout callout-tip" style="margin:0;">
-        <div class="callout-title">Beginner Action Rule</div>
-        <p style="font-size:12.8px;">${escapeHtml(selected.beginnerRule)}</p>
+      <div class="tool-note" style="margin-top:12px; padding:10px 12px; border-left:3px solid var(--accent-primary, #dbb160); background:rgba(255,255,255,0.025); font-size:13.5px; color:var(--text-prose, #e6e4de);">
+        <strong>Beginner rule:</strong> ${escapeHtml(selected.beginnerRule)}
       </div>
     `;
   }
 
   function initPyramid() {
-    activePyramidTier = 3; // Highlight Exalted Orb ($1 Bill) on load
-    document.getElementById("pyramid-stack").addEventListener("click", function (e) {
+    const stackEl = document.getElementById("pyramid-stack");
+    if (!stackEl) return;
+    activePyramidTier = 3;
+    stackEl.addEventListener("click", function (e) {
       const btn = e.target.closest("[data-pyramid-tier]");
       if (!btn) return;
       activePyramidTier = Number(btn.getAttribute("data-pyramid-tier"));
@@ -464,7 +468,9 @@
 
   function renderAdvisorGrid() {
     const grid = document.getElementById("advisor-currency-grid");
+    const countLabel = document.getElementById("advisor-count-label");
     const list = window.ADVISOR_CURRENCIES || [];
+    if (!grid) return;
     const q = advisorSearchQuery.trim().toLowerCase();
 
     const filtered = list.filter((c) => {
@@ -472,10 +478,12 @@
       return `${c.label} ${c.tier}`.toLowerCase().includes(q);
     });
 
-    document.getElementById("advisor-count-label").textContent = `${filtered.length} of ${list.length}`;
+    if (countLabel) {
+      countLabel.textContent = `${filtered.length} of ${list.length}`;
+    }
 
     if (!filtered.length) {
-      grid.innerHTML = `<div style="padding:10px; color:var(--text-muted); font-size:12.5px;">No matching currencies. Try <em>Divine</em>, <em>Exalt</em>, <em>Chaos</em>, <em>Jeweller</em>, or <em>Lock</em>.</div>`;
+      grid.innerHTML = `<div style="padding:10px; color:var(--text-secondary, #b0b3be); font-size:13px;">No matching currencies. Try <em>Divine</em>, <em>Exalt</em>, <em>Chaos</em>, <em>Jeweller</em>, or <em>Lock</em>.</div>`;
       return;
     }
 
@@ -492,7 +500,8 @@
   function renderAdvisorVerdict() {
     const list = window.ADVISOR_CURRENCIES || [];
     const item = list.find((c) => c.id === advisorCurrencyId) || list[0];
-    if (!item) return;
+    const card = document.getElementById("advisor-verdict-card");
+    if (!item || !card) return;
 
     const stageLabels = {
       campaign: "Campaign (Acts 1–6)",
@@ -501,34 +510,37 @@
     };
     const info = item.stages[advisorStage] || item.stages.campaign;
 
-    const card = document.getElementById("advisor-verdict-card");
     card.className = `verdict-card ${info.cls}`;
     card.innerHTML = `
-      <div class="verdict-eyebrow">${escapeHtml(item.tier)} · ${escapeHtml(stageLabels[advisorStage])}</div>
-      <h3 class="verdict-headline">${escapeHtml(info.verdict)}</h3>
-      <div class="verdict-summary-pills">
+      <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-secondary, #b0b3be); margin-bottom:6px;">${escapeHtml(item.tier)} · ${escapeHtml(stageLabels[advisorStage])}</div>
+      <h3 class="verdict-headline" style="margin:0 0 10px; font-size:1.18rem;">${escapeHtml(info.verdict)}</h3>
+      <div class="verdict-summary-pills" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
         <span class="tag-chip">${ct(item.tooltipKey, item.label)}</span>
         <span class="tag-chip">${escapeHtml(stageLabels[advisorStage])}</span>
       </div>
-      <div class="verdict-why">${escapeHtml(info.why)}</div>
-      <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Recommended Action</div>
-      <ul class="verdict-steps-list">
-        ${info.actions.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}
+      <p style="font-size:14px; color:var(--text-prose, #e6e4de); margin:0 0 12px;">${escapeHtml(info.why)}</p>
+      <div style="font-size:12.5px; font-weight:600; color:var(--text-heading, #f2f1ed); margin-bottom:6px;">Recommended next steps</div>
+      <ul class="verdict-steps-list" style="margin:0 0 12px; padding-left:18px; font-size:13.5px; color:var(--text-prose, #e6e4de);">
+        ${info.actions.map((a) => `<li style="margin-bottom:4px;">${escapeHtml(a)}</li>`).join("")}
       </ul>
-      <div class="callout callout-warning" style="margin:0;">
-        <div class="callout-title">Key Pitfall to Avoid</div>
-        <p style="font-size:12.6px;">${escapeHtml(info.pitfall)}</p>
+      <div class="tool-note" style="padding:10px 12px; border-left:3px solid var(--viz-vermilion, #e8684a); background:rgba(255,255,255,0.025); font-size:13.2px; color:var(--text-prose, #e6e4de);">
+        <strong>Pitfall to avoid:</strong> ${escapeHtml(info.pitfall)}
       </div>
     `;
   }
 
   function initAdvisor() {
-    document.getElementById("advisor-search").addEventListener("input", function (e) {
+    const searchEl = document.getElementById("advisor-search");
+    const gridEl = document.getElementById("advisor-currency-grid");
+    const stageEl = document.getElementById("advisor-stage-group");
+    if (!searchEl || !gridEl || !stageEl) return;
+
+    searchEl.addEventListener("input", function (e) {
       advisorSearchQuery = e.target.value;
       renderAdvisorGrid();
     });
 
-    document.getElementById("advisor-currency-grid").addEventListener("click", function (e) {
+    gridEl.addEventListener("click", function (e) {
       const btn = e.target.closest("[data-adv-id]");
       if (!btn) return;
       advisorCurrencyId = btn.getAttribute("data-adv-id");
@@ -536,7 +548,7 @@
       renderAdvisorVerdict();
     });
 
-    document.getElementById("advisor-stage-group").addEventListener("click", function (e) {
+    stageEl.addEventListener("click", function (e) {
       const btn = e.target.closest("[data-advisor-stage]");
       if (!btn) return;
       advisorStage = btn.getAttribute("data-advisor-stage");
@@ -553,19 +565,25 @@
      ======================================================================== */
   // --- Tab 1: Salvage Bench Mini-Simulator ---
   function updateSalvageSimulator() {
-    const q = Number(document.getElementById("salvage-q-slider").value) || 0;
-    const s = Number(document.getElementById("salvage-s-slider").value) || 0;
-    const type = document.getElementById("salvage-type-select").value;
+    const qSlider = document.getElementById("salvage-q-slider");
+    const sSlider = document.getElementById("salvage-s-slider");
+    const typeSel = document.getElementById("salvage-type-select");
+    const box = document.getElementById("salvage-result-box");
+    if (!qSlider || !sSlider || !typeSel || !box) return;
+
+    const q = Number(qSlider.value) || 0;
+    const s = Number(sSlider.value) || 0;
+    const type = typeSel.value;
 
     document.getElementById("salvage-q-val").textContent = `${q}%`;
     document.getElementById("salvage-s-val").textContent = `${s} Socket${s === 1 ? "" : "s"}`;
 
     const orbMap = {
-      martial: { key: "blacksmiths-whetstone", name: "Blacksmith's Whetstone", note: "Applies to all Martial Weapons (incl. 2H Druid Talismans & Traps)." },
-      armour: { key: "armourers-scrap", name: "Armourer's Scrap", note: "Includes Shields, Bucklers, Targes, and Focuses!" },
-      caster: { key: "arcanists-etcher", name: "Arcanist's Etcher", note: "Wands, Staves, and Sceptres only (NOT Focuses!)." },
-      flask: { key: "glassblowers-bauble", name: "Glassblower's Bauble", note: "Both Quality Flasks AND Quality Charms salvage into Baubles (even though Baubles cannot be used on Charms!)." },
-      jewellery: { key: "standard-catalysts", name: "Catalysts (Portion)", note: "Salvaging Catalyzed Rings/Amulets returns a portion of Catalysts used (exact divisor unpublished; Jewels cannot be salvaged)." }
+      martial: { key: "blacksmiths-whetstone", name: "Blacksmith's Whetstone", note: "Applies to all Martial Weapons, including two-handed Druid Talismans and Traps." },
+      armour: { key: "armourers-scrap", name: "Armourer's Scrap", note: "Covers Body, Helm, Gloves, Boots, Shields, Bucklers, Targes, and Focuses." },
+      caster: { key: "arcanists-etcher", name: "Arcanist's Etcher", note: "Applies strictly to Wands, Staves, and Sceptres (Focuses use Armourer's Scrap)." },
+      flask: { key: "glassblowers-bauble", name: "Glassblower's Bauble", note: "Both quality Flasks and quality Charms salvage into Baubles, even though Baubles cannot be clicked onto Charms." },
+      jewellery: { key: "standard-catalysts", name: "Catalysts (portion)", note: "Salvaging Catalyzed Rings and Amulets returns a portion of Catalysts applied (exact divisor unpublished; Jewels cannot be salvaged)." }
     };
     const info = orbMap[type] || orbMap.martial;
 
@@ -576,31 +594,34 @@
     const canHaveSockets = type === "martial" || type === "armour" || type === "caster";
     const shardsReturned = canHaveSockets ? s : 0;
 
-    const box = document.getElementById("salvage-result-box");
-    const qualityKpiHtml =
+    const qualityReadout =
       type === "jewellery"
-        ? `<div class="kpi-value" style="font-size:18px;">Portion</div><div class="kpi-sub">Of Catalysts applied (unpublished divisor)</div>`
-        : `<div class="kpi-value">${guaranteed}${rem > 0 ? `–${guaranteed + 1}` : ""}</div><div class="kpi-sub">${guaranteed} guaranteed${rem > 0 ? ` + <strong>${remChance}%</strong> chance for +1 (avg ${expected})` : " (exact multiple of 5%)"}</div>`;
+        ? `Portion of Catalysts applied`
+        : `${guaranteed}${rem > 0 ? `–${guaranteed + 1}` : ""} (${guaranteed} guaranteed${rem > 0 ? ` + ${remChance}% for +1, avg ${expected}` : ", exact 5% multiple"})`;
+
+    const shardReadout = canHaveSockets
+      ? `${shardsReturned} shard${shardsReturned === 1 ? "" : "s"}${shardsReturned > 0 ? ` (${shardsReturned}/10 of an Artificer's Orb)` : ""}`
+      : "0 (slot has no Augment sockets)";
 
     box.innerHTML = `
-      <div class="result-kpi-grid">
-        <div class="kpi-box primary">
-          <div class="kpi-label">Quality Orb Output</div>
-          ${qualityKpiHtml}
+      <div style="font-size:13px; font-weight:600; color:var(--text-heading, #f2f1ed); margin-bottom:10px;">Expected Salvage Bench return</div>
+      <dl class="tool-kv-list" style="margin:0 0 12px; display:grid; gap:8px;">
+        <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+          <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">Quality orb yield</dt>
+          <dd style="margin:0; font-family:var(--font-mono); font-size:13px; color:var(--accent-primary, #dbb160); text-align:right; font-variant-numeric:tabular-nums;">${qualityReadout}</dd>
         </div>
-        <div class="kpi-box gem">
-          <div class="kpi-label">Artificer's Shards</div>
-          <div class="kpi-value">${shardsReturned}</div>
-          <div class="kpi-sub">${canHaveSockets ? (shardsReturned > 0 ? `${shardsReturned}/10 of an Artificer's Orb` : "Add sockets to get shards") : "Slot has no Augment sockets"}</div>
+        <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+          <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">Artificer's Shards</dt>
+          <dd style="margin:0; font-family:var(--font-mono); font-size:13px; color:var(--viz-sky, #56b4e9); text-align:right; font-variant-numeric:tabular-nums;">${shardReadout}</dd>
         </div>
-      </div>
-      <div style="font-size:13px; margin-bottom:10px;">
-        <strong>Output Currency:</strong> ${ct(info.key, info.name)}${shardsReturned > 0 ? ` + ${ct("artificers-shard", `${shardsReturned}× Artificer's Shard`)}` : ""}
-      </div>
-      <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">${info.note}</p>
-      <div class="callout callout-warning" style="margin:0;">
-        <div class="callout-title">Salvage Bench Rules</div>
-        <p style="font-size:12.3px;">Works on <strong>Corrupted</strong> gear! Skill Gems cannot be salvaged, and <strong>NEVER Salvage unwanted Uniques</strong> (no buyback — Disenchant Uniques for Chance Shards!).</p>
+        <div style="display:flex; justify-content:space-between; gap:12px;">
+          <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">Output currency</dt>
+          <dd style="margin:0; font-size:13.5px; color:var(--text-prose, #e6e4de); text-align:right;">${ct(info.key, info.name)}${shardsReturned > 0 ? ` + ${ct("artificers-shard", `${shardsReturned}× Artificer's Shard`)}` : ""}</dd>
+        </div>
+      </dl>
+      <p style="font-size:13.2px; color:var(--text-secondary, #b0b3be); margin:0 0 10px;">${info.note}</p>
+      <div class="tool-note" style="padding:9px 12px; border-left:3px solid var(--viz-vermilion, #e8684a); background:rgba(255,255,255,0.025); font-size:13px; color:var(--text-prose, #e6e4de);">
+        <strong>Safety rule:</strong> Salvaging works on Corrupted gear, but Skill Gems cannot be salvaged — and never Salvage unwanted Uniques (no buyback; Disenchant them for Chance Shards instead).
       </div>
     `;
   }
@@ -610,7 +631,11 @@
     const ladder = window.LIQUID_EMOTION_LADDER || [];
     const srcSel = document.getElementById("emo-source-select");
     const tgtSel = document.getElementById("emo-target-select");
-    const qty = Number(document.getElementById("emo-qty-slider").value) || 1;
+    const qtySlider = document.getElementById("emo-qty-slider");
+    const resBox = document.getElementById("emo-calc-result");
+    if (!srcSel || !tgtSel || !qtySlider || !resBox) return;
+
+    const qty = Number(qtySlider.value) || 1;
     document.getElementById("emo-qty-label").textContent = String(qty);
 
     let srcTier = Number(srcSel.value) || 1;
@@ -634,30 +659,27 @@
       })
       .join("");
 
-    document.getElementById("emo-calc-result").innerHTML = `
-      <div class="result-kpi-grid">
-        <div class="kpi-box ${isHuge ? "danger" : "primary"}">
-          <div class="kpi-label">Source Emotions Required</div>
-          <div class="kpi-value">${totalNeeded.toLocaleString()}</div>
-          <div class="kpi-sub">3<sup>${steps}</sup> = ${perOne.toLocaleString()} per 1 target</div>
+    resBox.innerHTML = `
+      <dl class="tool-kv-list" style="margin:0 0 12px; display:grid; gap:8px;">
+        <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+          <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">Source emotions required</dt>
+          <dd style="margin:0; font-family:var(--font-mono); font-size:16px; font-weight:700; color:${isHuge ? "var(--viz-vermilion, #e8684a)" : "var(--accent-primary, #dbb160)"}; font-variant-numeric:tabular-nums;">${totalNeeded.toLocaleString()}</dd>
         </div>
-        <div class="kpi-box">
-          <div class="kpi-label">3-to-1 Steps Climbed</div>
-          <div class="kpi-value">${steps} Step${steps === 1 ? "" : "s"}</div>
-          <div class="kpi-sub">Tier ${srcTier} → Tier ${tgtTier}</div>
+        <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+          <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">3-to-1 steps climbed</dt>
+          <dd style="margin:0; font-family:var(--font-mono); font-size:13.5px; color:var(--text-prose, #e6e4de); font-variant-numeric:tabular-nums;">${steps} step${steps === 1 ? "" : "s"} (3<sup>${steps}</sup> = ${perOne.toLocaleString()} per 1)</dd>
         </div>
-      </div>
-      <div style="font-size:13px; margin-bottom:8px;">
-        <strong>${totalNeeded.toLocaleString()}×</strong> ${escapeHtml(srcItem.name)} → <strong>${qty}×</strong> ${escapeHtml(tgtItem.name)}
+      </dl>
+      <div style="font-size:13.5px; margin-bottom:8px; color:var(--text-prose, #e6e4de);">
+        <strong>${totalNeeded.toLocaleString()}×</strong> ${escapeHtml(srcItem.name)} &rarr; <strong>${qty}×</strong> ${escapeHtml(tgtItem.name)}
       </div>
       <div class="emotion-ladder-trail">${trailHtml}</div>
-      <div class="callout ${isHuge ? "callout-danger" : "callout-tip"}" style="margin:12px 0 0;">
-        <div class="callout-title">${isHuge ? "STOP — Use Ange's Currency Exchange Instead!" : "Small Climb — Safe on Forgemaster's Bench"}</div>
-        <p style="font-size:12.4px;">${
+      <div class="tool-note" style="margin-top:12px; padding:9px 12px; border-left:3px solid ${isHuge ? "var(--viz-vermilion, #e8684a)" : "var(--viz-teal, #22b58b)"}; background:rgba(255,255,255,0.025); font-size:13px; color:var(--text-prose, #e6e4de);">
+        <strong>${isHuge ? "Use Ange's Exchange instead:" : "Safe short climb:"}</strong> ${
           isHuge
-            ? `Climbing ${steps} tiers burns <strong>${perOne.toLocaleString()}×</strong> source emotions per 1 target! Sell your lower Liquid Emotions on ${ct("ange-currency-exchange", "Ange")} and buy <strong>${escapeHtml(tgtItem.name)}</strong> directly!`
-            : `1–2 step climbs (3× or 9×) are quick and convenient on the Forgemaster's Bench. Note: Boss-drop ${ct("potent-liquid-emotions", "Potent Liquids")} do NOT craft from 3× Isolation!`
-        }</p>
+            ? `Climbing ${steps} tiers consumes <strong>${perOne.toLocaleString()}×</strong> source emotions per target. Sell lower stacks on ${ct("ange-currency-exchange", "Ange")} and buy <strong>${escapeHtml(tgtItem.name)}</strong> directly.`
+            : `One-step (3×) and two-step (9×) climbs are quick on the Forgemaster's Bench. Boss-drop ${ct("potent-liquid-emotions", "Potent Liquids")} never craft from 3× Isolation.`
+        }
       </div>
     `;
   }
@@ -667,6 +689,9 @@
   let jewTarget = 5;
 
   function renderJewellerStepper() {
+    const resBox = document.getElementById("jew-stepper-result");
+    if (!resBox) return;
+
     if (jewTarget <= jewCurrent) {
       jewTarget = Math.min(5, jewCurrent + 1);
     }
@@ -699,37 +724,32 @@
       socketsHtml += `<span class="gem-socket-circle ${cls}" title="Support Socket ${i}">${i}</span>`;
     }
 
-    document.getElementById("jew-stepper-result").innerHTML = `
-      <div class="result-kpi-grid">
-        <div class="kpi-box gem">
-          <div class="kpi-label">Exact Orb Needed (1 Click!)</div>
-          <div class="kpi-value" style="font-size:17px;">${ct(orbInfo.key, orbInfo.name)}</div>
-          <div class="kpi-sub">Drop Level ${orbInfo.dropLv}+ · ${orbInfo.link}</div>
+    resBox.innerHTML = `
+      <dl class="tool-kv-list" style="margin:0 0 12px; display:grid; gap:8px;">
+        <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+          <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">Exact orb needed (1 click)</dt>
+          <dd style="margin:0; font-size:14px; font-weight:600; color:var(--text-heading, #f2f1ed); text-align:right;">${ct(orbInfo.key, orbInfo.name)} <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-secondary, #b0b3be);">(Drop Lv ${orbInfo.dropLv}+)</span></dd>
         </div>
-        <div class="kpi-box primary">
-          <div class="kpi-label">Direct Skip Allowed?</div>
-          <div class="kpi-value" style="font-size:18px;">${skipped ? "YES! DIRECT SKIP" : "1-Step Upgrade"}</div>
-          <div class="kpi-sub">${skipped ? `Jump ${jewCurrent} → ${jewTarget} in 1 click (saves Lesser/Greater!)` : `Sets sockets directly to ${jewTarget}`}</div>
+        <div style="display:flex; justify-content:space-between; gap:12px;">
+          <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">Direct skip allowed?</dt>
+          <dd style="margin:0; font-family:var(--font-mono); font-size:13px; color:var(--accent-primary, #dbb160); text-align:right;">${skipped ? `Yes — jump ${jewCurrent} → ${jewTarget} in 1 click` : `1-step set to ${jewTarget} sockets`} (${orbInfo.link})</dd>
         </div>
-      </div>
+      </dl>
       <div class="socket-visual-row" aria-label="Support Socket Progression">${socketsHtml}</div>
-      <div style="font-size:12.6px; color:var(--text-secondary); margin-bottom:10px; text-align:center;">
-        <span style="color:#4ce3db;">● Existing (${jewCurrent})</span> &nbsp;·&nbsp; <span style="color:var(--gold-bright);">● Added Immediately (+${jewTarget - jewCurrent})</span> &nbsp;·&nbsp; <span style="color:var(--text-muted);">○ Locked (${5 - jewTarget})</span>
+      <div style="font-size:12.5px; color:var(--text-secondary, #b0b3be); margin-bottom:10px; text-align:center;">
+        <span style="color:var(--viz-teal, #22b58b);">● Existing (${jewCurrent})</span> &nbsp;·&nbsp; <span style="color:var(--accent-primary, #dbb160);">● Added now (+${jewTarget - jewCurrent})</span> &nbsp;·&nbsp; <span style="color:var(--text-tertiary, #8f939e);">○ Locked (${5 - jewTarget})</span>
       </div>
-      <div class="callout callout-tip" style="margin:0;">
-        <div class="callout-title">3 Verified Patch 1.0.1 Jeweller's Facts</div>
-        <p style="font-size:12.4px;">
-          (1) <strong>Direct Skip:</strong> Jump straight <code>2 → 5</code> with 1 Perfect Jeweller's Orb.
-          (2) <strong>Item-Granted Skills:</strong> Works directly on items that grant inherent skills!
-          (3) <strong>Persists on Leveling &amp; NO 3-to-1:</strong> Sockets persist when using Uncut Skill Gems — and Jeweller's Orbs <strong>cannot</strong> be 3-to-1 upgraded at the Forgemaster's Bench!
-        </p>
+      <div class="tool-note" style="padding:9px 12px; border-left:3px solid var(--viz-teal, #22b58b); background:rgba(255,255,255,0.025); font-size:13px; color:var(--text-prose, #e6e4de);">
+        <strong>Patch 1.0.1 socket rules:</strong> One Perfect Jeweller's Orb jumps straight from <code>2 → 5</code>, works on Item-Granted Skills too, and persists when leveling with Uncut Skill Gems. Jeweller's Orbs cannot be 3-to-1 upgraded at the Forgemaster's Bench.
       </div>
     `;
   }
 
   function initConversionHub() {
-    // Tab switching
-    document.getElementById("conv-tabs").addEventListener("click", function (e) {
+    const convTabs = document.getElementById("conv-tabs");
+    if (!convTabs) return;
+
+    convTabs.addEventListener("click", function (e) {
       const btn = e.target.closest("[data-conv-tab]");
       if (!btn) return;
       const tab = btn.getAttribute("data-conv-tab");
@@ -748,15 +768,18 @@
       (r) => `
       <tr>
         <td><strong>${r.shard}</strong></td>
-        <td class="mono" style="color:var(--gold-bright);"><strong>${r.ratio}</strong></td>
+        <td class="num mono" style="color:var(--accent-primary, #dbb160);"><strong>${r.ratio}</strong></td>
         <td>${r.result}</td>
         <td>${r.farm}</td>
       </tr>`
     ).join("");
 
     ["salvage-q-slider", "salvage-s-slider", "salvage-type-select"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateSalvageSimulator);
-      document.getElementById(id).addEventListener("change", updateSalvageSimulator);
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateSalvageSimulator);
+        el.addEventListener("change", updateSalvageSimulator);
+      }
     });
     updateSalvageSimulator();
 
@@ -774,8 +797,11 @@
       .join("");
 
     ["emo-source-select", "emo-target-select", "emo-qty-slider"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateEmotionCalculator);
-      document.getElementById(id).addEventListener("change", updateEmotionCalculator);
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateEmotionCalculator);
+        el.addEventListener("change", updateEmotionCalculator);
+      }
     });
     updateEmotionCalculator();
 
@@ -809,10 +835,10 @@
       (o) => `
       <tr>
         <td><strong>${o.orb}</strong></td>
-        <td class="mono">${o.stack}</td>
-        <td class="mono">${o.std}</td>
-        <td class="mono" style="color:${o.greater === "None" ? "#ff7a7a" : "var(--gold-bright)"};"><strong>${o.greater === "None" ? "None" : "Lvl " + o.greater}</strong></td>
-        <td class="mono" style="color:${o.perfect === "None" ? "#ff7a7a" : "#6ee0a8"};"><strong>${o.perfect === "None" ? "None" : "Lvl " + o.perfect}</strong></td>
+        <td class="num mono">${o.stack}</td>
+        <td class="num mono">${o.std}</td>
+        <td class="num mono" style="color:${o.greater === "None" ? "var(--viz-vermilion, #e8684a)" : "var(--accent-primary, #dbb160)"};"><strong>${o.greater === "None" ? "None" : "Lvl " + o.greater}</strong></td>
+        <td class="num mono" style="color:${o.perfect === "None" ? "var(--viz-vermilion, #e8684a)" : "var(--viz-teal, #22b58b)"};"><strong>${o.perfect === "None" ? "None" : "Lvl " + o.perfect}</strong></td>
         <td>${o.effect}</td>
       </tr>`
     ).join("");
@@ -826,6 +852,7 @@
 
   function renderEncyclopedia() {
     const tbody = document.getElementById("enc-tbody");
+    if (!tbody) return;
     const q = encSearch.trim().toLowerCase();
 
     const rows = (window.CURRENCY_ENCYCLOPEDIA_DATA || []).filter((item) => {
@@ -836,7 +863,7 @@
     });
 
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--text-muted);">No currencies match your filter. Try clearing the search box or switching to <strong>All</strong>.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--text-secondary, #b0b3be);">No currencies match your filter. Try clearing the search box or switching to <strong>All</strong>.</td></tr>`;
       return;
     }
 
@@ -846,7 +873,7 @@
       <tr>
         <td><span class="tier-pill ${r.tierClass}">${escapeHtml(r.tier)}</span></td>
         <td><strong>${r.name}</strong></td>
-        <td class="mono">${escapeHtml(r.stack)}</td>
+        <td class="num mono">${escapeHtml(r.stack)}</td>
         <td>${r.targets}</td>
         <td>${r.effect}</td>
         <td><span class="status-badge badge-patch">${escapeHtml(r.status)}</span></td>
@@ -856,7 +883,11 @@
   }
 
   function initEncyclopedia() {
-    document.getElementById("enc-filters").addEventListener("click", function (e) {
+    const filtersEl = document.getElementById("enc-filters");
+    const searchEl = document.getElementById("enc-search");
+    if (!filtersEl || !searchEl) return;
+
+    filtersEl.addEventListener("click", function (e) {
       const btn = e.target.closest("[data-enc-filter]");
       if (!btn) return;
       encFilter = btn.getAttribute("data-enc-filter");
@@ -864,7 +895,7 @@
       renderEncyclopedia();
     });
 
-    document.getElementById("enc-search").addEventListener("input", function (e) {
+    searchEl.addEventListener("input", function (e) {
       encSearch = e.target.value;
       renderEncyclopedia();
     });
@@ -881,6 +912,7 @@
     const pulls = window.VENTOR_PULLS_DATA || [];
     const rowEl = document.getElementById("ventor-pulls-row");
     const panelEl = document.getElementById("ventor-result-panel");
+    if (!rowEl || !panelEl) return;
 
     rowEl.innerHTML = pulls
       .map(
@@ -900,48 +932,50 @@
         const isCurrent = p.pull === activeVentorPull;
         const barColor =
           p.pull <= 3
-            ? "linear-gradient(90deg, #2a7a55, #4cc38a)"
+            ? "var(--viz-teal, #22b58b)"
             : p.pull === 4
-            ? "linear-gradient(90deg, #a85b22, #f0883e)"
-            : "linear-gradient(90deg, #991b1b, #f25555)";
+            ? "var(--viz-amber, #f0a830)"
+            : "var(--viz-vermilion, #e8684a)";
         return `
         <div class="ventor-bar-row" style="opacity:${p.pull <= activeVentorPull ? "1" : "0.45"};">
-          <span style="color:${isCurrent ? "var(--gold-bright)" : "var(--text-secondary)"}; font-weight:${isCurrent ? "700" : "400"};">Pull #${p.pull}</span>
+          <span style="color:${isCurrent ? "var(--text-heading, #f2f1ed)" : "var(--text-secondary, #b0b3be)"}; font-weight:${isCurrent ? "600" : "400"};">Pull #${p.pull}</span>
           <div class="bar-track"><div style="height:100%; width:${p.barPct}%; background:${barColor}; border-radius:999px;"></div></div>
-          <span style="text-align:right; color:${isCurrent ? "var(--gold-bright)" : "var(--text-secondary)"};">${escapeHtml(p.costText)}</span>
+          <span style="text-align:right; color:${isCurrent ? "var(--accent-primary, #dbb160)" : "var(--text-secondary, #b0b3be)"}; font-variant-numeric:tabular-nums;">${escapeHtml(p.costText)}</span>
         </div>`;
       })
       .join("");
 
     panelEl.innerHTML = `
-      <div class="calc-grid">
-        <div class="calc-controls-card" style="background:var(--bg-input);">
-          <div style="font-family:var(--font-mono); font-size:11px; color:var(--gold); text-transform:uppercase; margin-bottom:8px;">Exponential +950%–1,050% Cost Curve (Log Scale Visual)</div>
-          ${barsHtml}
-        </div>
-        <div class="calc-results-card">
+      <div class="ventor-readout" style="display:grid; gap:16px;">
+        <div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-            <strong style="font-family:var(--font-display); font-size:1.05rem; color:#f39a53;">${escapeHtml(sel.label)}</strong>
+            <strong style="font-size:1.02rem; color:var(--text-heading, #f2f1ed);">${escapeHtml(sel.label)}</strong>
             <span class="status-badge ${sel.verdictClass}">${escapeHtml(sel.verdictBadge)}</span>
           </div>
-          <div class="result-kpi-grid" style="margin-bottom:10px;">
-            <div class="kpi-box primary">
-              <div class="kpi-label">This Pull Cost</div>
-              <div class="kpi-value" style="font-size:18px;">${escapeHtml(sel.costText)}</div>
+          <dl class="tool-kv-list" style="margin:0 0 12px; display:grid; gap:8px;">
+            <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+              <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">This pull cost</dt>
+              <dd style="margin:0; font-family:var(--font-mono); font-size:15px; font-weight:700; color:var(--accent-primary, #dbb160); font-variant-numeric:tabular-nums;">${escapeHtml(sel.costText)}</dd>
             </div>
-            <div class="kpi-box">
-              <div class="kpi-label">Cumulative Spent (1–${sel.pull})</div>
-              <div class="kpi-value" style="font-size:18px;">${escapeHtml(sel.cumText)}</div>
+            <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+              <dt style="color:var(--text-secondary, #b0b3be); font-size:13px;">Cumulative spent (Pulls 1–${sel.pull})</dt>
+              <dd style="margin:0; font-family:var(--font-mono); font-size:15px; font-weight:600; color:var(--text-heading, #f2f1ed); font-variant-numeric:tabular-nums;">${escapeHtml(sel.cumText)}</dd>
             </div>
-          </div>
-          <p style="font-size:13px; margin:0; color:var(--text-primary);">${escapeHtml(sel.advice)}</p>
+          </dl>
+          <p style="font-size:13.8px; margin:0; color:var(--text-prose, #e6e4de);">${escapeHtml(sel.advice)}</p>
+        </div>
+        <div style="padding-top:12px; border-top:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+          <div style="font-size:12px; color:var(--text-secondary, #b0b3be); margin-bottom:8px;">Relative cost scale (+950%–1,050% per reopen)</div>
+          ${barsHtml}
         </div>
       </div>
     `;
   }
 
   function initVentorSimulator() {
-    document.getElementById("ventor-pulls-row").addEventListener("click", function (e) {
+    const rowEl = document.getElementById("ventor-pulls-row");
+    if (!rowEl) return;
+    rowEl.addEventListener("click", function (e) {
       const btn = e.target.closest("[data-ventor-pull]");
       if (!btn) return;
       activeVentorPull = Number(btn.getAttribute("data-ventor-pull"));
@@ -951,76 +985,94 @@
   }
 
   /* ========================================================================
-     7. RENDER STATIC REFERENCE TABLES & CARDS
+     7. RENDER STATIC REFERENCE TABLES & SINGLE-COLUMN LISTS
      ======================================================================== */
   function renderStaticSections() {
-    document.getElementById("stations-tbody").innerHTML = window.CRAFTING_STATIONS_DATA.map(
-      (s) => `
-      <tr>
-        <td><strong>${s.station}</strong></td>
-        <td>${s.where}</td>
-        <td>${s.currencies}</td>
-        <td>${s.note}</td>
-      </tr>`
-    ).join("");
+    const stationsEl = document.getElementById("stations-tbody");
+    if (stationsEl) {
+      stationsEl.innerHTML = window.CRAFTING_STATIONS_DATA.map(
+        (s) => `
+        <tr>
+          <td><strong>${s.station}</strong></td>
+          <td>${s.where}</td>
+          <td>${s.currencies}</td>
+          <td>${s.note}</td>
+        </tr>`
+      ).join("");
+    }
 
-    document.getElementById("alloys-13-grid").innerHTML = window.ALLOYS_13_DATA.map(
-      (a) => `
-      <div class="mini-ref-chip">
-        <strong>${a.num}. ${escapeHtml(a.name)}</strong>
-        <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); margin-bottom:2px;">${escapeHtml(a.band)}</div>
-        <div style="color:var(--text-secondary);">${escapeHtml(a.theme)}</div>
-      </div>`
-    ).join("");
+    const alloysEl = document.getElementById("alloys-13-tbody") || document.getElementById("alloys-13-grid");
+    if (alloysEl) {
+      alloysEl.innerHTML = window.ALLOYS_13_DATA.map(
+        (a) => `
+        <tr>
+          <td class="num mono">${a.num}</td>
+          <td><strong>${escapeHtml(a.name)}</strong></td>
+          <td class="mono">${escapeHtml(a.band)}</td>
+          <td>${escapeHtml(a.theme)}</td>
+        </tr>`
+      ).join("");
+    }
 
-    document.getElementById("catalysts-13-grid").innerHTML = window.CATALYSTS_13_DATA.map((c) => {
-      const stdKey = c.std.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-");
-      const refKey = `refined-${stdKey}`;
-      return `
-      <div class="mini-ref-chip">
-        <strong>${inlineIconHtml(stdKey)}${c.num}. ${escapeHtml(c.std)}</strong>
-        <div style="font-size:11.5px; color:#8faeff;">+ ${inlineIconHtml(refKey)}${escapeHtml(c.ref)} (Jewels)</div>
-        <div style="margin-top:3px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
-          <span class="tag-chip">${escapeHtml(c.tag)}</span>
-          <span style="font-family:var(--font-mono); font-size:10.5px; color:${c.num === 13 ? "#6ee0a8" : "var(--text-muted)"};">${escapeHtml(c.patch)}</span>
-        </div>
-      </div>`;
-    }).join("");
+    const catalystsEl = document.getElementById("catalysts-13-tbody") || document.getElementById("catalysts-13-grid");
+    if (catalystsEl) {
+      catalystsEl.innerHTML = window.CATALYSTS_13_DATA.map((c) => {
+        const stdKey = c.std.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-");
+        const refKey = `refined-${stdKey}`;
+        return `
+        <tr>
+          <td class="num mono">${c.num}</td>
+          <td>${inlineIconHtml(stdKey)}<strong>${escapeHtml(c.std)}</strong></td>
+          <td>${inlineIconHtml(refKey)}${escapeHtml(c.ref)}</td>
+          <td>${escapeHtml(c.tag)}</td>
+          <td class="mono">${escapeHtml(c.patch)}</td>
+        </tr>`;
+      }).join("");
+    }
 
-    document.getElementById("gambling-npcs-tbody").innerHTML = window.GAMBLING_NPCS_DATA.map(
-      (g) => `
-      <tr>
-        <td class="mono"><strong>${g.stage}</strong></td>
-        <td>${g.hub}</td>
-        <td>${g.npc}</td>
-        <td>${g.cap}</td>
-      </tr>`
-    ).join("");
+    const gambleEl = document.getElementById("gambling-npcs-tbody");
+    if (gambleEl) {
+      gambleEl.innerHTML = window.GAMBLING_NPCS_DATA.map(
+        (g) => `
+        <tr>
+          <td class="mono"><strong>${g.stage}</strong></td>
+          <td>${g.hub}</td>
+          <td>${g.npc}</td>
+          <td>${g.cap}</td>
+        </tr>`
+      ).join("");
+    }
 
-    document.getElementById("currency-traps-grid").innerHTML = window.CURRENCY_TRAPS_DATA.map(
-      (m) => `
-      <article class="myth-card" id="trap-${m.num}">
-        <div class="myth-top">
-          <span class="myth-tag">Mistake #${m.num}</span>
-          <div class="myth-quote">"${escapeHtml(m.myth)}"</div>
-        </div>
-        <div class="myth-bottom">
-          <span class="reality-tag">Patch 1.0.1 Rule</span>
-          <div class="myth-reality">${m.reality}</div>
-        </div>
-      </article>`
-    ).join("");
+    const trapsEl = document.getElementById("currency-traps-grid");
+    if (trapsEl) {
+      trapsEl.innerHTML = window.CURRENCY_TRAPS_DATA.map(
+        (m) => `
+        <article class="pitfall-item" id="trap-${m.num}">
+          <div class="myth-top">
+            <span class="myth-tag">Mistake #${m.num}</span>
+            <span class="myth-quote">&ldquo;${escapeHtml(m.myth)}&rdquo;</span>
+          </div>
+          <div class="myth-bottom">
+            <span class="reality-tag">Patch 1.0.1 rule</span>
+            <span class="myth-reality">${m.reality}</span>
+          </div>
+        </article>`
+      ).join("");
+    }
 
-    document.getElementById("currency-edge-cases-grid").innerHTML = window.CURRENCY_EDGE_CASES_DATA.map(
-      (ec) => `
-      <article class="edge-case-card" id="curr-edge-${ec.num}">
-        <div class="edge-case-head">
-          <h3 class="edge-case-title">${ec.num}. ${ec.title}</h3>
-          <span class="status-badge badge-verify">Verify In-Game</span>
-        </div>
-        <div style="font-size:13.5px; color:var(--text-primary);">${ec.body}</div>
-      </article>`
-    ).join("");
+    const edgeEl = document.getElementById("currency-edge-cases-grid");
+    if (edgeEl) {
+      edgeEl.innerHTML = window.CURRENCY_EDGE_CASES_DATA.map(
+        (ec) => `
+        <article class="edge-case-item" id="curr-edge-${ec.num}">
+          <div class="edge-case-head">
+            <h4 class="edge-case-title">${ec.num}. ${ec.title}</h4>
+            <span class="status-badge badge-verify">Verify in-game</span>
+          </div>
+          <div style="font-size:14.5px; color:var(--text-prose, #e6e4de); line-height:1.65;">${ec.body}</div>
+        </article>`
+      ).join("");
+    }
   }
 
   /* ========================================================================
@@ -1033,7 +1085,8 @@
   let codexFocusKey = null;
 
   const tooltipKeys = Object.keys(TOOLTIPS);
-  document.getElementById("codex-count").textContent = tooltipKeys.length;
+  const codexCountEl = document.getElementById("codex-count");
+  if (codexCountEl) codexCountEl.textContent = tooltipKeys.length;
 
   function matchesCodexCategory(cat, filter) {
     if (filter === "all") return true;
@@ -1067,7 +1120,7 @@
     });
 
     if (!matched.length) {
-      codexGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--text-muted);">No PoE2 cards match your search.</div>`;
+      codexGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--text-secondary, #b0b3be);">No PoE2 cards match your search.</div>`;
       return;
     }
 
@@ -1108,9 +1161,12 @@
     codexFocusKey = null;
   }
 
-  document.getElementById("open-codex-btn").addEventListener("click", () => openCodex(null));
-  document.getElementById("hero-open-codex").addEventListener("click", () => openCodex(null));
-  document.getElementById("codex-close-btn").addEventListener("click", closeCodex);
+  const openCodexBtn = document.getElementById("open-codex-btn");
+  if (openCodexBtn) openCodexBtn.addEventListener("click", () => openCodex(null));
+  const heroOpenCodexBtn = document.getElementById("hero-open-codex");
+  if (heroOpenCodexBtn) heroOpenCodexBtn.addEventListener("click", () => openCodex(null));
+  const closeCodexBtn = document.getElementById("codex-close-btn");
+  if (closeCodexBtn) closeCodexBtn.addEventListener("click", closeCodex);
   codexModal.addEventListener("click", function (e) {
     if (e.target === codexModal) closeCodex();
   });
@@ -1140,15 +1196,15 @@
   let searchActiveIndex = -1;
 
   const SECTIONS_INDEX = [
-    { id: "sec-pyramid", title: "01. Barter Economy & 6-Tier Economic Value Pyramid", snippet: "Exalted Orb $1 bill, Divine Orb $100 bill, Chaos Orb surgical reroll, Hinekora's Lock, Mirror of Kalandra" },
-    { id: "sec-advisor", title: "02. 'Should I USE, SAVE, or SELL?' Currency Advisor", snippet: "First Divine rule, Campaign vs Early Maps vs Endgame T15+, 5-Second Spend Checklist" },
-    { id: "sec-conversion", title: "03. Conversion & Disassembly Hub (3 Tabs)", snippet: "4 live shards 10-to-1, Salvage Bench formula, Forgemaster's Bench 3-to-1, 19683 Liquid Emotion calc, Masterwork Rune, 44/70 floors, 2 to 5 Jeweller's skip" },
-    { id: "sec-encyclopedia", title: "04. Complete Searchable Currency Encyclopedia", snippet: "Core orbs, 6 Atziri's Temple Vaal currencies, Essences Horror 60% Breach Bloodbound Sanguar, 13 Alloys, Catalysts, Omens, Abyssal Bones, Conquerors, Boss & Pinnacle Keys" },
-    { id: "sec-specialized", title: "05. 9 Specialized Families & Conquerors Deep Dive", snippet: "1 Crafted Mod cap, 1 Desecrated Mod cap, 6 Crafting Stations, 1-Combat-Omen limit, 13 Alloys, 13x2 Catalysts, Forgemarks, Sanguar, Bloodvials" },
-    { id: "sec-gold", title: "06. Gold vs. Currency & All 7 Gold Sinks", snippet: "Ventor's Contraption 200 to 2M Gold simulator, Castaway map, Gambling NPCs Finn Risu Alva Tujen Ange, Conquerors armies & Gold Caches" },
-    { id: "sec-ange", title: "07. Ange's Currency Exchange & Stash Tab Priority", snippet: "Act 4 pier unlock, Hostile Takeover hideout, 4 hotkeys, Bid vs Ask Stock scam warning, Currency Stash Tab 75 pts, Merchant's Tab 40 pts" },
-    { id: "sec-traps", title: "08. Top 10 Beginner Currency & Gold Mistakes", snippet: "First Divine rule, Chaos vs Exalt, Masterwork Rune, 1-Combat-Omen cap, Ange Gold fee forfeit, Ventor's #5 & Stock scams" },
-    { id: "sec-edge-cases", title: "09. Flagged Volatile & Patch-Sensitive Edge Cases", snippet: "Week 3 volatile ratios, server-computed Gold fees, Essence 3-to-1 preview, Breach Ring 50% cap, Conquerors league permanence" }
+    { id: "sec-economy", title: "How PoE2's Dual Economy Works: Orbs vs. Gold", snippet: "Tradeable crafting orbs vs account-bound Gold, Exalt $1 bill, Divine $100 bill, Chaos 1-mod swap, Castaway Gold farming" },
+    { id: "sec-pyramid", title: "The 6-Tier Economic Value Pyramid", snippet: "Log-scale currency spectrum, interactive 6-tier inspector, First Divine Orb walkthrough, Hinekora's Lock & Mirror" },
+    { id: "sec-advisor", title: "Everyday Spending: USE, SAVE, or SELL Advisor", snippet: "17 currency presets across Campaign, Early Maps & Endgame T15+, plus 5-gate spending checklist" },
+    { id: "sec-conversion", title: "Conversion, Disassembly & Sockets", snippet: "Only 4 live shards 10-to-1, Salvage Bench formula, Forgemaster's 3-to-1, 19683 Liquid Emotion calc, Masterwork Rune, 44/70 floors, 2-to-5 Jeweller's skip" },
+    { id: "sec-gold", title: "All 7 Uses of Gold & Ventor's Contraption Gambling", snippet: "Ventor's Contraption 200 to 2M Gold curve & 5-pull simulator, vendor salvage loop, 3-step loot disposal, Gambling NPCs, Conquerors troops" },
+    { id: "sec-ange", title: "Ange's Currency Exchange, Merchant's Tabs & Stash Tabs", snippet: "Act 4 Kingsmarch pier unlock, Shoreline Hideout, 0-Gold seller listing, upfront Gold fee forfeit on cancel, 4 hotkeys, Stock: 1 trap, Currency & Merchant's Tab priority" },
+    { id: "sec-specialized", title: "Endgame Specialized Systems: 2 Golden Caps & 6 Stations", snippet: "1 Crafted Mod vs 1 Desecrated Mod cap, Act 3 Forgemaster's vs Act 1 Varric's Bench, Sinistral/Dextral Omens, Level 92 1-combat-Omen cap, 13 Alloys, 13x2 Catalysts, Forgemarks & Bloodvials" },
+    { id: "sec-traps", title: "Top 10 Beginner Currency & Gold Mistakes + Volatile Details", snippet: "First Divine rule, Chaos vs Exalt, Masterwork Rune, 1-Combat-Omen trap, Ange fee forfeit, Ventor's Pull 5, Week 3 volatile ratios" },
+    { id: "sec-encyclopedia", title: "Reference Appendix: Complete Searchable Currency Encyclopedia", snippet: "Filterable 46-row Patch 1.0.1 currency table covering Core, Vaal Temple, Essences, Alloys, Catalysts, Emotions, Omens, Bones, Conquerors & Boss Keys" }
   ];
 
   function jumpToElement(elId) {

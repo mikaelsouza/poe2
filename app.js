@@ -447,12 +447,12 @@
       .map(
         (r, idx) => `
       <tr data-matrix-row="${idx}">
-        <td><span class="status-badge ${r.canHave ? "badge-yes" : "badge-no"}">${r.canHave ? "CAN" : "CANNOT"}</span></td>
+        <td><span class="status-badge ${r.canHave ? "badge-yes" : "badge-no"}">${r.canHave ? "Can" : "Cannot"}</span></td>
         <td><strong>${r.category}</strong></td>
         <td>${r.classes}</td>
         <td>${r.currency}</td>
         <td>${r.effect}</td>
-        <td class="mono">${r.stdCap}</td>
+        <td class="num">${r.stdCap}</td>
         <td>${r.maxCap}</td>
         <td>${r.salvage}</td>
       </tr>`
@@ -473,18 +473,19 @@
     renderMatrix();
   });
 
-  // --- Section 2: 6-Tier Quality Ceiling ---
+  // --- Chapter 5: 6-Tier Quality Ceiling Explorer ---
   let activeTierId = 4; // Highlight 50% Patch 1.0.1 Hard Cap by default
   let tiersRendered = false;
 
   function renderTiers() {
     const grid = document.getElementById("tiers-grid");
     const panel = document.getElementById("tier-detail-panel");
+    if (!grid || !panel) return;
 
     if (!tiersRendered) {
       grid.innerHTML = window.CEILING_TIERS.map(
         (t) => `
-        <button type="button" class="tier-card ${t.id === activeTierId ? "active" : ""}" data-tier-id="${t.id}">
+        <button type="button" class="tier-pill-btn ${t.id === activeTierId ? "active" : ""}" role="tab" aria-selected="${t.id === activeTierId ? "true" : "false"}" data-tier-id="${t.id}">
           <span class="tier-step">${t.step}</span>
           <span class="tier-cap-num" style="color:${t.color};">${t.cap}</span>
           <span class="tier-label">${t.label}</span>
@@ -493,8 +494,10 @@
       ).join("");
       tiersRendered = true;
     } else {
-      grid.querySelectorAll(".tier-card").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.getAttribute("data-tier-id")) === activeTierId);
+      grid.querySelectorAll(".tier-pill-btn").forEach((btn) => {
+        const isActive = Number(btn.getAttribute("data-tier-id")) === activeTierId;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
       });
     }
 
@@ -504,12 +507,12 @@
         <h3 class="tier-detail-title">${active.title}</h3>
         <span class="status-badge badge-patch">${active.badge}</span>
       </div>
-      <p style="margin:0;">${active.body}</p>
+      <div class="tier-detail-body">${active.body}</div>
     `;
   }
 
   document.getElementById("tiers-grid").addEventListener("click", function (e) {
-    const card = e.target.closest(".tier-card");
+    const card = e.target.closest(".tier-pill-btn");
     if (!card) return;
     activeTierId = Number(card.getAttribute("data-tier-id"));
     renderTiers();
@@ -534,11 +537,11 @@
       .map(
         (c) => `
       <tr>
-        <td class="mono">${c.num}</td>
+        <td class="num">${c.num}</td>
         <td>${window.poeTermHtml(c.key, c.std)}</td>
         <td>${window.poeTermHtml("refined-catalysts", c.ref).replace('data-tooltip="refined-catalysts"', `data-tooltip="refined-catalysts" data-icon="refined-${c.key}"`)}</td>
         <td><span class="tag-chip">${c.tag}</span></td>
-        <td class="mono">${c.source}</td>
+        <td>${c.source}</td>
         <td>${c.note}</td>
       </tr>`
       )
@@ -634,12 +637,13 @@
     renderChecklist();
   });
 
-  // --- Section 8: Common Quality Pitfalls & Quick Rules ---
+  // --- Chapter 8: Common Quality Pitfalls (Single-Column Editorial List) ---
   function renderMyths() {
-    const grid = document.getElementById("myths-grid");
-    grid.innerHTML = window.MYTHS_DATA.map(
+    const list = document.getElementById("myths-grid");
+    if (!list) return;
+    list.innerHTML = window.MYTHS_DATA.map(
       (m) => `
-      <article class="myth-card" id="myth-${m.num}">
+      <article class="pitfall-item" id="myth-${m.num}">
         <div class="myth-top">
           <span class="myth-tag">Pitfall #${m.num}</span>
           <div class="myth-quote">"${escapeHtml(m.myth)}"</div>
@@ -652,17 +656,18 @@
     ).join("");
   }
 
-  // --- Section 9: Flagged Edge Cases ---
+  // --- Chapter 8: Flagged Patch 1.0.1 Edge Cases (Single-Column Editorial List) ---
   function renderEdgeCases() {
-    const container = document.getElementById("edge-cases-grid");
-    container.innerHTML = window.EDGE_CASES_DATA.map(
+    const list = document.getElementById("edge-cases-grid");
+    if (!list) return;
+    list.innerHTML = window.EDGE_CASES_DATA.map(
       (ec) => `
-      <article class="edge-case-card" id="edge-case-${ec.num}">
+      <article class="edge-case-item" id="edge-case-${ec.num}">
         <div class="edge-case-head">
-          <h3 class="edge-case-title">${ec.num}. ${ec.title}</h3>
+          <h4 class="edge-case-title">${ec.num}. ${ec.title}</h4>
           <span class="status-badge badge-verify">Verify In-Game</span>
         </div>
-        <div style="font-size:13.5px; color:var(--text-primary);">${ec.body}</div>
+        <div style="font-size:14.5px; color:var(--text-prose); line-height:1.6;">${ec.body}</div>
       </article>`
     ).join("");
   }
@@ -722,13 +727,13 @@
     const noteEl = document.getElementById("c1-note-box");
     if (c1Mode === "armour" && qual > 30) {
       noteEl.className = "callout callout-warning";
-      noteEl.innerHTML = `<div class="callout-title">Armour Cap Reminder</div><p>Standard Armour, Shields, Bucklers, and Focuses cap at <strong>30%</strong> (via Exceptional bases or Vaal Armourer's Infuser). 40%–50% applies to 40%-max One-Hand Maces (${window.poeTermHtml("serles-grit")} / ${window.poeTermHtml("legacy-of-serles-grit")}).</p>`;
+      noteEl.innerHTML = `<div class="callout-title">Armour Cap Reminder</div><div>Standard Armour, Shields, Bucklers, and Focuses cap at <strong>30%</strong> (via Exceptional bases or Vaal Armourer's Infuser). 40%–50% applies to 40%-max One-Hand Maces (${window.poeTermHtml("serles-grit")} / ${window.poeTermHtml("legacy-of-serles-grit")}).</div>`;
     } else if (c1Mode === "weapon") {
       noteEl.className = "callout callout-note";
-      noteEl.innerHTML = `<div class="callout-title">Local Physical Only</div><p>Because PoE2 quality is a <strong>local MORE multiplier</strong> over your Base + Flat Phys + % increased Phys + Iron Runes, higher local % rolls amplify every point of quality. Pure elemental/chaos bases (${window.poeTermHtml("crackling-quarterstaff")}, ${window.poeTermHtml("cultist-bow")}) have 0 base Physical Damage.</p>`;
+      noteEl.innerHTML = `<div class="callout-title">Local Physical Only</div><div>Because PoE2 quality is a <strong>local MORE multiplier</strong> over your Base + Flat Phys + % increased Phys + Iron Runes, higher local % rolls amplify every point of quality. Pure elemental/chaos bases (${window.poeTermHtml("crackling-quarterstaff")}, ${window.poeTermHtml("cultist-bow")}) have 0 base Physical Damage.</div>`;
     } else {
       noteEl.className = "callout callout-note";
-      noteEl.innerHTML = `<div class="callout-title">Local Defences + Runic Ward</div><p>Applies identically to Armour, Evasion Rating, Energy Shield (incl. ${window.poeTermHtml("focus", "Focuses")}), and ${window.poeTermHtml("runic-ward")}. Does NOT scale Block Chance, Spirit, Life, or Resistances.</p>`;
+      noteEl.innerHTML = `<div class="callout-title">Local Defences + Runic Ward</div><div>Applies identically to Armour, Evasion Rating, Energy Shield (incl. ${window.poeTermHtml("focus", "Focuses")}), and ${window.poeTermHtml("runic-ward")}. Does NOT scale Block Chance, Spirit, Life, or Resistances.</div>`;
     }
   }
 
@@ -813,7 +818,8 @@
       const ingRaw = (floored * (100 + ingPct)) / 100;
       const ingFinal = Math.floor(ingRaw + 1e-9);
       ingResultEl.style.display = "block";
-      ingResultEl.innerHTML = `<div class="callout-title">With ${window.poeTermHtml("ingenuity")} (+${ingPct}% Ring Bonus)</div><p>Ingenuity multiplies your Catalyst-boosted ring value again: <span class="mono">floor(${floored} × ${(1 + ingPct / 100).toFixed(2)}) = <strong>+${ingFinal}</strong></span> (raw ${ingRaw.toFixed(2)}, total <strong>+${ingFinal - Math.floor(base)}</strong> above base).</p>`;
+      ingResultEl.className = "callout callout-tip";
+      ingResultEl.innerHTML = `<div class="callout-title">With ${window.poeTermHtml("ingenuity")} (+${ingPct}% Ring Bonus)</div><div>Ingenuity multiplies your Catalyst-boosted ring value again: <span class="mono">floor(${floored} × ${(1 + ingPct / 100).toFixed(2)}) = <strong>+${ingFinal}</strong></span> (raw ${ingRaw.toFixed(2)}, total <strong>+${ingFinal - Math.floor(base)}</strong> above base).</div>`;
     } else {
       ingResultEl.style.display = "none";
     }
@@ -821,7 +827,8 @@
     const capWarn = document.getElementById("c2-cap-warning");
     if (qual > 50) {
       capWarn.style.display = "block";
-      capWarn.innerHTML = `<div class="callout-title">Section 9 Verification Note (&gt;50% Alternate Quality)</div><p>Reaching <strong>${qual}%</strong> requires a ${window.poeTermHtml("breach-ring")} / ${window.poeTermHtml("refined-breach-ring")} + ${window.poeTermHtml("essence-of-the-breach")} (+20% Fractured) + ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%). Verify in-game whether Patch 1.0.1 clamps Alternate Quality at 50%.</p>`;
+      capWarn.className = "callout callout-warning";
+      capWarn.innerHTML = `<div class="callout-title">Chapter 8 Verification Note (&gt;50% Alternate Quality)</div><div>Reaching <strong>${qual}%</strong> requires a ${window.poeTermHtml("breach-ring")} / ${window.poeTermHtml("refined-breach-ring")} + ${window.poeTermHtml("essence-of-the-breach")} (+20% Fractured) + ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%). Verify in-game whether Patch 1.0.1 clamps Alternate Quality at 50%.</div>`;
     } else {
       capWarn.style.display = "none";
     }
@@ -885,18 +892,19 @@
     if (vaalGain > 0) {
       q23Box.className = "kpi-box gem";
       verdictEl.className = "callout callout-tip";
-      verdictEl.innerHTML = `<div class="callout-title">20% → 23% Vaal Orb Verdict: +${vaalGain.toFixed(1)}s GAINED</div><p>At <strong>${base.toFixed(1)}s</strong> base (${totalNonQ >= 0 ? "+" : ""}${totalNonQ}% non-Q mods), hitting 23% via ${window.poeTermHtml("vaal-orb")} crosses a 0.1s boundary (<span class="mono">${d20.truncated.toFixed(1)}s → ${d23.truncated.toFixed(1)}s</span>). Remember: ${window.poeTermHtml("glassblowers-bauble", "Baubles")} CANNOT be used on Charms!</p>`;
+      verdictEl.innerHTML = `<div class="callout-title">20% → 23% Vaal Orb Verdict: +${vaalGain.toFixed(1)}s Gained</div><div>At <strong>${base.toFixed(1)}s</strong> base (${totalNonQ >= 0 ? "+" : ""}${totalNonQ}% non-Q mods), hitting 23% via ${window.poeTermHtml("vaal-orb")} crosses a 0.1s boundary (<span class="mono">${d20.truncated.toFixed(1)}s → ${d23.truncated.toFixed(1)}s</span>). Remember: ${window.poeTermHtml("glassblowers-bauble", "Baubles")} CANNOT be used on Charms.</div>`;
     } else {
       q23Box.className = "kpi-box danger";
       verdictEl.className = "callout callout-warning";
-      verdictEl.innerHTML = `<div class="callout-title">20% → 23% Vaal Orb Verdict: 0.0s WASTED!</div><p>Because Charm duration truncates down to 0.1s, <span class="mono">${d23.raw.toFixed(2)}s</span> truncates right back to <strong>${d23.truncated.toFixed(1)}s</strong> — identical to 20% quality (<span class="mono">${d20.truncated.toFixed(1)}s</span>). Do NOT risk bricking a 20% Charm with a Vaal Orb solely for +3% quality!</p>`;
+      verdictEl.innerHTML = `<div class="callout-title">20% → 23% Vaal Orb Verdict: 0.0s Wasted</div><div>Because Charm duration rounds down to 0.1s, <span class="mono">${d23.raw.toFixed(2)}s</span> drops right back to <strong>${d23.truncated.toFixed(1)}s</strong> — identical to 20% quality (<span class="mono">${d20.truncated.toFixed(1)}s</span>). Do not risk a 20% Charm with a Vaal Orb solely for +3% quality.</div>`;
     }
 
     const bijouWarn = document.getElementById("c3-bijou-warning");
     if (bijouOn) {
       const slowDown = Number((d20.truncated - d0.truncated).toFixed(1));
       bijouWarn.style.display = "block";
-      bijouWarn.innerHTML = `<div class="callout-title">Bijouloop Re-Trigger Warning (${window.poeTermHtml("bijouborne")} + ${window.poeTermHtml("beiras-anguish")})</div><p>Charm quality (+1% <em>increased</em> duration) stacks additively against Bijouborne's ${bijouPenalty}% reduced duration. Running 20% quality makes your charm last <strong>+${slowDown.toFixed(1)}s longer</strong> (<span class="mono">${d0.truncated.toFixed(1)}s → ${d20.truncated.toFixed(1)}s</span>), which <strong>slows down</strong> self-ignite re-trigger loops — prefer <strong>0% quality</strong> for max trigger rate!</p>`;
+      bijouWarn.className = "callout callout-danger";
+      bijouWarn.innerHTML = `<div class="callout-title">Bijouborne Re-Trigger Warning (${window.poeTermHtml("bijouborne")} + ${window.poeTermHtml("beiras-anguish")})</div><div>Charm quality (+1% <em>increased</em> duration) stacks additively against Bijouborne's ${bijouPenalty}% reduced duration. Running 20% quality makes your charm last <strong>+${slowDown.toFixed(1)}s longer</strong> (<span class="mono">${d0.truncated.toFixed(1)}s → ${d20.truncated.toFixed(1)}s</span>), which slows self-ignite re-trigger loops — prefer <strong>0% quality</strong> for max trigger rate.</div>`;
     } else {
       bijouWarn.style.display = "none";
     }
@@ -943,13 +951,13 @@
     const thaumEl = document.getElementById("c4-thaum-badge");
     if (asc === "gemling") {
       thaumEl.className = "callout callout-tip";
-      thaumEl.innerHTML = `<div class="callout-title">Advanced Thaumaturgy Active (+6% Minor Nodes)</div><p>Every socketed skill gem ALSO gains its <strong>second unique quality effect</strong> scaled to <strong>${totalQ}%</strong> (hold Alt on any gem).</p>`;
+      thaumEl.innerHTML = `<div class="callout-title">Advanced Thaumaturgy Active (+6% Minor Nodes)</div><div>Every socketed skill gem ALSO gains its <strong>second unique quality effect</strong> scaled to <strong>${totalQ}%</strong> (hold Alt on any gem).</div>`;
     } else if (asc === "monk") {
       thaumEl.className = "callout callout-note";
-      thaumEl.innerHTML = `<div class="callout-title">Monk Martial Artist — Fists of Stone (+${monkVal}%)</div><p>Highest single global skill quality source (mutually exclusive with Gemling Legionnaire). Glove Armourer's Scrap quality is preserved.</p>`;
+      thaumEl.innerHTML = `<div class="callout-title">Monk Martial Artist — Fists of Stone (+${monkVal}%)</div><div>Highest single global skill quality source (mutually exclusive with Gemling Legionnaire). Glove Armourer's Scrap quality is preserved.</div>`;
     } else {
       thaumEl.className = "callout callout-note";
-      thaumEl.innerHTML = `<div class="callout-title">External Quality Stacking Rule</div><p>The 50% hard cap applies only to quality <em>on the item itself</em> — external global/support quality stacks additively past 50%.</p>`;
+      thaumEl.innerHTML = `<div class="callout-title">External Quality Stacking Rule</div><div>The 50% hard cap applies only to quality <em>on the item itself</em> — external global/support quality stacks additively past 50%.</div>`;
     }
 
     // Integer & continuous breakpoints
@@ -1020,28 +1028,32 @@
 
     if (type === "gem") {
       out.innerHTML = `
-        <div class="kpi-box danger" style="margin-bottom:14px;">
-          <div class="kpi-label">Salvage Bench Result</div>
-          <div class="kpi-value">REJECTED</div>
-          <div class="kpi-sub">Skill, Spirit, Meta, and Support Gems CANNOT be salvaged!</div>
+        <div class="stat-strip">
+          <div class="kpi-box danger">
+            <div class="text-secondary" style="font-size:12.5px; margin-bottom:3px;">Salvage Bench Result</div>
+            <div class="kpi-value">Rejected</div>
+            <div class="kpi-sub">Skill, Spirit, Meta, and Support Gems cannot be salvaged</div>
+          </div>
         </div>
-        <div class="callout callout-danger" style="margin-bottom:0;">
+        <div class="callout callout-danger">
           <div class="callout-title">Gems Cannot Be Salvaged</div>
-          <p>PoE2 has <strong>no Salvage Bench conversion for Gems</strong> — town vendors pay Gold ONLY. Obtain ${window.poeTermHtml("gemcutters-prism", "GCPs")} from world drops (ilvl 12+), bosses, strongboxes, or the Currency Exchange.</p>
+          <div>PoE2 has <strong>no Salvage Bench conversion for Gems</strong> — town vendors pay Gold ONLY. Obtain ${window.poeTermHtml("gemcutters-prism", "GCPs")} from world drops (ilvl 12+), bosses, strongboxes, or Ange's Currency Exchange.</div>
         </div>`;
       return;
     }
 
     if (type === "jewellery") {
       out.innerHTML = `
-        <div class="kpi-box primary" style="margin-bottom:14px;">
-          <div class="kpi-label">Salvage Output (Catalyzed Jewellery)</div>
-          <div class="kpi-value">Portion of Catalysts</div>
-          <div class="kpi-sub">Returns a portion of the Breach Catalysts used on this ${qual}% ring/amulet</div>
+        <div class="stat-strip">
+          <div class="kpi-box primary">
+            <div class="text-secondary" style="font-size:12.5px; margin-bottom:3px;">Salvage Output (Catalyzed Jewellery)</div>
+            <div class="kpi-value">Portion of Catalysts</div>
+            <div class="kpi-sub">Returns a portion of the Breach Catalysts used on this ${qual}% ring/amulet</div>
+          </div>
         </div>
-        <div class="callout callout-note" style="margin-bottom:0;">
-          <div class="callout-title">Exact Divisor Unpublished (Section 9)</div>
-          <p>Salvaging Alternate Quality jewellery returns <em>"a portion of the Catalysts used"</em> without a published fixed 5% divisor. <strong>Unique Warning:</strong> Never salvage unwanted Uniques if you want Chance Shards — Disenchant them at Una/Zarka/Servi instead!</p>
+        <div class="callout callout-note">
+          <div class="callout-title">Exact Divisor Unpublished (Chapter 8)</div>
+          <div>Salvaging Alternate Quality jewellery returns <em>"a portion of the Catalysts used"</em> without a published fixed 5% divisor. <strong>Unique Warning:</strong> Never salvage unwanted Uniques if you want Chance Shards — Disenchant them at Una/Zarka/Servi instead.</div>
         </div>`;
       return;
     }
@@ -1069,19 +1081,19 @@
     }
 
     out.innerHTML = `
-      <div class="result-kpi-grid">
+      <div class="stat-strip">
         <div class="kpi-box primary">
-          <div class="kpi-label">Guaranteed Yield</div>
+          <div class="text-secondary" style="font-size:12.5px; margin-bottom:3px;">Guaranteed Yield</div>
           <div class="kpi-value">${guaranteed}×</div>
           <div class="kpi-sub">${window.poeTermHtml(cur.key, cur.name)}</div>
         </div>
         <div class="kpi-box gem">
-          <div class="kpi-label">Remainder +1 Chance</div>
+          <div class="text-secondary" style="font-size:12.5px; margin-bottom:3px;">Remainder +1 Chance</div>
           <div class="kpi-value">${remChance}%</div>
           <div class="kpi-sub">${rem > 0 ? `From ${rem}% remainder (avg ${avg})` : `Exact multiple of 5% (avg ${avg})`}</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Artificer's Shards</div>
+          <div class="text-secondary" style="font-size:12.5px; margin-bottom:3px;">Artificer's Shards</div>
           <div class="kpi-value">${shards}</div>
           <div class="kpi-sub">${hasSockets ? `${(shards / 10).toFixed(1)} Artificer's Orb` : "N/A on Flasks/Charms"}</div>
         </div>
@@ -1089,9 +1101,9 @@
       <div class="formula-box">
         Guaranteed = floor(${qual} / 5) = <span class="f-gold">${guaranteed}</span> &nbsp;|&nbsp; Remainder = (${qual} mod 5) × 20% = <span class="f-hi">${remChance}%</span> chance for +1
       </div>
-      <div class="callout callout-warning" style="margin-bottom:0;">
+      <div class="callout callout-warning">
         <div class="callout-title">Salvage Bench Reminder</div>
-        <p>${extraNote}</p>
+        <div>${extraNote}</div>
       </div>
     `;
   }
@@ -1194,7 +1206,8 @@
   }
 
   document.getElementById("open-codex-btn").addEventListener("click", () => openCodex(null));
-  document.getElementById("hero-open-codex").addEventListener("click", () => openCodex(null));
+  const heroCodexBtn = document.getElementById("hero-open-codex");
+  if (heroCodexBtn) heroCodexBtn.addEventListener("click", () => openCodex(null));
   document.getElementById("codex-close-btn").addEventListener("click", closeCodex);
   codexModal.addEventListener("click", function (e) {
     if (e.target === codexModal) closeCodex();
@@ -1225,16 +1238,15 @@
   let searchActiveIndex = -1;
 
   const GUIDE_SECTIONS_INDEX = [
-    { id: "sec-matrix", title: "01. Master Matrix: What Can & Cannot Have Quality", snippet: "Weapons, Armour, Focuses, Quivers, Belts, Catalysts, Jewels, Flasks, Charms, Gems, Waystones, Strongboxes" },
-    { id: "sec-tiers", title: "02. The Six Quality Ceiling Tiers", snippet: "20% standard, 23% Vaal, 30% Exceptional/Infusers, 50% item hard cap, 70%/75%* Breach, 54-62%+ external skill Q" },
-    { id: "sec-calculators", title: "Interactive Calculators Hub (5 Tools)", snippet: "Weapon/Armour Local More, Catalyst Breakpoint, Charm 0.1s Truncation, Skill Gem Stacker, Salvage Bench Yield" },
-    { id: "sec-equipment", title: "03. Equipment & Gear Quality", snippet: "Blacksmith's Whetstone, Serle's Grit 50%, Armourer's Scrap, Focuses, Runic Ward, Arcanist's Etcher, Sceptre Spirit rule, Quivers" },
-    { id: "sec-jewellery", title: "04. Jewellery, Jewels & Breach Catalysts", snippet: "13 Catalyst families, Refined Catalysts, Necrotic, Genesis Tree, +3 to +4 Skill Amulets, Breach Ring, Ingenuity, Omen of Catalysing Exaltation" },
-    { id: "sec-flasks", title: "05. Flasks & Charms", snippet: "Glassblower's Bauble 1% more recovery, all 7 Unique Flasks, all 12 Unique Charms, no Baubles on Charms, 0.1s truncation, Bijouborne" },
-    { id: "sec-gems", title: "06. Gems & Skills Quality", snippet: "GCP +5%, Vaal 23%, Crystallised Corruption, Gemling Advanced Thaumaturgy, Fists of Stone, Paragon, of Kurgal, Loreweave, Fox Idol, Dialla's Desire" },
-    { id: "sec-crafting", title: "07. Crafting, Vaal Infusers, Farming & Salvage", snippet: "4 Vaal Infusers, Golden Crafting Order Checklist, Verisium Anvil Runeforging wipe, Sanctification, Atlas Exceptional, Salvage Bench 5% rule" },
-    { id: "sec-myths", title: "08. Common Quality Pitfalls & Quick Rules", snippet: "12 essential Patch 1.0.1 quality pitfalls, crafting traps, and quick rules" },
-    { id: "sec-edge-cases", title: "09. Explicitly Flagged Edge Cases", snippet: "Per-click increments, 50% vs 70%/75% Breach Ring, Unique Jewels, Catalyst salvage ratio, Loreweave 7%, Darkness Enthroned, Cradle of Blood" }
+    { id: "sec-foundations", title: "1. How Quality Works: Local More vs. Increased", snippet: "Local more multiplier, physical bow math, elemental weapon trap, 5 things to quality vs 5 traps to skip" },
+    { id: "sec-equipment", title: "2. Equipment & Gear Quality", snippet: "Blacksmith's Whetstone, Druid Talismans, Serle's Grit 50%, Armourer's Scrap, Focuses, Runic Ward, Arcanist's Etcher, Sceptre Spirit rule, Quivers" },
+    { id: "sec-flasks-gems", title: "3. Flasks, Charms & Skill Gems", snippet: "Glassblower's Bauble 1% more recovery, 7 Unique Flasks, 12 Unique Charms, no Baubles on Charms, 0.1s rounding, Bijouborne, 4 GCPs, Level 21/23%, Crystallised Corruption, 54-62%+ external quality" },
+    { id: "sec-jewellery", title: "4. Jewellery, Jewels & Breach Catalysts", snippet: "13 Catalyst families, Refined Catalysts, Necrotic, Genesis Tree, +3 to +4 Skill Amulets, Breach Ring, Ingenuity, Kalandra's Touch, Omen of Catalysing Exaltation" },
+    { id: "sec-tiers", title: "5. Pushing Past 20%: Six Quality Ceiling Tiers & Vaal Infusers", snippet: "20% standard, 23% Vaal, 30% Exceptional/Infusers, 50% item hard cap, 70%/75%* Breach, 54-62%+ external skill Q, Atziri's Temple" },
+    { id: "sec-crafting", title: "6. Golden Crafting Order, Salvage Bench & Farming Loop", snippet: "Runeforge first, Golden Crafting Order Checklist, Verisium Anvil wipe, Sanctification lock, Atlas Exceptional, Salvage Bench 5% rule, Disenchant Uniques" },
+    { id: "sec-calculators", title: "7. Interactive Quality Calculators Hub (5 Tools)", snippet: "Weapon/Armour Local More, Catalyst Breakpoint, Charm 0.1s Truncation, Skill Gem Stacker, Salvage Bench Yield" },
+    { id: "sec-pitfalls", title: "8. Common Quality Pitfalls & Flagged Patch 1.0.1 Edge Cases", snippet: "12 Patch 1.0.1 quality pitfalls, crafting traps, and 5 explicitly flagged edge cases to verify in-game" },
+    { id: "sec-matrix", title: "9. Reference Appendix: Complete Master Quality Matrix", snippet: "Filterable 17-row master table: Weapons, Armour, Focuses, Quivers, Belts, Catalysts, Jewels, Flasks, Charms, Gems, Waystones, Strongboxes" }
   ];
 
   function jumpToElement(elId) {

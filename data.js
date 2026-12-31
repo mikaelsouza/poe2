@@ -387,7 +387,7 @@ window.POE2_TOOLTIPS = {
       "Pairs with Ingenuity belt and Kalandra's Touch to multiply your ring stats even further."
     ],
     warnings: [
-      "Test on a cheap ring whether Patch 1.0.1 caps Breach Ring Catalyst quality at 50% (see Section 9)."
+      "Test on a cheap ring whether Patch 1.0.1 caps Breach Ring Catalyst quality at 50% (see Chapter 8)."
     ],
     note: "40% native Catalyst cap right out of the box."
   },
@@ -402,7 +402,7 @@ window.POE2_TOOLTIPS = {
       "Has a 5% chance to birth on the Genesis Tree (Refined Grip passive + Signet Wombgift) when making a Breach Ring."
     ],
     warnings: [
-      "Check in-game whether 65%–75%* Catalyst stacking is capped at 50% in Patch 1.0.1 (Section 9)."
+      "Check in-game whether 65%–75%* Catalyst stacking is capped at 50% in Patch 1.0.1 (Chapter 8)."
     ]
   },
   "omen-of-catalysing-exaltation": {
@@ -617,7 +617,7 @@ window.POE2_TOOLTIPS = {
       "Sceptre: 50% Presence area (Bonded: 30% Minion area)."
     ],
     warnings: [
-      "PoE2DB lists the +5% skill quality only for Body Armour. Belt use with Darkness Enthroned is unconfirmed (Section 9)."
+      "PoE2DB lists the +5% skill quality only for Body Armour. Belt use with Darkness Enthroned is unconfirmed (Chapter 8)."
     ]
   },
   "darkness-enthroned": {
@@ -630,7 +630,7 @@ window.POE2_TOOLTIPS = {
       "(50–100)% increased effect of Socketed Augment Items."
     ],
     warnings: [
-      "Section 9 Edge Case: PoE2DB restricts Fox Idol's +5% Skill Quality to Body Armour. Test in-game before buying Fox Idol for a belt."
+      "Chapter 8 Edge Case: PoE2DB restricts Fox Idol's +5% Skill Quality to Body Armour. Test in-game before buying Fox Idol for a belt."
     ]
   },
   "bijouborne": {
@@ -747,14 +747,14 @@ window.POE2_TOOLTIPS = {
     name: "Cradle of Blood",
     subtitle: "Anemic Flask — Unique Flask (Check In-Game)",
     category: "unique",
-    patch: "Section 9 Flagged",
+    patch: "Chapter 8 Flagged",
     props: ["Requires Level 60", "Base Mana Recovery: 0"],
     explicits: [
       "Has NO Mana healing; 1s cooldown; gains charges from Life spent on skills.",
       "Spends all charges to grant Bloodwell for 8–12s."
     ],
     warnings: [
-      "Section 9 Edge Case: With 0 base Mana healed, Baubles likely do nothing. Hover a Bauble in-game to check."
+      "Chapter 8 Edge Case: With 0 base Mana healed, Baubles likely do nothing. Hover a Bauble in-game to check."
     ]
   },
 
@@ -1096,7 +1096,7 @@ window.poeTermHtml = function (key, labelOverride) {
   const entry = window.POE2_TOOLTIPS[key];
   if (!entry) return labelOverride || key;
   const text = labelOverride || entry.name;
-  return `<span class="poe-term cat-${entry.category}" data-tooltip="${key}" tabindex="0" role="button">${text}</span>`;
+  return `<span class="poe-term" data-tooltip="${key}" tabindex="0" role="button">${text}</span>`;
 };
 
 /* ==========================================================================
@@ -1322,7 +1322,7 @@ window.CEILING_TIERS = [
     cap: "20%",
     label: "Standard Orb Cap",
     barPct: 28,
-    color: "#aa9e82",
+    color: "#56b4e9",
     title: "20% — Standard Quality Orb Cap",
     badge: "Campaign & Early Maps",
     body: `Standard orbs stop at <strong>20%</strong> on normal gear: ${window.poeTermHtml("blacksmiths-whetstone")}, ${window.poeTermHtml("armourers-scrap")}, ${window.poeTermHtml("arcanists-etcher")}, ${window.poeTermHtml("glassblowers-bauble")}, ${window.poeTermHtml("gemcutters-prism")} (+5%/click), Catalysts, and ${window.poeTermHtml("refined-catalysts")}. Natural Charm drops also cap at 20%.`
@@ -1333,7 +1333,7 @@ window.CEILING_TIERS = [
     cap: "23%",
     label: "Vaal Orb Cap",
     barPct: 36,
-    color: "#e03232",
+    color: "#e8684a",
     title: "23% — Vaal Orb Corrupt Cap",
     badge: "Corrupted",
     body: `${window.poeTermHtml("vaal-orb", "Vaal Orbs")} can nudge quality by <strong>±10% (clamped 0%–23%)</strong> on Skill Gems, Caster Weapons, Flasks, and Charms. On martial weapons and armour, Vaal Orbs add +1 Rune Socket instead of changing quality.`
@@ -1344,7 +1344,7 @@ window.CEILING_TIERS = [
     cap: "30%",
     label: "Over-Quality Gear",
     barPct: 48,
-    color: "#f5e27a",
+    color: "#f0a830",
     title: "30% — Over-Quality Gear & Unique Jewellery",
     badge: "Level 75+ Maps",
     body: `${window.poeTermHtml("exceptional-items")} drop in Level 75+ maps with <strong>21%–30%</strong> built in. The four Vaal Infusers (${window.poeTermHtml("vaal-blacksmiths-infuser")}, ${window.poeTermHtml("vaal-armourers-infuser")}, ${window.poeTermHtml("vaal-arcanists-infuser")}, ${window.poeTermHtml("vaal-catalysing-infuser")}) also push maxed gear up to <strong>+10% higher</strong> (20% → 30%). Failure never breaks stats (~9–15% chance for clean 30%).`
@@ -1355,7 +1355,7 @@ window.CEILING_TIERS = [
     cap: "50%",
     label: "Item Quality Hard Cap",
     barPct: 68,
-    color: "#c8a45c",
+    color: "#dbb160",
     title: "50% — Hard Cap on One Item",
     badge: "Item Hard Cap",
     body: `PoE2 sets a <strong>50% hard cap</strong> on quality stored on one item. That lets 40%-max 1H Maces (${window.poeTermHtml("serles-grit")} / ${window.poeTermHtml("legacy-of-serles-grit")}) reach <strong>50%</strong> with ${window.poeTermHtml("vaal-blacksmiths-infuser")}. Rare Rings and Amulets also hit <strong>50%</strong> via ${window.poeTermHtml("essence-of-the-breach")} (+20%) plus ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%).`
@@ -1366,10 +1366,10 @@ window.CEILING_TIERS = [
     cap: "70%/75%*",
     label: "Breach Ring Catalyst*",
     barPct: 86,
-    color: "#c99eff",
+    color: "#c58be0",
     title: "70% / 75%* — Breach Ring Catalyst Quality",
     badge: "Check in 1.0.1*",
-    body: `Top crafts stack ${window.poeTermHtml("breach-ring")} (40%) or ${window.poeTermHtml("refined-breach-ring")} (45%) with ${window.poeTermHtml("essence-of-the-breach")} (+20%) and ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%) for <strong>70% or 75%*</strong>. <strong>Section 9 check:</strong> test on a cheap ring whether Patch 1.0.1 clamps Catalyst quality at 50%.`
+    body: `Top crafts stack ${window.poeTermHtml("breach-ring")} (40%) or ${window.poeTermHtml("refined-breach-ring")} (45%) with ${window.poeTermHtml("essence-of-the-breach")} (+20%) and ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%) for <strong>70% or 75%*</strong>. <strong>Chapter 8 check:</strong> test on a cheap ring whether Patch 1.0.1 clamps Catalyst quality at 50%.`
   },
   {
     id: 6,
@@ -1377,7 +1377,7 @@ window.CEILING_TIERS = [
     cap: "54–62%+",
     label: "Total Skill Quality",
     barPct: 100,
-    color: "#1ba29b",
+    color: "#22b58b",
     title: "54%–62%+ — Uncapped Skill Quality From Gear",
     badge: "Uncapped",
     body: `The 50% cap covers only quality <em>on one item</em>. Global skill quality from your build stacks past 50% on top of a 23% gem! Combine ${window.poeTermHtml("gemling-legionnaire", "Gemling (+6%)")} or ${window.poeTermHtml("way-of-the-stonefist", "Fists of Stone (+10–12%)")} with ${window.poeTermHtml("paragon", "Paragon (+5%)")}, ${window.poeTermHtml("of-kurgal", "of Kurgal (+3–5%)")}, ${window.poeTermHtml("loreweave", "Loreweave (+2–5%)")}, ${window.poeTermHtml("fox-idol", "Fox Idol (+5%)")}, and ${window.poeTermHtml("diallas-desire", "Dialla's Desire (+5%)")}.`
@@ -1413,7 +1413,7 @@ window.UNIQUE_FLASKS_DATA = [
   { key: "laviangas-spirits", base: "Gargantuan Mana Flask (Lvl 49)", value: "High", effects: "Cannot be clicked by hand; heals Mana non-stop; (70–80)% less Mana healed.", interaction: "Multiplies steady passive Mana heal, helping fight its heavy 70–80% penalty." },
   { key: "melting-maelstrom", base: "Ultimate Mana Flask (Lvl 60)", value: "High", effects: "Stays on at Full Mana; (200–250)% longer; deals 100% of Mana spent as Chaos every 3s; self-hit on end.", interaction: "Multiplies Mana healed. Does <em>not</em> directly scale the Chaos hit." },
   { key: "blood-of-the-warrior", base: "Gargantuan Life Flask (Lvl 40)", value: "Low", effects: "90% less Life healed; stays on at Full Life; (15–30)% Life Recoup; Rage on hit; (25–50)% longer.", interaction: "Boosts only its tiny (90% less) Life heal. Never scales Recoup, Rage, or Duration." },
-  { key: "cradle-of-blood", base: "Anemic Flask (Lvl 60)", value: "Verify", effects: "<strong>No Mana healing</strong>; 1s cooldown; gains charges from Life spent; grants Bloodwell (8–12s).", interaction: "<strong>0 base Mana healed</strong> — quality likely does nothing (check in-game, Section 9)." }
+  { key: "cradle-of-blood", base: "Anemic Flask (Lvl 60)", value: "Verify", effects: "<strong>No Mana healing</strong>; 1s cooldown; gains charges from Life spent; grants Bloodwell (8–12s).", interaction: "<strong>0 base Mana healed</strong> — quality likely does nothing (check in-game, Chapter 8)." }
 ];
 
 window.UNIQUE_CHARMS_DATA = [
