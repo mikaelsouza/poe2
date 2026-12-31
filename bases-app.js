@@ -873,13 +873,21 @@
     renderAnatomyInspector();
   }
 
+  const ANATOMY_SHORT_LABELS = {
+    weapon: "1. 2H Sword (Martial)",
+    wand: "2. Caster Wand (+3)",
+    boots: "3. Endgame Boots (35% MS)",
+    ring: "4. Breach Ring (40% Q)"
+  };
+
   function initAnatomyExplorer() {
     const tabsEl = document.getElementById("anatomy-preset-tabs");
     const keys = Object.keys(window.ANATOMY_PRESETS);
     tabsEl.innerHTML = keys
       .map((k) => {
         const active = k === currentAnatomyPreset;
-        return `<button type="button" class="calc-tab-btn ${active ? "active" : ""}" role="tab" aria-selected="${active ? "true" : "false"}" data-anatomy-preset="${k}">${escapeHtml(window.ANATOMY_PRESETS[k].tabLabel)}</button>`;
+        const label = ANATOMY_SHORT_LABELS[k] || window.ANATOMY_PRESETS[k].tabLabel;
+        return `<button type="button" class="calc-tab-btn ${active ? "active" : ""}" role="tab" aria-selected="${active ? "true" : "false"}" data-anatomy-preset="${k}">${escapeHtml(label)}</button>`;
       })
       .join("");
 
@@ -1033,7 +1041,7 @@
     list.innerHTML = matched
       .map(
         (s) => `
-      <article class="slot-entry" id="${s.id}" style="padding:18px 0; border-top:1px solid var(--border-hairline, rgba(255,255,255,0.09));">
+      <article class="slot-entry" id="${s.id}">
         <div style="margin-bottom:10px;">
           <h4 style="margin:0 0 2px; font-size:1.02rem; color:var(--text-heading, #f2f1ed);">${s.title}</h4>
           <div style="font-size:13px; color:var(--text-secondary, #b0b3be);">${s.subtitle}</div>

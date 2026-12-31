@@ -196,6 +196,11 @@ strong {
   font-weight: 600;
 }
 
+.data-table td[style*="color"] strong,
+.ilvl-list [style*="color"] > strong {
+  color: inherit;
+}
+
 em {
   color: var(--text-prose);
 }
@@ -1313,6 +1318,51 @@ details.deep-dive,
   flex-shrink: 0;
 }
 
+.data-table .status-badge {
+  white-space: normal;
+  align-items: flex-start;
+  line-height: 1.35;
+}
+
+.data-table .status-badge::before {
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+/* Compact density for wide 6–8 column reference tables so 0px overflows at desktop 1440px */
+#matrix-table,
+.tool-panel .data-table {
+  font-size: 13px;
+}
+
+#matrix-table thead th,
+#matrix-table tbody td,
+.tool-panel .data-table thead th,
+.tool-panel .data-table tbody td {
+  padding: 8px 8px;
+}
+
+#matrix-table {
+  table-layout: auto;
+  font-size: 12.5px;
+}
+
+#matrix-table thead th,
+#matrix-table tbody td {
+  padding: 7px 6px;
+  overflow-wrap: break-word;
+}
+
+#matrix-table th.num,
+#matrix-table td.num {
+  white-space: normal;
+}
+
+#matrix-table .poe-icon-word,
+.tool-panel .data-table .poe-icon-word {
+  white-space: normal;
+}
+
 .badge-yes::before,
 .badge-high::before { background: var(--viz-teal); }
 
@@ -1349,8 +1399,8 @@ details.deep-dive,
 .tier-pill-2 { border-left: 2px solid var(--viz-teal); }
 .tier-pill-3 { border-left: 2px solid var(--accent-primary); color: var(--accent-primary); }
 .tier-pill-4 { border-left: 2px solid var(--viz-sky); }
-.tier-pill-5 { border-left: 2px solid var(--viz-purple); }
-.tier-pill-6 { border-left: 2px solid var(--viz-amber); color: var(--viz-amber); }
+.tier-pill-5 { border-left: 2px solid var(--viz-vermilion); }
+.tier-pill-6 { border-left: 2px solid var(--viz-purple); color: var(--viz-purple); }
 
 .tag-chip {
   display: inline-block;
@@ -1504,10 +1554,16 @@ h4 .poe-term {
   gap: 8px;
 }
 
+.tool-kv-list > div {
+  align-items: baseline;
+}
+
 .tool-kv-list dt {
   margin: 0;
   font-weight: 500;
   color: var(--text-secondary);
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .tool-kv-list dd {
@@ -1596,6 +1652,11 @@ h4 .poe-term {
 .calc-select:focus {
   outline: none;
   border-color: var(--accent-primary);
+}
+
+input[type="search"].calc-input,
+input[type="text"].calc-input {
+  font-family: var(--font-body);
 }
 
 .calc-select option {
@@ -1727,7 +1788,7 @@ h4 .poe-term {
 .calc-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 8px;
+  gap: 4px 6px;
   margin-bottom: 20px;
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -1736,14 +1797,14 @@ h4 .poe-term {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px 10px;
+  padding: 7px 9px 9px;
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.14s ease, border-color 0.14s ease;
@@ -1796,8 +1857,8 @@ h4 .poe-term {
 .calc-stats-strip,
 .stat-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 14px 20px;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 12px 14px;
   padding-bottom: 14px;
   margin-bottom: 14px;
   border-bottom: 1px solid var(--border-hairline);
@@ -1834,7 +1895,7 @@ h4 .poe-term {
 .kpi-value,
 .calc-stat-val {
   font-family: var(--font-mono);
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text-heading);
@@ -1906,8 +1967,8 @@ h4 .poe-term {
 .breakpoint-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 14px;
   padding: 9px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   font-size: 13.5px;
@@ -1917,13 +1978,19 @@ h4 .poe-term {
   border-bottom: none;
 }
 
+.breakpoint-item > div:first-child {
+  min-width: 0;
+  flex: 1 1 56%;
+}
+
 .breakpoint-val {
   font-family: var(--font-mono);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--viz-teal);
   text-align: right;
-  flex-shrink: 0;
+  flex: 0 1 44%;
+  max-width: 44%;
 }
 
 .breakpoint-next {
@@ -2833,7 +2900,7 @@ h4 .poe-term {
 /* 6-Tier Economic Value Pyramid */
 .pyramid-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   gap: 24px;
   align-items: start;
   margin: 1.5rem 0 1.9rem;
@@ -2854,8 +2921,8 @@ h4 .poe-term {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 13px;
+  gap: 8px;
+  padding: 9px 11px;
   border-radius: 6px;
   background: var(--bg-recessed);
   border: 1px solid var(--border-hairline);
@@ -2875,12 +2942,13 @@ h4 .poe-term {
 .pyramid-tier-btn.active {
   background: var(--accent-soft);
   border-color: var(--accent-primary);
+  border-left-color: var(--tier-accent, var(--accent-primary));
 }
 
 .pyramid-tier-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -2919,7 +2987,7 @@ h4 .poe-term {
 .pyramid-detail-card {
   background: transparent;
   border: none;
-  border-left: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--border-hairline);
   border-radius: 0;
   padding: 2px 0 2px 22px;
   box-shadow: none;
@@ -2963,21 +3031,21 @@ h4 .poe-term {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 10px;
-  max-height: 260px;
-  overflow-y: auto;
-  padding-right: 4px;
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
 }
 
 .advisor-currency-btn {
   display: inline-flex;
   align-items: center;
-  padding: 6px 10px;
+  padding: 5px 9px;
   border-radius: 6px;
   background: var(--bg-recessed);
   border: 1px solid var(--border-control);
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 12.8px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
   transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
@@ -3187,7 +3255,7 @@ h4 .poe-term {
 
 .ventor-bar-row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 56px minmax(0, 1fr) 118px;
   align-items: center;
   gap: 10px;
   margin-bottom: 7px;
@@ -3196,8 +3264,13 @@ h4 .poe-term {
   font-variant-numeric: tabular-nums;
 }
 
+.ventor-bar-row > span:first-child {
+  white-space: nowrap;
+}
+
 .ventor-bar-row > span:last-child {
   white-space: nowrap;
+  text-align: right;
 }
 
 /* ==========================================================================
@@ -4051,6 +4124,30 @@ details.deep-dive > :not(summary):not(.deep-dive-body):last-child {
   }
 }
 
+@media (max-width: 900px) {
+  .calc-tabs {
+    border-bottom: none;
+    gap: 6px;
+  }
+
+  .calc-tab-btn {
+    border: 1px solid var(--border-hairline);
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 0;
+    background: var(--bg-recessed);
+  }
+
+  .calc-tab-btn:hover {
+    border-color: var(--border-control);
+  }
+
+  .calc-tab-btn.active {
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
+  }
+}
+
 @media (max-width: 820px) {
   .calc-grid,
   .triage-layout,
@@ -4071,6 +4168,10 @@ details.deep-dive > :not(summary):not(.deep-dive-body):last-child {
     padding-left: 0;
     border-top: 1px solid var(--border-hairline);
     padding-top: 18px;
+  }
+
+  .pyramid-detail-card {
+    border-top-width: 2px;
   }
 
   .pyramid-tier-btn {
@@ -4177,9 +4278,13 @@ details.deep-dive > :not(summary):not(.deep-dive-body):last-child {
   }
 
   .ventor-bar-row {
-    grid-template-columns: 50px minmax(0, 1fr) auto;
+    grid-template-columns: 54px minmax(0, 1fr) 104px;
     gap: 8px;
     font-size: 11.5px;
+  }
+
+  .tool-kv-list dt {
+    white-space: normal;
   }
 
   .guide-pager {

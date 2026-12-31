@@ -1211,8 +1211,8 @@ const ct = window.currTermHtml;
 window.VALUE_PYRAMID_TIERS = [
   {
     tier: 6,
-    width: "52%",
-    accent: "#f5e27a",
+    width: "70%",
+    accent: "#c58be0",
     name: "Mythic Jackpots",
     shortLabel: "STOP & PRICE-CHECK!",
     anchor: "Hinekora's Lock (~540–630+ Div) · Mirror (~3,000–3,400+ Div)",
@@ -1228,8 +1228,8 @@ window.VALUE_PYRAMID_TIERS = [
   },
   {
     tier: 5,
-    width: "64%",
-    accent: "#c99eff",
+    width: "76%",
+    accent: "#e8684a",
     name: "High-End Anchors & Chase Craft",
     shortLabel: "DIVINE ORB ('$100 Bill')",
     anchor: "~0.5 to ~5+ Divines (1 Div ≈ ~300–420 Ex · Fracturing ~3.5–5+ Div)",
@@ -1257,8 +1257,8 @@ window.VALUE_PYRAMID_TIERS = [
   },
   {
     tier: 4,
-    width: "75%",
-    accent: "#8888ff",
+    width: "82%",
+    accent: "#56b4e9",
     name: "Mid-Endgame Currencies",
     shortLabel: "Chaos · Annul · Alloys · Mid Omens",
     anchor: "~15 to ~150+ Exalts (~14–25 Chaos ≈ 1 Div · ~3–5 Annuls ≈ 1 Div)",
@@ -1283,8 +1283,8 @@ window.VALUE_PYRAMID_TIERS = [
   },
   {
     tier: 3,
-    width: "84%",
-    accent: "#e6c982",
+    width: "88%",
+    accent: "#f0a830",
     name: "Everyday Trade Backbone",
     shortLabel: "EXALTED ORB ('$1 Bill')",
     anchor: "1 Exalted Orb = Baseline Small-Trade Unit",
@@ -1299,8 +1299,8 @@ window.VALUE_PYRAMID_TIERS = [
   },
   {
     tier: 2,
-    width: "92%",
-    accent: "#4cc38a",
+    width: "94%",
+    accent: "#22b58b",
     name: "Early Workhorses",
     shortLabel: "Alchemy · Vaal · GCP (+5%) · Greater Essences",
     anchor: "~1 to ~15 Exalts (varies by orb & league week)",
@@ -1323,7 +1323,7 @@ window.VALUE_PYRAMID_TIERS = [
   {
     tier: 1,
     width: "100%",
-    accent: "#94a3b8",
+    accent: "#8f939e",
     name: "Pennies & Shards",
     shortLabel: "Scrolls · 4 Live Shards · Transmute · Lesser Jeweller's",
     anchor: "Fractions of 1 Exalt (<0.1–1 Ex; traded in bulk stacks)",

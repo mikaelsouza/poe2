@@ -424,6 +424,7 @@
     const selected = tiers.find((t) => t.tier === activePyramidTier) || tiers[0];
     if (!selected) return;
 
+    detailEl.style.borderLeftColor = selected.accent;
     detailEl.style.borderTopColor = selected.accent;
     detailEl.innerHTML = `
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
