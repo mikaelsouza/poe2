@@ -24,7 +24,105 @@
     return String(html).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   }
 
-  function buildTooltipInnerHtml(entry, isPinned, showPinHint) {
+  function getItemIconSrc(key) {
+    return (window.POE2_ITEM_ICONS && key && window.POE2_ITEM_ICONS[key]) || "";
+  }
+
+  function inlineIconHtml(key) {
+    const src = getItemIconSrc(key);
+    if (!src) return "";
+    return `<img class="poe-inline-icon" src="${escapeHtml(src)}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">`;
+  }
+
+  function decorateItemIcons(root) {
+    if (!root || !window.POE2_ITEM_ICONS) return;
+    const list = [];
+    if (root.nodeType === 1 && root.matches(".poe-term[data-tooltip]")) {
+      list.push(root);
+    }
+    if (root.querySelectorAll) {
+      const found = root.querySelectorAll(".poe-term[data-tooltip]");
+      for (let i = 0; i < found.length; i++) list.push(found[i]);
+    }
+    for (let i = 0; i < list.length; i++) {
+      const el = list[i];
+      if (el.classList.contains("no-inline-icon")) continue;
+      if (el.querySelector(".poe-inline-icon")) continue;
+      const iconKey = el.getAttribute("data-icon") || el.getAttribute("data-tooltip");
+      const iconSrc = getItemIconSrc(iconKey);
+      if (!iconSrc) continue;
+      const img = document.createElement("img");
+      img.className = "poe-inline-icon";
+      img.src = iconSrc;
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.onerror = function () {
+        const wrap = this.parentNode;
+        if (wrap && wrap.classList && wrap.classList.contains("poe-icon-word")) {
+          this.remove();
+          while (wrap.firstChild) wrap.parentNode.insertBefore(wrap.firstChild, wrap);
+          wrap.remove();
+        } else {
+          this.remove();
+        }
+      };
+      const first = el.firstChild;
+      if (first && first.nodeType === 3) {
+        const match = first.nodeValue.match(/^(\s*\S+)([\s\S]*)$/);
+        if (match) {
+          const wrap = document.createElement("span");
+          wrap.className = "poe-icon-word";
+          wrap.appendChild(img);
+          wrap.appendChild(document.createTextNode(match[1]));
+          first.nodeValue = match[2];
+          el.insertBefore(wrap, first);
+          if (!first.nodeValue) first.remove();
+          continue;
+        }
+      }
+      el.insertBefore(img, first);
+    }
+  }
+
+  function initItemIconObserver() {
+    if (!window.POE2_ITEM_ICONS || typeof MutationObserver === "undefined") return;
+    const pending = new Set();
+    let scheduled = false;
+
+    function flush() {
+      scheduled = false;
+      pending.forEach((node) => {
+        if (node.isConnected) decorateItemIcons(node);
+      });
+      pending.clear();
+    }
+
+    const obs = new MutationObserver((mutations) => {
+      for (let i = 0; i < mutations.length; i++) {
+        const m = mutations[i];
+        if (!m.addedNodes || !m.addedNodes.length) continue;
+        if (m.target && m.target.closest && (m.target.closest("#poe-tooltip") || m.target.closest("#codex-modal"))) {
+          continue;
+        }
+        for (let j = 0; j < m.addedNodes.length; j++) {
+          const n = m.addedNodes[j];
+          if (n.nodeType !== 1) continue;
+          if (n.classList && (n.classList.contains("poe-inline-icon") || n.classList.contains("poe-icon-word"))) continue;
+          pending.add(n);
+        }
+      }
+      if (pending.size && !scheduled) {
+        scheduled = true;
+        Promise.resolve().then(flush);
+      }
+    });
+
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function buildTooltipInnerHtml(entry, isPinned, showPinHint, iconKey) {
     const sections = [];
 
     if (entry.props && entry.props.length) {
@@ -97,12 +195,18 @@
         : "Click term to pin tooltip"
       : "Patch 1.0.1 Verified";
 
+    const iconSrc = getItemIconSrc(iconKey);
+    const iconHtml = iconSrc
+      ? `<div class="tt-icon-wrap"><div class="tt-icon-slot"><img class="tt-icon-img" src="${escapeHtml(iconSrc)}" alt="" loading="lazy" decoding="async" onerror="this.closest('.tt-icon-wrap')?.remove()"></div></div>`
+      : "";
+
     return `
       <div class="tt-header">
         <div class="tt-name">${escapeHtml(entry.name)}</div>
         <div class="tt-subtitle">${escapeHtml(entry.subtitle || "")}</div>
         ${showPinHint ? `<button type="button" class="tt-close-btn" aria-label="Close pinned tooltip">&times;</button>` : ""}
       </div>
+      ${iconHtml}
       <div class="tt-body">
         ${sections.join('<div class="tt-divider"></div>')}
       </div>
@@ -163,7 +267,8 @@
     isPinned = Boolean(pin);
 
     tooltipEl.setAttribute("data-cat", entry.category || "currency");
-    tooltipEl.innerHTML = buildTooltipInnerHtml(entry, isPinned, true);
+    const iconKey = (triggerEl && triggerEl.getAttribute("data-icon")) || key;
+    tooltipEl.innerHTML = buildTooltipInnerHtml(entry, isPinned, true, iconKey);
     tooltipEl.classList.add("visible");
     tooltipEl.classList.toggle("pinned", isPinned);
     tooltipEl.setAttribute("aria-hidden", "false");
@@ -1137,7 +1242,7 @@
       .map((k) => {
         const entry = TOOLTIPS[k];
         const focused = codexFocusKey === k ? "codex-focus" : "";
-        return `<div class="poe-tooltip codex-card ${focused}" data-cat="${entry.category}" id="codex-item-${k}">${buildTooltipInnerHtml(entry, false, false)}</div>`;
+        return `<div class="poe-tooltip codex-card ${focused}" data-cat="${entry.category}" id="codex-item-${k}">${buildTooltipInnerHtml(entry, false, false, k)}</div>`;
       })
       .join("");
 
@@ -1247,6 +1352,7 @@
         title: e.name,
         snippet: e.subtitle || (e.explicits && e.explicits[0]) || "",
         badge: "Tooltip",
+        iconKey: key,
         action: () => openCodex(key)
       }));
     if (ttMatches.length) groups.push({ label: "PoE2 Item & Mechanic Tooltips", items: ttMatches });
@@ -1341,7 +1447,7 @@
         html += `
           <button type="button" class="search-result-item" data-search-idx="${idx}" role="option">
             <span class="search-result-main">
-              <span class="search-result-title">${escapeHtml(item.title)}</span>
+              <span class="search-result-title">${item.iconKey ? inlineIconHtml(item.iconKey) : ""}${escapeHtml(item.title)}</span>
               <span class="search-result-snippet">${escapeHtml(item.snippet)}</span>
             </span>
             <span class="search-result-badge">${escapeHtml(item.badge)}</span>
@@ -1486,4 +1592,7 @@
   renderSlotCards();
   renderOmensTable();
   renderChecklist();
+
+  decorateItemIcons(document.body);
+  initItemIconObserver();
 })();

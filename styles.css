@@ -1957,6 +1957,75 @@ a:hover {
 .poe-term.cat-warning { color: var(--poe-warning); }
 .poe-term.cat-mechanic { color: var(--gold-bright); }
 
+/* Crisp Inline PoE2 Item Icons (.poe-inline-icon) */
+.poe-icon-word {
+  white-space: nowrap;
+}
+
+.poe-inline-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  min-width: 15px;
+  min-height: 15px;
+  max-width: 20px;
+  max-height: 20px;
+  vertical-align: -0.2em;
+  margin-right: 4px;
+  object-fit: contain;
+  pointer-events: none;
+  flex-shrink: 0;
+  user-select: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.72));
+}
+
+.data-table .poe-inline-icon {
+  width: 1.18em;
+  height: 1.18em;
+  min-width: 15px;
+  min-height: 15px;
+  max-width: 18px;
+  max-height: 18px;
+  margin-right: 3px;
+  vertical-align: -0.22em;
+}
+
+h1 .poe-inline-icon,
+h2 .poe-inline-icon,
+h3 .poe-inline-icon,
+h4 .poe-inline-icon {
+  width: 1.12em;
+  height: 1.12em;
+  max-width: 22px;
+  max-height: 22px;
+  vertical-align: -0.18em;
+}
+
+.tag-chip .poe-inline-icon,
+.kpi-sub .poe-inline-icon,
+.status-badge .poe-inline-icon,
+.mini-ref-chip .poe-inline-icon {
+  width: 1.2em;
+  height: 1.2em;
+  min-width: 14px;
+  min-height: 14px;
+  max-width: 17px;
+  max-height: 17px;
+  vertical-align: -0.22em;
+  margin-right: 3px;
+}
+
+.search-result-title .poe-inline-icon {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  max-width: 17px;
+  max-height: 17px;
+  vertical-align: -0.22em;
+  margin-right: 5px;
+}
+
 /* ==========================================================================
    Authentic In-Game PoE2 Item Tooltip Frame
    ========================================================================== */
@@ -2091,6 +2160,93 @@ a:hover {
 .tt-close-btn:hover {
   background: rgba(224, 50, 50, 0.45);
   border-color: #ff7575;
+}
+
+/* Authentic PoE2 Inventory-Slot Item Artwork Frame (Tooltips & Codex) */
+.tt-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px 4px;
+  background: linear-gradient(180deg, rgba(6, 7, 11, 0.72) 0%, rgba(9, 10, 14, 0) 100%);
+}
+
+.tt-icon-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  max-width: 112px;
+  height: 58px;
+  padding: 5px;
+  border-radius: 4px;
+  background: radial-gradient(circle at 50% 45%, rgba(200, 164, 92, 0.16) 0%, #0a0c11 74%);
+  border: 1px solid rgba(200, 164, 92, 0.34);
+  box-shadow:
+    inset 0 0 14px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.tt-icon-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 96px;
+  max-height: 48px;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+}
+
+.poe-tooltip[data-cat="currency"] .tt-icon-slot {
+  border-color: rgba(170, 158, 130, 0.45);
+  background: radial-gradient(circle at 50% 45%, rgba(170, 158, 130, 0.2) 0%, #0a0c11 74%);
+}
+.poe-tooltip[data-cat="unique"] .tt-icon-slot {
+  border-color: rgba(212, 122, 56, 0.58);
+  background: radial-gradient(circle at 50% 45%, rgba(175, 96, 37, 0.28) 0%, #0a0c11 74%);
+  box-shadow: inset 0 0 16px rgba(175, 96, 37, 0.22), 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.poe-tooltip[data-cat="gem"] .tt-icon-slot {
+  border-color: rgba(44, 199, 191, 0.52);
+  background: radial-gradient(circle at 50% 45%, rgba(27, 162, 155, 0.26) 0%, #0a0c11 74%);
+  box-shadow: inset 0 0 16px rgba(27, 162, 155, 0.2), 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.poe-tooltip[data-cat="corrupted"] .tt-icon-slot {
+  border-color: rgba(224, 50, 50, 0.55);
+  background: radial-gradient(circle at 50% 45%, rgba(224, 50, 50, 0.26) 0%, #0a0c11 74%);
+  box-shadow: inset 0 0 16px rgba(224, 50, 50, 0.2), 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.poe-tooltip[data-cat="magic"] .tt-icon-slot {
+  border-color: rgba(136, 136, 255, 0.5);
+  background: radial-gradient(circle at 50% 45%, rgba(136, 136, 255, 0.24) 0%, #0a0c11 74%);
+}
+.poe-tooltip[data-cat="rare"] .tt-icon-slot {
+  border-color: rgba(245, 226, 122, 0.48);
+  background: radial-gradient(circle at 50% 45%, rgba(245, 226, 122, 0.2) 0%, #0a0c11 74%);
+}
+.poe-tooltip[data-cat="sanctified"] .tt-icon-slot {
+  border-color: rgba(201, 158, 255, 0.52);
+  background: radial-gradient(circle at 50% 45%, rgba(201, 158, 255, 0.24) 0%, #0a0c11 74%);
+}
+.poe-tooltip[data-cat="fractured"] .tt-icon-slot {
+  border-color: rgba(185, 166, 114, 0.5);
+  background: radial-gradient(circle at 50% 45%, rgba(162, 145, 98, 0.24) 0%, #0a0c11 74%);
+}
+.poe-tooltip[data-cat="warning"] .tt-icon-slot {
+  border-color: rgba(240, 136, 62, 0.52);
+  background: radial-gradient(circle at 50% 45%, rgba(240, 136, 62, 0.24) 0%, #0a0c11 74%);
+}
+.poe-tooltip[data-cat="mechanic"] .tt-icon-slot {
+  border-color: rgba(200, 164, 92, 0.48);
+  background: radial-gradient(circle at 50% 45%, rgba(200, 164, 92, 0.22) 0%, #0a0c11 74%);
+}
+
+.tt-icon-wrap + .tt-body {
+  padding-top: 6px;
 }
 
 .tt-body {
@@ -3242,6 +3398,8 @@ a:hover {
 }
 
 .advisor-currency-btn {
+  display: inline-flex;
+  align-items: center;
   padding: 6px 10px;
   border-radius: 6px;
   background: var(--bg-elevated);
@@ -3252,6 +3410,17 @@ a:hover {
   font-weight: 500;
   cursor: pointer;
   transition: all 0.14s ease;
+}
+
+.advisor-currency-btn .poe-inline-icon {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  vertical-align: middle;
+  margin-right: 5px;
 }
 
 .advisor-currency-btn:hover {
