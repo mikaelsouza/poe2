@@ -250,13 +250,14 @@ a:hover {
 .page-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: 5px;
+  border: 1px solid transparent;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11.6px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
   color: var(--text-secondary);
   text-decoration: none !important;
   white-space: nowrap;
@@ -277,8 +278,8 @@ a:hover {
 
 .sidebar-page-nav {
   display: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
   margin-bottom: 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-subtle);
@@ -290,12 +291,13 @@ a:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 7px 8px;
+  padding: 7px 5px;
   border-radius: 6px;
   font-family: var(--font-display);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
   color: var(--text-secondary);
   background: var(--bg-elevated);
   border: 1px solid var(--border-slate);
@@ -318,8 +320,8 @@ a:hover {
 
 .mobile-page-nav {
   display: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 
 /* Global Search Bar */
@@ -3083,6 +3085,486 @@ a:hover {
   padding: 12px 14px;
 }
 
+/* ==========================================================================
+   Companion Page: Currency & Gold Guide Interactive Widgets
+   ========================================================================== */
+
+/* 6-Tier Economic Value Pyramid */
+.pyramid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: start;
+  margin: 18px 0 22px;
+}
+
+.pyramid-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pyramid-tier-btn {
+  width: var(--tier-w, 100%);
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--tier-accent, var(--gold));
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.pyramid-tier-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--tier-accent, var(--gold-bright));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.pyramid-tier-btn.active {
+  background: linear-gradient(90deg, rgba(200, 164, 92, 0.18) 0%, rgba(26, 31, 44, 0.96) 100%);
+  border-color: var(--tier-accent, var(--gold-bright));
+  box-shadow: 0 0 0 1px var(--tier-accent, var(--gold-bright)), 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.pyramid-tier-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pyramid-tier-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(11, 13, 18, 0.72);
+  border: 1px solid var(--tier-accent, var(--gold));
+  color: var(--tier-accent, var(--gold-bright));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pyramid-tier-title {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f3eee4;
+  line-height: 1.25;
+}
+
+.pyramid-tier-sub {
+  font-size: 11.8px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.pyramid-tier-right {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tier-accent, var(--gold-bright));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pyramid-detail-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--gold-bright);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  min-width: 0;
+}
+
+.pyramid-currency-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 14px;
+}
+
+.pyramid-currency-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-slate);
+  font-size: 12.2px;
+}
+
+/* USE / SAVE / SELL Currency Advisor */
+.advisor-shell {
+  background: linear-gradient(180deg, #141924 0%, #10141c 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.advisor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.advisor-picker-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  min-width: 0;
+}
+
+.advisor-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  max-height: 255px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.advisor-currency-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-slate);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12.3px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.advisor-currency-btn:hover {
+  border-color: var(--gold-dim);
+  color: var(--text-primary);
+}
+
+.advisor-currency-btn.active {
+  background: rgba(200, 164, 92, 0.22);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.advisor-stage-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.advisor-stage-btn {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-slate);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.advisor-stage-btn:hover {
+  border-color: var(--gold-dim);
+  color: var(--text-primary);
+}
+
+.advisor-stage-btn.active {
+  background: rgba(200, 164, 92, 0.2);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.verdict-card.verdict-hold-sell {
+  border-color: var(--poe-corrupted-bright);
+  background: linear-gradient(180deg, rgba(224, 50, 50, 0.12) 0%, var(--bg-panel) 100%);
+}
+.verdict-card.verdict-hold-sell .verdict-headline {
+  color: #ff8080;
+}
+
+/* Conversion & Disassembly Flow Visuals */
+.conv-flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.conv-node {
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.conv-node.highlight {
+  border-color: var(--gold);
+  background: rgba(200, 164, 92, 0.12);
+  color: var(--gold-bright);
+}
+
+.conv-arrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.emotion-ladder-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.emotion-step-pill {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-slate);
+  color: var(--text-secondary);
+}
+
+.emotion-step-pill.in-range {
+  background: rgba(200, 164, 92, 0.16);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* Jeweller's Direct Socket Stepper */
+.socket-visual-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+
+.gem-socket-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--border-slate);
+  background: var(--bg-input);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.18s ease;
+}
+
+.gem-socket-circle.existing {
+  border-color: var(--poe-gem-bright);
+  background: rgba(27, 162, 155, 0.2);
+  color: #4ce3db;
+  box-shadow: 0 0 10px rgba(27, 162, 155, 0.25);
+}
+
+.gem-socket-circle.added {
+  border-color: var(--gold-bright);
+  background: rgba(200, 164, 92, 0.24);
+  color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(200, 164, 92, 0.35);
+}
+
+/* Ventor's Contraption Gold Simulator */
+.ventor-shell {
+  background: linear-gradient(180deg, rgba(175, 96, 37, 0.12) 0%, var(--bg-panel) 100%);
+  border: 1px solid rgba(212, 122, 56, 0.45);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin: 18px 0;
+}
+
+.ventor-pulls-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+
+.ventor-pull-btn {
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-slate);
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--font-body);
+  transition: all 0.15s ease;
+}
+
+.ventor-pull-btn:hover {
+  border-color: var(--poe-unique-bright);
+  color: var(--text-primary);
+}
+
+.ventor-pull-btn.active {
+  background: rgba(175, 96, 37, 0.22);
+  border-color: var(--poe-unique-bright);
+  color: #f39a53;
+  box-shadow: 0 0 14px rgba(175, 96, 37, 0.25);
+}
+
+.ventor-pull-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.ventor-pull-cost {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  display: block;
+  margin-top: 3px;
+}
+
+.ventor-bar-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 122px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.ventor-bar-row > span:last-child {
+  white-space: nowrap;
+}
+
+/* Gold Uses 8-Card Grid */
+.gold-uses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.gold-use-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gold-use-card.myth-bust {
+  border-top-color: var(--poe-gem-bright);
+  background: linear-gradient(180deg, rgba(27, 162, 155, 0.08) 0%, var(--bg-elevated) 100%);
+}
+
+.gold-use-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gold-use-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(200, 164, 92, 0.16);
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.gold-use-title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  color: #f4e6c3;
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Currency Encyclopedia Cards / Badges */
+.tier-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tier-pill-1 { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+.tier-pill-2 { background: rgba(76, 195, 138, 0.15); color: #6ee0a8; border: 1px solid rgba(76, 195, 138, 0.38); }
+.tier-pill-3 { background: rgba(200, 164, 92, 0.22); color: var(--gold-bright); border: 1px solid var(--gold); }
+.tier-pill-4 { background: rgba(136, 136, 255, 0.18); color: #b5b5ff; border: 1px solid rgba(136, 136, 255, 0.42); }
+.tier-pill-5 { background: rgba(201, 158, 255, 0.18); color: #dfc3ff; border: 1px solid rgba(201, 158, 255, 0.46); }
+.tier-pill-6 { background: rgba(245, 226, 122, 0.24); color: #fbf0a8; border: 1px solid #f5e27a; }
+.tier-pill-retired { background: rgba(224, 50, 50, 0.16); color: #ff7a7a; border: 1px solid rgba(224, 50, 50, 0.45); }
+
+.mini-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mini-ref-chip {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-slate);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12.2px;
+}
+
+.mini-ref-chip strong {
+  color: var(--gold-bright);
+  display: block;
+  margin-bottom: 2px;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 12px;
@@ -3102,6 +3584,16 @@ a:hover {
 /* ==========================================================================
    Responsive Design
    ========================================================================== */
+@media (max-width: 1240px) {
+  .patch-pill {
+    display: none;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+}
+
 @media (max-width: 1060px) {
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
@@ -3154,7 +3646,21 @@ a:hover {
   .ilvl-top-bar,
   .ilvl-split-grid,
   .direction-flip-box,
-  .strictness-track {
+  .strictness-track,
+  .pyramid-layout,
+  .advisor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pyramid-tier-btn {
+    width: 100% !important;
+  }
+
+  .ventor-pulls-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .advisor-stage-row {
     grid-template-columns: minmax(0, 1fr);
   }
 

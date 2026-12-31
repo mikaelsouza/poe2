@@ -18,6 +18,14 @@ A zero-build, static interactive web companion for **Path of Exile 2 (Patch 1.0.
    - **12-Slot Drop Cheat Sheet**, Beginner-to-Endgame Crafting Ladder, Active vs. Removed Omens filter, Top 10 Beginner Traps, and Loot Filter setup.
    - **85 interactive PoE2 tooltips** + searchable Tooltip Codex.
 
+3. **Complete Guide to Currency & Gold (`currency.html`)**
+   - **Interactive 6-Tier Economic Value Pyramid (`Tier 1 → Tier 6`)** highlighting `Exalted Orb` (`$1 Bill`), `Divine Orb` (`$100 Bill`), `Hinekora's Lock`, and `Mirror of Kalandra`.
+   - **Interactive "Should I USE, SAVE, or SELL This Currency?" Advisor** across Campaign, Early Maps, and Endgame T15+ progression + the 5-Second Spend Checklist.
+   - **3-Tab Conversion & Disassembly Hub:** 4 Live Shards (`10 → 1`) + Salvage Yield Calculator, Forgemaster's Bench (`3-to-1`) + 10-Step Liquid Emotion Calculator (`19,683` Ire → Isolation) & `Masterwork Rune` Money-Saver, and Greater/Perfect Min-Mod-Level Matrix (`44/70` vs `35/50`) + Jeweller's Direct `2 → 5` Socket Stepper.
+   - **Searchable & Filterable Complete Currency Encyclopedia** covering Core Orbs, all 6 Atziri's Temple Vaal currencies, Essences (`Horror` 60%, `Breach`, `Bloodbound`, `Sanguar`), 13 Alloys, 13×2 Catalysts, Liquid/Potent/Ancient Emotions, Active & 8 Removed Omens, Abyssal Bones, Runes/Verisium, Conquerors Forgemarks/Bloodvials, Boss Keys, and 7 Retired `0.5.0` currencies.
+   - **Gold vs. Currency Comparison**, **Interactive `Ventor's Contraption` Escalating Gold Simulator** (`200 → ~2M Gold`), all 8 Patch `1.0.1` Gold Uses (busting PoE1 Kingsmarch wages/shipping myths), Ange's Currency Exchange walkthrough, and PoE1 Non-Existent Currencies table.
+   - **108 interactive PoE2 tooltips** + searchable Tooltip Codex.
+
 ## Deployment (Cloudflare Workers Static Assets)
 
 Live site: **https://poe2.webmikas.com**

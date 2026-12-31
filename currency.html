@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Path of Exile 2 — Complete Currency &amp; Gold Guide (Patch 1.0.1)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='%23131720' stroke='%23c8a45c' stroke-width='4'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%23e6c982'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Table of Contents" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a href="#top" class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">C</div>
+        <div class="brand-text">
+          <span class="brand-title">PoE2 Currency &amp; Gold</span>
+          <span class="brand-sub">Conquerors of Wraeclast · 1.0.1</span>
+        </div>
+      </a>
+
+      <nav class="page-nav" aria-label="Guide Pages">
+        <a href="index.html" class="page-nav-link">Quality</a>
+        <a href="crafting-bases.html" class="page-nav-link">Item &amp; Bases</a>
+        <a href="currency.html" class="page-nav-link active" aria-current="page">Currency &amp; Gold</a>
+      </nav>
+
+      <div class="search-wrapper" id="search-wrapper">
+        <div class="search-input-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="global-search" placeholder="Search orbs, gold, Ange, omens, alloys, shards, tooltips..." autocomplete="off" aria-label="Search PoE2 Currency and Gold Guide">
+          <span class="search-kbd" id="search-kbd">/</span>
+          <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="search-results-dropdown" id="search-results" role="listbox" aria-label="Search Results"></div>
+      </div>
+
+      <div class="header-actions">
+        <span class="patch-pill" title="Verified against Path of Exile 2 Patch 1.0.1 (Dec 23, 2026)">
+          <span class="patch-dot"></span>
+          Patch 1.0.1
+        </span>
+        <button type="button" class="codex-btn" id="open-codex-btn" title="Browse all PoE2 Currency, Omen &amp; Gold Tooltips">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="codex-label">Tooltip Codex</span>
+          <span class="codex-count" id="codex-count">108</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- ==================== MAIN SHELL ==================== -->
+  <div class="app-shell" id="top">
+    <!-- Left Sidebar TOC -->
+    <aside class="sidebar-toc" id="sidebar-toc" aria-label="Table of Contents">
+      <div class="toc-header">
+        <h2 class="toc-title">Compendium Index</h2>
+        <button type="button" class="toc-close-btn" id="toc-close-btn" aria-label="Close Table of Contents">&times;</button>
+      </div>
+      <nav class="sidebar-page-nav" aria-label="Switch Companion Guide">
+        <a href="index.html" class="sidebar-page-link">Quality</a>
+        <a href="crafting-bases.html" class="sidebar-page-link">Item &amp; Bases</a>
+        <a href="currency.html" class="sidebar-page-link active" aria-current="page">Currency &amp; Gold</a>
+      </nav>
+      <nav>
+        <ul class="toc-list" id="toc-list">
+          <li><a href="#sec-pyramid" class="toc-link active"><span class="toc-num">01</span>Barter Economy &amp; 6-Tier Pyramid</a></li>
+          <li><a href="#sec-advisor" class="toc-link"><span class="toc-num">02</span>USE / SAVE / SELL Advisor</a></li>
+          <li><a href="#sec-conversion" class="toc-link"><span class="toc-num">03</span>Conversion &amp; Disassembly Hub</a></li>
+          <li><a href="#sec-encyclopedia" class="toc-link"><span class="toc-num">04</span>Complete Currency Encyclopedia</a></li>
+          <li><a href="#sec-specialized" class="toc-link"><span class="toc-num">05</span>9 Specialized Families Deep Dive</a></li>
+          <li><a href="#sec-gold" class="toc-link"><span class="toc-num">06</span>Gold vs. Currency &amp; 8 Gold Sinks</a></li>
+          <li><a href="#sec-ange" class="toc-link"><span class="toc-num">07</span>Ange's Exchange &amp; Stash Tabs</a></li>
+          <li><a href="#sec-traps" class="toc-link"><span class="toc-num">08</span>PoE1 Myths &amp; Top 10 Traps</a></li>
+          <li><a href="#sec-edge-cases" class="toc-link"><span class="toc-num">09</span>Flagged 1.0.1 Edge Cases</a></li>
+        </ul>
+      </nav>
+      <div class="toc-footer-tip">
+        <strong>Interactive Tooltips:</strong> Hover or focus any dotted term to inspect its authentic PoE2 card. <strong>Click or tap</strong> to pin it open; press <span class="inline-code">Esc</span> to close.
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="main-content">
+      <nav class="mobile-page-nav" aria-label="Guide Pages">
+        <a href="index.html" class="mobile-page-link">Quality</a>
+        <a href="crafting-bases.html" class="mobile-page-link">Item &amp; Bases</a>
+        <a href="currency.html" class="mobile-page-link active" aria-current="page">Currency &amp; Gold</a>
+      </nav>
+
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-eyebrow">
+          <span>Verified Patch Baseline: Path of Exile 2 Patch 1.0.1</span>
+          <span>·</span>
+          <span>December 23, 2026 · Beginner-to-Endgame Edition</span>
+        </div>
+        <h1 class="hero-title">The Complete Guide to Currency &amp; Gold in Path of Exile 2</h1>
+        <p class="hero-lead">
+          Why crafting orbs <em>are</em> money, what every orb is worth, when to spend vs. liquidate on <span class="poe-term cat-mechanic" data-tooltip="ange-currency-exchange" tabindex="0" role="button">Ange's Currency Exchange</span>, every legal shard &amp; 3-to-1 conversion, all 9 specialized currency families, and every single use of account-bound <span class="poe-term cat-mechanic" data-tooltip="gold-currency" tabindex="0" role="button">Gold</span> — verified 100% against <strong>poe2db.tw</strong>, <strong>poe2wiki.net</strong>, <strong>poe2scout.com</strong>, and official <strong>0.1.0 → 1.0.1</strong> patch notes.
+        </p>
+
+        <div class="hero-stats-grid">
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">1 Exalt = $1</div>
+            <div class="hero-stat-label">PoE2's everyday trade backbone (Chaos is surgical &amp; far rarer!)</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">1 Div = $100</div>
+            <div class="hero-stat-label">High-end macro trade anchor (~300–420 Ex Week 3 1.0.1 — volatile!)</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">ONLY 4 Shards</div>
+            <div class="hero-stat-label">Transmute, Regal, Chance &amp; Artificer's (NO Mirror/Chaos/Exalt Shards!)</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-val">0-Gold Selling</div>
+            <div class="hero-stat-label">Gold is account-bound fuel; Merchant's Tab sellers pay 0 Gold!</div>
+          </div>
+        </div>
+
+        <div class="hero-quick-links">
+          <a href="#sec-pyramid" class="hero-btn">6-Tier Value Pyramid</a>
+          <a href="#sec-advisor" class="hero-btn secondary">USE / SAVE / SELL Advisor</a>
+          <a href="#sec-conversion" class="hero-btn secondary">3-Tab Conversion Hub</a>
+          <a href="#sec-gold" class="hero-btn secondary">Ventor's Gold Simulator</a>
+          <button type="button" class="hero-btn secondary" id="hero-open-codex">Browse Tooltip Codex</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 1: BARTER ECONOMY & 6-TIER VALUE PYRAMID ==================== -->
+      <section class="guide-section" id="sec-pyramid">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">01</span><span>Barter Economy &amp; The 6-Tier Economic Value Pyramid</span></h2>
+          <span class="section-subtitle">Click Any Tier to Inspect Anchors &amp; Beginner Rules</span>
+        </div>
+
+        <p>
+          Unlike traditional RPGs where players buy gear with Gold, <em>Path of Exile 2</em> splits wealth into <strong>two distinct systems</strong>:
+          (1) <strong>Tradeable Currency Orbs</strong> — crafting orbs <em>themselves</em> are money, kept inflation-resistant because players constantly burn them on gear, sockets, and maps; and
+          (2) <span class="poe-term cat-mechanic" data-tooltip="gold-currency" tabindex="0" role="button">Gold</span> — strictly account-bound town &amp; market fuel that cannot be traded between players, preventing bots from dominating markets without playing.
+        </p>
+
+        <div class="callout callout-tip">
+          <div class="callout-title">PoE1 Veterans Read This First — Why Exalted Orbs Flipped With Chaos Orbs!</div>
+          <p>
+            In <em>Path of Exile 2</em>, the <span class="poe-term cat-rare" data-tooltip="exalted-orb" tabindex="0" role="button">Exalted Orb</span> (NOT the Chaos Orb!) is the everyday <strong>"$1 Bill"</strong> because Exalts drop commonly from Act 1 onward and are burned constantly on 3–6 mod Rares. Meanwhile, PoE2 redesigned the <span class="poe-term cat-currency" data-tooltip="chaos-orb" tabindex="0" role="button">Chaos Orb</span> into a surgical <em>"remove 1 random mod + add 1 random mod"</em> orb — making it far rarer and worth multiple Exalts! The <span class="poe-term cat-unique" data-tooltip="divine-orb" tabindex="0" role="button">Divine Orb</span> remains PoE2's <strong>"$100 Bill"</strong> for big-ticket endgame trades.
+          </p>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-title">Dynamic Market Volatility Disclaimer (Week 3 Conquerors 1.0.1 Snapshots)</div>
+          <p>
+            Exact exchange ratios shift hourly across a league! Always memorize the <strong>6 structural tiers</strong> below instead of static prices, and run a 2-second live price check via <span class="inline-code">Ctrl + Click</span> on <span class="poe-term cat-mechanic" data-tooltip="ange-currency-exchange" tabindex="0" role="button">Ange</span> or <span class="inline-code">poe2scout.com</span> before spending Tier 4–6 drops.
+          </p>
+        </div>
+
+        <div class="pyramid-layout">
+          <div class="pyramid-stack" id="pyramid-stack" role="tablist" aria-label="6-Tier Economic Value Pyramid"></div>
+          <div class="pyramid-detail-card" id="pyramid-detail-panel" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: USE / SAVE / SELL ADVISOR ==================== -->
+      <section class="guide-section" id="sec-advisor">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">02</span><span>"Should I USE, SAVE, or SELL This Currency?" Advisor</span></h2>
+          <span class="section-subtitle">Interactive Progression Decision Tool + 5-Second Checklist</span>
+        </div>
+
+        <p>
+          Pick any major currency drop below and select your current progression stage for an instant color-coded Patch 1.0.1 verdict — stopping beginners from burning multi-Divine jackpots on leveling gear while encouraging you to spend pocket-change orbs freely!
+        </p>
+
+        <div class="advisor-shell">
+          <div class="advisor-layout">
+            <div class="advisor-picker-card">
+              <div class="form-group">
+                <div class="form-label-row">
+                  <span><strong>Step 1:</strong> Search or Pick a Currency Drop</span>
+                  <span class="form-label-val" id="advisor-count-label">17 Presets</span>
+                </div>
+                <input type="search" class="calc-input" id="advisor-search" placeholder="Filter (e.g. Divine, Exalt, Chaos, Jeweller, Masterwork, Lock)..." aria-label="Search advisor currencies">
+                <div class="advisor-chip-grid" id="advisor-currency-grid"></div>
+              </div>
+
+              <div class="form-group" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+                <div class="form-label-row">
+                  <span><strong>Step 2:</strong> Choose Your Progression Stage</span>
+                </div>
+                <div class="advisor-stage-row" id="advisor-stage-group">
+                  <button type="button" class="advisor-stage-btn active" data-advisor-stage="campaign">Campaign<br><span style="font-size:10.5px; font-weight:400; opacity:0.85;">Acts 1–6</span></button>
+                  <button type="button" class="advisor-stage-btn" data-advisor-stage="early-maps">Early Maps<br><span style="font-size:10.5px; font-weight:400; opacity:0.85;">Tier 1–10</span></button>
+                  <button type="button" class="advisor-stage-btn" data-advisor-stage="endgame">Endgame<br><span style="font-size:10.5px; font-weight:400; opacity:0.85;">Tier 15+</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="verdict-card" id="advisor-verdict-card" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">The 5-Second "Should I Click This Orb?" Mental Checklist</h3>
+        <div class="guardrails-grid">
+          <div class="guardrail-card">
+            <div class="guardrail-num">Gate 1 · Market Test</div>
+            <h4 class="guardrail-title">Cheaper on <span class="mono">'/'</span> Market?</h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Can you buy an equal or better finished item on <span class="poe-term cat-mechanic" data-tooltip="the-market-async" tabindex="0" role="button">'/' The Market</span> for less than the orb's value? If YES, buy it instead!</p>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-num">Gate 2 · Base &amp; Lock Test</div>
+            <h4 class="guardrail-title">Unlocked &amp; <span class="mono">ilvl 75–82+</span>?</h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Hold <span class="inline-code">Alt</span> — confirm no Corrupted/Mirrored/Sanctified tag and strong endgame <span class="mono">ilvl</span> (or Exceptional base) before investing Tier 4–5 orbs.</p>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-num">Gate 3 · Synergy Test</div>
+            <h4 class="guardrail-title">2-Mod Magic / 3-Mod Rare?</h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Only upgrade Magic items with 2 matching mods (always Augment before Essence!) and only slam Rares with 3+ synergistic mods + an open slot.</p>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-num">Gate 4 · Golden Order</div>
+            <h4 class="guardrail-title">Runeforge → Quality → Affix → Lock</h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">Always <span class="poe-term cat-currency" data-tooltip="verisium-runeforging" tabindex="0" role="button">Runeforge FIRST</span> (wipes quality!), max Quality/Vaal Infuse, finish Affixes/Catalysts, then Sockets/Instill, then Sanctify/Vaal last.</p>
+          </div>
+          <div class="guardrail-card">
+            <div class="guardrail-num">Gate 5 · Brick Tolerance</div>
+            <h4 class="guardrail-title">Survive Worst-Case RNG?</h4>
+            <p style="font-size:12.8px; color:var(--text-secondary); margin:0;">If a Chaos, Annul, Fracture, Vaal, or Architect's Orb bricks or destroys this item right now, can your build still clear maps? If NO, stop!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: 3-TAB CONVERSION & DISASSEMBLY HUB ==================== -->
+      <section class="guide-section calc-hub" id="sec-conversion">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">03</span><span>Interactive Conversion &amp; Disassembly Hub</span></h2>
+          <span class="section-subtitle">3 Live Patch 1.0.1 Simulators &amp; Exact Rules</span>
+        </div>
+
+        <p>
+          There are <strong>exactly three legal conversion systems</strong> in Patch 1.0.1: (1) <strong>Shards &amp; Salvage/Disenchant</strong>, (2) <strong>Forgemaster's Bench 3-to-1 &amp; Direct Stacks</strong>, and (3) <span class="poe-term cat-mechanic" data-tooltip="ange-currency-exchange" tabindex="0" role="button">Ange's Currency Exchange</span> for universal swaps. Explore all three tabs below!
+        </p>
+
+        <div class="calc-tabs" id="conv-tabs" role="tablist">
+          <button type="button" class="calc-tab-btn active" role="tab" aria-selected="true" data-conv-tab="shards">1. Shards (10 → 1) &amp; Salvage Map</button>
+          <button type="button" class="calc-tab-btn" role="tab" aria-selected="false" data-conv-tab="forgemaster">2. Forgemaster's 3-to-1 &amp; Emotion Calc</button>
+          <button type="button" class="calc-tab-btn" role="tab" aria-selected="false" data-conv-tab="floors-sockets">3. Min-Mod Floors (44/70) &amp; 2→5 Sockets</button>
+        </div>
+
+        <!-- TAB 1: SHARDS & SALVAGE -->
+        <div class="calc-pane active" id="conv-pane-shards">
+          <div class="callout callout-danger" style="margin-top:0;">
+            <div class="callout-title">CRITICAL FACT — ONLY 4 Shards Exist in Live PoE2 1.0.1!</div>
+            <p>
+              <strong>DOES NOT EXIST in PoE2 1.0.1:</strong> <span style="text-decoration:line-through;">Mirror Shard</span>, <span style="text-decoration:line-through;">Exalted Shard</span>, <span style="text-decoration:line-through;">Chaos Shard</span>, <span style="text-decoration:line-through;">Alchemy Shard</span>, <span style="text-decoration:line-through;">Annulment Shard</span> (unobtainable <em>"Not in game"</em> leftovers on <span class="mono">poe2db.tw</span>), and <span style="text-decoration:line-through;">Divine / Binding / Engineer's / Horizon / Ancient / Harbinger's Shards</span>! Every live shard stacks to <strong>10</strong> and auto-combines into <strong>1 full Orb</strong>.
+            </p>
+          </div>
+
+          <div class="table-scroll" style="margin-bottom:18px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Live Shard (ONLY 4 Exist!)</th>
+                  <th>Combine</th>
+                  <th>Resulting Full Orb</th>
+                  <th>How to Farm (Disenchant / Salvage)</th>
+                </tr>
+              </thead>
+              <tbody id="shards-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-controls-card">
+              <h4 style="margin-bottom:8px;">Direct Full-Orb <span class="poe-term cat-mechanic" data-tooltip="salvage-bench" tabindex="0" role="button">Salvage Bench</span> Simulator</h4>
+              <p style="font-size:12.8px; color:var(--text-secondary); margin-bottom:12px;">
+                Quality gear skips shards and returns full orbs via <span class="inline-code">floor(Q / 5) + (Q mod 5) / 5</span> chance for <span class="inline-code">+1</span>!
+              </p>
+              <div class="form-group">
+                <div class="form-label-row">
+                  <span>Item Quality %</span>
+                  <span class="form-label-val" id="salvage-q-val">12%</span>
+                </div>
+                <input type="range" class="calc-slider" id="salvage-q-slider" min="0" max="30" value="12">
+              </div>
+              <div class="form-group">
+                <div class="form-label-row">
+                  <span>Augment Sockets on Item</span>
+                  <span class="form-label-val" id="salvage-s-val">2 Sockets</span>
+                </div>
+                <input type="range" class="calc-slider" id="salvage-s-slider" min="0" max="3" value="2">
+              </div>
+              <div class="form-group">
+                <label class="form-label-row" for="salvage-type-select"><span>Item Class</span></label>
+                <select class="calc-select" id="salvage-type-select">
+                  <option value="martial">Martial Weapon (incl. 2H Talisman / Trap)</option>
+                  <option value="armour">Armour, Shield, Buckler, Targe, or Focus</option>
+                  <option value="caster">Wand, Staff, or Sceptre</option>
+                  <option value="flask">Quality Flask or Quality Charm (0.1.1+)</option>
+                  <option value="jewellery">Catalyzed Ring or Amulet (0.5.0+)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-results-card" id="salvage-result-box" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: FORGEMASTER'S 3-TO-1 & LIQUID EMOTION CALCULATOR -->
+        <div class="calc-pane" id="conv-pane-forgemaster">
+          <div class="calc-grid" style="margin-bottom:20px;">
+            <div class="calc-controls-card">
+              <h4 style="margin-bottom:6px;">10-Step <span class="poe-term cat-currency" data-tooltip="liquid-emotions-ladder" tabindex="0" role="button">Liquid Emotion</span> 3-to-1 Calculator</h4>
+              <p style="font-size:12.6px; color:var(--text-secondary); margin-bottom:12px;">
+                Calculate exact exponential 3<sup>N</sup> cost along the Act 3 <span class="poe-term cat-mechanic" data-tooltip="forgemasters-bench" tabindex="0" role="button">Forgemaster's Bench</span> Delirium ladder (up to <strong>19,683 Diluted Ire = 1 Concentrated Isolation</strong>!).
+              </p>
+              <div class="form-group">
+                <label class="form-label-row" for="emo-source-select"><span>Source Tier (What You Have)</span></label>
+                <select class="calc-select" id="emo-source-select"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label-row" for="emo-target-select"><span>Target Tier (What You Want)</span></label>
+                <select class="calc-select" id="emo-target-select"></select>
+              </div>
+              <div class="form-group">
+                <div class="form-label-row">
+                  <span>Desired Target Quantity</span>
+                  <span class="form-label-val" id="emo-qty-label">1</span>
+                </div>
+                <input type="range" class="calc-slider" id="emo-qty-slider" min="1" max="10" value="1">
+              </div>
+            </div>
+
+            <div class="calc-results-card" id="emo-calc-result" aria-live="polite"></div>
+          </div>
+
+          <div class="two-col-grid" style="margin-bottom:18px;">
+            <div class="info-card">
+              <h4>Rune 3-to-1 + <span class="poe-term cat-rare" data-tooltip="masterwork-rune" tabindex="0" role="button">Masterwork Rune</span> Money-Saver</h4>
+              <div class="conv-flow-row">
+                <span class="conv-node">3× Lesser Rune</span>
+                <span class="conv-arrow">→</span>
+                <span class="conv-node">1× Normal Rune</span>
+                <span class="conv-arrow">→</span>
+                <span class="conv-node">1× Greater Rune</span>
+              </div>
+              <div class="conv-flow-row">
+                <span class="conv-node highlight">Socketed Greater Rune + Masterwork Rune</span>
+                <span class="conv-arrow">→</span>
+                <span class="conv-node highlight">Perfect Rune (In-Place!)</span>
+              </div>
+              <p style="font-size:12.6px; color:var(--text-secondary); margin:8px 0 0;">
+                <strong>Money-Saver:</strong> Never buy loose <em>Perfect Runes</em> on Ange — they only exist via expensive Orbs of Extraction! Socket a cheap Greater Rune and upgrade it in-place with a Masterwork Rune (Drop Lvl 37+).
+              </p>
+            </div>
+            <div class="info-card">
+              <h4>300-Splinter Direct Boss Loops (Realmgate REMOVED 0.5.0!)</h4>
+              <div class="conv-flow-row">
+                <span class="conv-node">300× Breach Splinters</span>
+                <span class="conv-arrow">→</span>
+                <span class="conv-node">1× Revelatory Wombgift</span>
+                <span class="conv-arrow">→</span>
+                <span class="conv-node highlight">1× Breachstone (Xesht)</span>
+              </div>
+              <div class="conv-flow-row">
+                <span class="conv-node">300× Simulacrum Splinters</span>
+                <span class="conv-arrow">→</span>
+                <span class="conv-node highlight">1× Simulacrum (100% Delirious Map)</span>
+              </div>
+              <p style="font-size:12.6px; color:var(--text-secondary); margin:8px 0 0;">
+                <strong>Patch 0.5.0+:</strong> <span class="poe-term cat-warning" data-tooltip="retired-050-currencies" tabindex="0" role="button">The Realmgate was REMOVED</span>! Breachstones run on Atlas Breach Domains; Simulacrums run on 100% Delirious Atlas Maps (7 waves).
+              </p>
+            </div>
+          </div>
+
+          <h4 class="subsection-title" style="margin-top:8px;">Complete <span class="poe-term cat-mechanic" data-tooltip="forgemasters-bench" tabindex="0" role="button">Forgemaster's Bench</span> (Act 3, Renamed 1.0.0) Rules</h4>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>What You Put In</th>
+                  <th>Allowed?</th>
+                  <th>Exact Result</th>
+                  <th>Watch-Out / Rule</th>
+                </tr>
+              </thead>
+              <tbody id="forgemaster-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: MIN-MOD FLOORS (44/70 vs 35/50) & JEWELLER'S DIRECT 2->5 STEPPER -->
+        <div class="calc-pane" id="conv-pane-floors-sockets">
+          <div class="calc-grid" style="margin-bottom:20px;">
+            <div class="calc-controls-card">
+              <h4 style="margin-bottom:6px;"><span class="poe-term cat-gem" data-tooltip="perfect-jewellers-orb" tabindex="0" role="button">Jeweller's Orb</span> Direct 2 → 5 Socket Stepper</h4>
+              <p style="font-size:12.6px; color:var(--text-secondary); margin-bottom:12px;">
+                Support sockets live on <strong>Skill Gems</strong> (and <strong>Item-Granted Skills</strong> since 0.5.0!). Pick your current and target sockets to see the exact orb needed:
+              </p>
+              <div class="form-group">
+                <div class="form-label-row"><span>Current Support Sockets</span><span class="form-label-val" id="jew-cur-label">2 Sockets</span></div>
+                <div class="preset-row" id="jew-cur-btns">
+                  <button type="button" class="preset-btn active" data-jew-cur="2">2 (Fresh Gem)</button>
+                  <button type="button" class="preset-btn" data-jew-cur="3">3 (Lesser)</button>
+                  <button type="button" class="preset-btn" data-jew-cur="4">4 (Greater)</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-label-row"><span>Target Support Sockets</span><span class="form-label-val" id="jew-tgt-label">5 Sockets (Max)</span></div>
+                <div class="preset-row" id="jew-tgt-btns">
+                  <button type="button" class="preset-btn" data-jew-tgt="3">3 (4-Link)</button>
+                  <button type="button" class="preset-btn" data-jew-tgt="4">4 (5-Link)</button>
+                  <button type="button" class="preset-btn active" data-jew-tgt="5">5 (6-Link Max)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-card" id="jew-stepper-result" aria-live="polite"></div>
+          </div>
+
+          <h4 class="subsection-title" style="margin-top:8px;">Verified Greater &amp; Perfect Minimum Modifier Level Matrix (<span class="mono">44/70</span> vs. <span class="mono">35/50</span>)</h4>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Core Orb Family</th>
+                  <th>Stack</th>
+                  <th>Standard</th>
+                  <th>Greater Min Lvl</th>
+                  <th>Perfect Min Lvl</th>
+                  <th>What It Does</th>
+                </tr>
+              </thead>
+              <tbody id="tiered-orbs-tbody"></tbody>
+            </table>
+          </div>
+          <div class="callout callout-important" style="margin-bottom:0;">
+            <div class="callout-title">Two Essential Tiered-Orb Rules (Patch 0.3.0 – 1.0.1)</div>
+            <p>
+              <strong>1. Floor Only (Never Overrides <span class="mono">ilvl</span>):</strong> A Perfect Orb's minimum modifier level (70 or 50) culls weak tiers below the floor, but can never roll above your item's <span class="mono">ilvl</span> ceiling and does not guarantee T1.
+              <strong>2. Confirmed NO Greater/Perfect <span class="poe-term cat-currency" data-tooltip="orb-of-alchemy" tabindex="0" role="button">Orb of Alchemy</span>:</strong> Standard Alchemy works on Normal <strong>OR Magic</strong> items (since 0.3.1), but <strong>DISCARDS existing Magic modifiers</strong>!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: SEARCHABLE COMPLETE CURRENCY ENCYCLOPEDIA ==================== -->
+      <section class="guide-section" id="sec-encyclopedia">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">04</span><span>Complete Searchable Currency Encyclopedia (Core + 9 Families)</span></h2>
+          <span class="section-subtitle">Filter All Core Orbs, Vaal Temple, Essences, Alloys, Catalysts, Omens, Bones, Conquerors &amp; Retired</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="pill-group" id="enc-filters" role="group" aria-label="Filter Currency Encyclopedia">
+            <button type="button" class="filter-pill active" data-enc-filter="all">All</button>
+            <button type="button" class="filter-pill" data-enc-filter="core">Core &amp; Tiered</button>
+            <button type="button" class="filter-pill" data-enc-filter="vaal">Vaal &amp; Corruption</button>
+            <button type="button" class="filter-pill" data-enc-filter="sockets">Jeweller &amp; Sockets</button>
+            <button type="button" class="filter-pill" data-enc-filter="essences-alloys">Essences &amp; Alloys</button>
+            <button type="button" class="filter-pill" data-enc-filter="catalysts-emotions">Catalysts &amp; Emotions</button>
+            <button type="button" class="filter-pill" data-enc-filter="omens">Omens (Active &amp; Removed)</button>
+            <button type="button" class="filter-pill" data-enc-filter="bones">Abyssal Bones</button>
+            <button type="button" class="filter-pill" data-enc-filter="runes-verisium">Runes &amp; Verisium</button>
+            <button type="button" class="filter-pill" data-enc-filter="conquerors">Conquerors 1.0.1</button>
+            <button type="button" class="filter-pill" data-enc-filter="boss-retired">Boss Keys &amp; Retired</button>
+          </div>
+          <input type="search" class="local-search" id="enc-search" placeholder="Search orb, omen, alloy, catalyst, bone, bloodvial..." aria-label="Filter currency encyclopedia">
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Currency / Family (Hover for Card)</th>
+                <th>Stack</th>
+                <th>Eligible Targets</th>
+                <th>Exact Patch 1.0.1 Effect &amp; Warnings</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="enc-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: 9 SPECIALIZED FAMILIES DEEP DIVE ==================== -->
+      <section class="guide-section" id="sec-specialized">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">05</span><span>Specialized Systems: 2 Golden Caps, 6 Stations, 13 Alloys, 13×2 Catalysts &amp; Conquerors</span></h2>
+          <span class="section-subtitle">Patch 0.5.0 – 1.0.1 High-Density Cheat Sheets</span>
+        </div>
+
+        <div class="callout callout-important" style="margin-top:0;">
+          <div class="callout-title">Two Golden Crafting Caps (Patch 0.5.0 – 1.0.1)</div>
+          <p>
+            <strong>1. 1 Crafted Modifier Cap (Shared):</strong> <span class="poe-term cat-currency" data-tooltip="upgrade-essences" tabindex="0" role="button">Essences</span>, <span class="poe-term cat-currency" data-tooltip="alloys-overview" tabindex="0" role="button">Alloys</span>, and <span class="poe-term cat-currency" data-tooltip="liquid-emotions-ladder" tabindex="0" role="button">Liquid Emotion</span> Jewel crafts ALL share <strong>1 single Crafted Modifier slot</strong>!<br>
+            <strong>2. 1 Desecrated Modifier Cap (Separate):</strong> <span class="poe-term cat-sanctified" data-tooltip="abyssal-bones" tabindex="0" role="button">Abyssal Bones</span> occupy a completely separate slot — an item can hold <strong>1 Crafted Mod AND 1 Desecrated Mod</strong> at the same time!
+          </p>
+        </div>
+
+        <h3 class="subsection-title">The 6 Specialized Crafting Stations (Never Confuse Forgemaster's vs. Varric's!)</h3>
+        <div class="table-scroll" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Station / Hub</th>
+                <th>Where to Unlock</th>
+                <th>Currencies Used Here</th>
+                <th>Beginner One-Liner</th>
+              </tr>
+            </thead>
+            <tbody id="stations-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="two-col-grid" style="margin-bottom:20px;">
+          <div class="callout callout-warning" style="margin:0;">
+            <div class="callout-title">1-Combat-Omen-Per-Instance Warning!</div>
+            <p>
+              Only <strong>ONE</strong> combat/survival Omen can trigger per map/zone! Never run <span class="poe-term cat-mechanic" data-tooltip="omen-of-resurgence" tabindex="0" role="button">Omen of Resurgence</span> (or Refreshment) alongside <span class="poe-term cat-mechanic" data-tooltip="omen-of-amelioration" tabindex="0" role="button">Omen of Amelioration</span> — if Resurgence procs on Low Life, your instance slot is spent and <strong>BLOCKS Amelioration</strong> from saving 75% of your XP if you die later in that map!
+            </p>
+          </div>
+          <div class="callout callout-danger" style="margin:0;">
+            <div class="callout-title">8 Removed Omens &amp; 7 Retired 0.5.0 Currencies</div>
+            <p>
+              <strong>Do NOT hunt in 1.0.1:</strong> <span class="poe-term cat-corrupted" data-tooltip="omen-of-corruption-removed" tabindex="0" role="button">Omen of Corruption</span> (drop-disabled 0.5.0; Standard Exchange only), Homogenising Exalt/Coronation (0.4.0), Recombination (deleted 0.5.0), 4 Waystone Chaotic Omens (1.0.0), plus the <span class="poe-term cat-warning" data-tooltip="retired-050-currencies" tabindex="0" role="button">7 retired Expedition/Ritual currencies</span> &amp; <strong>The Realmgate</strong>!
+            </p>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">All 13 <span class="poe-term cat-currency" data-tooltip="alloys-overview" tabindex="0" role="button">Alloys</span> (<span class="mono">Runic / Aldur Alloys</span> — 0.5.0+ &amp; 1.0.0c Expedition Tablets)</h3>
+        <div class="mini-ref-grid" id="alloys-13-grid" style="margin-bottom:20px;"></div>
+
+        <h3 class="subsection-title">All 13 × 2 <span class="poe-term cat-currency" data-tooltip="standard-catalysts" tabindex="0" role="button">Catalysts</span> &amp; <span class="poe-term cat-rare" data-tooltip="refined-catalysts" tabindex="0" role="button">Refined Catalysts</span> (Exclusive <span class="poe-term cat-mechanic" data-tooltip="genesis-tree" tabindex="0" role="button">Genesis Tree</span> Farm)</h3>
+        <div class="mini-ref-grid" id="catalysts-13-grid" style="margin-bottom:20px;"></div>
+
+        <h3 class="subsection-title"><em>Conquerors of Wraeclast</em> (1.0.0 / 1.0.1) — <span class="poe-term cat-fractured" data-tooltip="varrics-reforging-bench" tabindex="0" role="button">Varric's Reforging Bench</span> Matrix</h3>
+        <div class="three-col-grid">
+          <div class="info-card">
+            <h4>9 <span class="poe-term cat-fractured" data-tooltip="forgemarks-matrix" tabindex="0" role="button">Forgemarks</span> (Replace → Fractured)</h4>
+            <ul>
+              <li><strong>Normal (≤ilvl 64):</strong> <em>Crimson Iron</em> (Wpns/Quiv) · <em>Scarlet Hide</em> (Arm/Belt) · <em>Vermilion Gold</em> (Ring/Amu)</li>
+              <li><strong>Greater (Min 35):</strong> <em>Sanguine Iron</em> · <em>Incurable Hide</em> · <em>Auric Gold</em></li>
+              <li><strong>Perfect (Min 50):</strong> <em>Sovereign Iron</em> · <em>Undying Hide</em> · <em>Eternal Gold</em></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>3 <span class="poe-term cat-rare" data-tooltip="sanguar-upgraders" tabindex="0" role="button">Sanguar Upgraders</span> (+1 Tier, ≤ilvl 35)</h4>
+            <ul>
+              <li><strong>Sanguar Resin</strong> <em>(fka Crimson Copper)</em> — Weapons &amp; Quivers</li>
+              <li><strong>Sanguar Thread</strong> <em>(fka Crimson Leather)</em> — Armour &amp; Belts</li>
+              <li><strong>Sanguar Oil</strong> <em>(fka Crimson Silver)</em> — Amulets &amp; Rings</li>
+              <li><em>Renamed in Patch 1.0.0c — upgrades 1 GOOD chosen mod by +1 Tier!</em></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>4 <span class="poe-term cat-corrupted" data-tooltip="bloodvials-conquerors" tabindex="0" role="button">Bloodvials</span> (Suffix Bloodforged, ilvl 65+)</h4>
+            <ul>
+              <li><strong>Bloodvial of Eldra</strong> — Armour</li>
+              <li><strong>Bloodvial of Komaki</strong> — Weapons</li>
+              <li><strong>Bloodvial of Rithva</strong> — Amulets or Rings</li>
+              <li><strong>Bloodvial of Sevira</strong> — Amulets or Belts (extra Charm slots!)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 6: GOLD VS CURRENCY & ALL 8 GOLD SINKS ==================== -->
+      <section class="guide-section" id="sec-gold">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">06</span><span>Gold vs. Currency &amp; All 8 Uses of Gold (Patch 1.0.1)</span></h2>
+          <span class="section-subtitle">Side-by-Side Comparison · Ventor's Simulator · Fast Farming</span>
+        </div>
+
+        <div class="table-scroll" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th><span class="poe-term cat-mechanic" data-tooltip="gold-currency" tabindex="0" role="button">Gold</span> (Town &amp; Market Fuel)</th>
+                <th>Currency Orbs (Player Barter Economy)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tradeable to Players?</strong></td>
+                <td><span class="status-badge badge-no">NO</span> Strictly account-bound per league (auto-picked up!)</td>
+                <td><span class="status-badge badge-yes">YES</span> Ange's Exchange, <span class="mono">'/'</span> Market, or direct trade</td>
+              </tr>
+              <tr>
+                <td><strong>Direct Crafting Power?</strong></td>
+                <td><strong>None directly</strong> (buys vendor bases, gambles &amp; services)</td>
+                <td><strong>YES</strong> — every orb modifies, upgrades, fractures, or scales gear</td>
+              </tr>
+              <tr>
+                <td><strong>Inflation?</strong></td>
+                <td>Fixed / level-scaled system fees (never hyperinflates trade)</td>
+                <td>Live player supply &amp; demand ratios</td>
+              </tr>
+              <tr>
+                <td><strong>Fastest Farm</strong></td>
+                <td><span class="poe-term cat-unique" data-tooltip="castaway-unique-map" tabindex="0" role="button">Castaway</span> Unique Map (500k–3M+ Gold!), T15+ maps, Conquerors Map Owner Caches, vendoring junk Rares, Greed Shrines, <span class="poe-term cat-currency" data-tooltip="omen-of-bartering" tabindex="0" role="button">Omen of Bartering</span></td>
+                <td><span class="poe-term cat-mechanic" data-tooltip="genesis-tree" tabindex="0" role="button">Genesis Tree</span> Catalysts, Ritual Omens, Conquerors Warlords, Grand Expeditions, Exceptional <span class="mono">ilvl 75+</span> bases on Merchant's Tabs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Ventor's Contraption Escalating Gold Cost Simulator -->
+        <div class="ventor-shell">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <h3 style="margin:0 0 4px; font-size:1.15rem;">Interactive <span class="poe-term cat-unique" data-tooltip="ventors-contraption" tabindex="0" role="button">Ventor's Contraption</span> Escalating Gold Simulator</h3>
+              <div style="font-size:12.8px; color:var(--text-secondary);">Unique Researcher's Strongbox: starts at <strong>200 Gold</strong> and escalates <strong>+950%–1,050%</strong> (~10×) per reopen up to 5 pulls! Click any pull below:</div>
+            </div>
+            <span class="status-badge badge-warn">5 Pulls Max</span>
+          </div>
+
+          <div class="ventor-pulls-row" id="ventor-pulls-row"></div>
+          <div id="ventor-result-panel" aria-live="polite"></div>
+        </div>
+
+        <h3 class="subsection-title">Every Single Use of Gold in Patch 1.0.1 (8 Verified Systems)</h3>
+        <div class="gold-uses-grid">
+          <article class="gold-use-card">
+            <div class="gold-use-head"><h4 class="gold-use-title">1. Ange's Currency Exchange Fees</h4><span class="gold-use-num">EXCHANGE</span></div>
+            <p style="font-size:13px; margin:0; color:var(--text-secondary);">Upfront Gold fee on every order. <strong>CRITICAL:</strong> Manually canceling an unfilled order returns your orbs, but your <strong>Gold fee is permanently forfeited!</strong></p>
+          </article>
+          <article class="gold-use-card">
+            <div class="gold-use-head"><h4 class="gold-use-title">2. Async Trade Buyer Tax (<span class="mono">'/'</span> Market)</h4><span class="gold-use-num">0 GOLD SELL</span></div>
+            <p style="font-size:13px; margin:0; color:var(--text-secondary);">Buyers pay listed currency + dynamic Gold tax (gold sink deleted from economy). <strong>Sellers pay 0 Gold</strong> on <span class="poe-term cat-mechanic" data-tooltip="merchants-tab" tabindex="0" role="button">Merchant's Tabs</span>!</p>
+          </article>
+          <article class="gold-use-card">
+            <div class="gold-use-head"><h4 class="gold-use-title">3. Respecs &amp; <span class="poe-term cat-gem" data-tooltip="gem-reshaping" tabindex="0" role="button">Gem Reshaping</span></h4><span class="gold-use-num">5× ASCEND</span></div>
+            <p style="font-size:13px; margin:0; color:var(--text-secondary);">Passive nodes scale &lt;100 → ~5,000+ Gold at Lv 90+; Ascendancy nodes = <strong>5×</strong>. <strong>1.0.0 Core Atlas:</strong> 75-pt tree is non-refundable, while multi-choice toggles &amp; Master swaps (<em>Doryani/Hilda/Jado</em>) cost <strong>0 Gold</strong>! Gem Reshaping reverts uncorrupted gems for a small Gold fee (strips Q &amp; resets sockets to 2).</p>
+          </article>
+          <article class="gold-use-card">
+            <div class="gold-use-head"><h4 class="gold-use-title">4. Vendor Salvage Loop &amp; Doryani Waystones</h4><span class="gold-use-num">FREE ORBS</span></div>
+            <p style="font-size:13px; margin:0; color:var(--text-secondary);">After every level-up, search town vendors for <span class="inline-code">"quality"</span> &amp; <span class="inline-code">"socket"</span>, buy cheap gear with Gold, and <span class="poe-term cat-mechanic" data-tooltip="salvage-bench" tabindex="0" role="button">Salvage</span> into tradeable orbs! In Endgame, buy 9 white Waystones from Doryani for Gold → 3-to-1 upgrade two tiers at <span class="poe-term cat-mechanic" data-tooltip="forgemasters-bench" tabindex="0" role="button">Forgemaster's Bench</span>.</p>
+          </article>
+          <article class="gold-use-card">
+            <div class="gold-use-head"><h4 class="gold-use-title">5. Gambling ("Obscurities")</h4><span class="gold-use-num">UNCAPPED END</span></div>
+            <p style="font-size:13px; margin:0; color:var(--text-secondary);">Campaign cap refreshes on Unique kills; <strong>Endgame is uncapped</strong>! Pair expensive Ring/Amulet gambles with <span class="poe-term cat-currency" data-tooltip="omen-of-gambling" tabindex="0" role="button">Omen of Gambling</span> (50% chance to cost 0 Gold). Don't drain all your Gold gambling in early maps!</p>
+          </article>
+          <article class="gold-use-card">
+            <div class="gold-use-head"><h4 class="gold-use-title">6. Ventor's Contraption &amp; Greed Shrines</h4><span class="gold-use-num">IN-MAP</span></div>
+            <p style="font-size:13px; margin:0; color:var(--text-secondary);"><span class="poe-term cat-unique" data-tooltip="ventors-contraption" tabindex="0" role="button">Ventor's Contraption</span> scales 200 → ~2M Gold across 5 pulls. <strong>Greed Shrines</strong> convert monster item drops to Gold (right-click buff off if hunting gear/Uniques!).</p>
+          </article>
+          <article class="gold-use-card">
+            <div class="gold-use-head"><h4 class="gold-use-title">7. Conquerors Armies (<span class="mono">-50%</span> in 1.0.0c!)</h4><span class="gold-use-num">1.0.0c BUFF</span></div>
+            <p style="font-size:13px; margin:0; color:var(--text-secondary);">Spend Gold to recruit/replace troops &amp; Veteran (+50%) / Elite (+100%) mercenaries — <strong>halved -50% in Patch 1.0.0c</strong> + Map Owner <strong>End-of-Mission Gold Caches</strong>! <em>(Stronghold buildings cost Army Supplies, not Gold.)</em></p>
+          </article>
+          <article class="gold-use-card myth-bust">
+            <div class="gold-use-head"><h4 class="gold-use-title">8. Myths Busted: NO PoE1 Kingsmarch Wages!</h4><span class="gold-use-num">MYTH BUST</span></div>
+            <p style="font-size:13px; margin:0; color:var(--text-secondary);"><strong>Relax, PoE1 Settlers veterans:</strong> PoE2's Act 4 Kingsmarch has <strong>NO hourly worker Gold wages, NO crop farming, and NO shipping</strong> — your Gold NEVER drains offline! (And 0.5.0 retired hideout Expedition Artifact/Coinage vendors.)</p>
+          </article>
+        </div>
+
+        <div class="two-col-grid" style="margin-top:18px;">
+          <div>
+            <h4 class="subsection-title" style="margin-top:0;">Verified Patch 1.0.1 Gambling NPCs</h4>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Hub</th>
+                    <th>Gambling NPC</th>
+                    <th>Cap &amp; Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="gambling-npcs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h4 class="subsection-title" style="margin-top:0;">3-Step Loot Disposal Priority (Gold vs. Currency)</h4>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Drop Condition</th>
+                    <th>Action</th>
+                    <th>Output</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono"><strong>1st</strong></td>
+                    <td>Quality or Sockets (incl. <strong>Corrupted</strong>, Flasks/Charms, Catalyzed Rings/Amulets)</td>
+                    <td><span class="status-badge badge-yes">Salvage Bench</span></td>
+                    <td>Full Quality Orbs, Catalysts, &amp; Artificer's Shards</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>2nd</strong></td>
+                    <td>Junk <strong>Unique</strong> item</td>
+                    <td><span class="status-badge badge-warn">Disenchant</span></td>
+                    <td>1–2 Chance Shards (<em>Never Salvage Uniques!</em>)</td>
+                  </tr>
+                  <tr>
+                    <td class="mono"><strong>3rd</strong></td>
+                    <td>Plain junk <strong>Rare</strong> (no Q / no sockets)</td>
+                    <td><span class="status-badge badge-patch">Vendor (Gold)</span></td>
+                    <td>Raw Gold (beats 1–2 cheap Regal Shards in Trade!)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 7: ANGE'S EXCHANGE & STASH TABS ==================== -->
+      <section class="guide-section" id="sec-ange">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">07</span><span>Ange's Currency Exchange Walkthrough &amp; Stash Tab Priority</span></h2>
+          <span class="section-subtitle">Act 4 Pier Unlock · 4 Hotkeys · Bid vs. Ask · Best Stash Order</span>
+        </div>
+
+        <p>
+          <span class="poe-term cat-mechanic" data-tooltip="ange-currency-exchange" tabindex="0" role="button">Ange's Currency Exchange</span> becomes usable <strong>immediately upon arriving at the Act 4 Kingsmarch pier</strong>! Completing her <em>"Hostile Takeover"</em> quest then unlocks your permanent account-wide <strong>Shoreline Hideout</strong> with Ange inside for one-click access. <em>(Earlier-Act players can also visit a party member's hideout to use Ange!)</em>
+        </p>
+
+        <div class="hotkey-grid" style="margin-bottom:18px;">
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">Ctrl + Left-Click Ange</span>
+            <h4 style="font-size:0.98rem; margin:0 0 5px;">Currency Exchange</h4>
+            <p style="font-size:12.6px; color:var(--text-secondary); margin:0;">Instant automated swaps for ANY stackable currency (Exalts, Divines, Catalysts, Essences, Omens, Bones) for an upfront Gold fee.</p>
+          </div>
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">Ctrl + Alt + Click Ange</span>
+            <h4 style="font-size:0.98rem; margin:0 0 5px;">Merchant's Tabs (Shop)</h4>
+            <p style="font-size:12.6px; color:var(--text-secondary); margin:0;">Drop gear in, set a price, and sell asynchronously while mapping or offline — <strong>0 Gold seller fee!</strong></p>
+          </div>
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">Alt + Left-Click Ange</span>
+            <h4 style="font-size:0.98rem; margin:0 0 5px;">Hideout Gold Gambling</h4>
+            <p style="font-size:12.6px; color:var(--text-secondary); margin:0;">Uncapped endgame Obscurities gambling scaled to character level — pair with <span class="poe-term cat-currency" data-tooltip="omen-of-gambling" tabindex="0" role="button">Omen of Gambling</span>!</p>
+          </div>
+          <div class="hotkey-card">
+            <span class="hotkey-kbd">Press / (Anywhere)</span>
+            <h4 style="font-size:0.98rem; margin:0 0 5px;">The Market Browser</h4>
+            <p style="font-size:12.6px; color:var(--text-secondary); margin:0;">Search non-stackable gear, price-check drops in seconds, and click <strong>"Secure Item"</strong> to buy instantly via proxy Ange.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">Bid vs. Ask &amp; Low-Liquidity Scam Warning!</div>
+          <p>
+            Before clicking <strong>Place Order</strong> on Ange, always <strong>hover the Market Ratio</strong> to inspect <strong>Competing Offers</strong> and <strong>Available Stock</strong>! On obscure Essences, niche Catalysts, or rare Omens, a listing showing <span class="inline-code">Stock: 1</span> at an outrageous ratio (e.g., 1 common Catalyst = 1 Divine) is a misclick trap. Cross-check odd ratios on <span class="inline-code">poe2scout.com</span> (or flip <em>I Have</em> / <em>I Want</em>), and remember: <strong>canceling an unfilled limit order permanently forfeits your upfront Gold fee!</strong>
+          </p>
+        </div>
+
+        <h3 class="subsection-title">Essential Beginner Stash Tab Priority <em>(Wait for ~3-Week Weekend Sales to Save 20–25%!)</em></h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Stash Tab</th>
+                <th>Standard Price</th>
+                <th>Why It Matters Most</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>#1</strong></td>
+                <td><span class="poe-term cat-mechanic" data-tooltip="currency-stash-tab" tabindex="0" role="button">Currency Stash Tab</span></td>
+                <td class="mono"><strong>75 Points</strong></td>
+                <td>Holds <strong>5,000 per stack</strong> of every core orb &amp; shard, auto-sorts with Stash Affinities, and pulls/deposits cleanly with Ange's Exchange.</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>#2</strong></td>
+                <td><span class="poe-term cat-mechanic" data-tooltip="merchants-tab" tabindex="0" role="button">Merchant's Tab</span> <em>(or 6-Pack)</em></td>
+                <td class="mono"><strong>40 Points</strong> (6 for <strong>200</strong>)</td>
+                <td>Unlocks offline Asynchronous Selling via Ange (<strong>0 Gold seller fee!</strong>). <em>Pre-0.3.0 Premium Tabs convert for <strong>FREE</strong> at <span class="mono">pathofexile.com/my-account/merchants-tabs</span>!</em></td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>#3</strong></td>
+                <td>Waystone / Essence / Quad Dump Tab</td>
+                <td class="mono">Optional</td>
+                <td>Great later once you heavily farm T15+ maps and want fast batch loot dumps between maps.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 8: POE1 NON-EXISTENT CURRENCIES & TOP 10 TRAPS ==================== -->
+      <section class="guide-section" id="sec-traps">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">08</span><span>PoE1 Non-Existent Currencies &amp; Top 10 Beginner Currency Traps</span></h2>
+          <span class="section-subtitle">Anti-Confusion Table + Myth vs. Patch 1.0.1 Reality</span>
+        </div>
+
+        <h3 class="subsection-title" style="margin-top:0;">PoE1 Currencies &amp; Systems That DO NOT EXIST in PoE2 (Patch 1.0.1)</h3>
+        <div class="table-scroll" style="margin-bottom:24px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PoE1 Currency / System</th>
+                <th>In PoE2 1.0.1?</th>
+                <th>What Replaced It in Patch 1.0.1</th>
+              </tr>
+            </thead>
+            <tbody id="poe1-nonexistent-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-title">Top 10 Beginner Currency &amp; Gold Traps (Save Your Wealth!)</h3>
+        <div class="myths-grid" id="currency-traps-grid"></div>
+      </section>
+
+      <!-- ==================== SECTION 9: FLAGGED VOLATILE & EDGE CASES ==================== -->
+      <section class="guide-section" id="sec-edge-cases">
+        <div class="section-header">
+          <h2 class="section-title"><span class="section-num-badge">09</span><span>Flagged Volatile &amp; Patch-Sensitive Details (Verify In-Game)</span></h2>
+          <span class="section-subtitle">Full Patch 1.0.1 Transparency Checklist</span>
+        </div>
+
+        <p>
+          All dynamic market ratios and narrow server-computed or preview-dependent edge cases under <strong>Patch 1.0.1</strong> are explicitly flagged below — verify live in-game before executing high-value crafts or bulk trades:
+        </p>
+
+        <div class="edge-cases-grid" id="currency-edge-cases-grid"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div>
+          <strong>Path of Exile 2 Currency &amp; Gold Guide</strong> · Verified Baseline: <strong>Patch 1.0.1</strong> (Dec 23, 2026) · Companions: <a href="index.html">Quality</a> · <a href="crafting-bases.html">Item &amp; Bases</a>
+        </div>
+        <div>
+          100% Standalone Local Webapp (<span class="mono">file://</span> &amp; <span class="mono">http://</span> ready) · Verified via <span class="mono">poe2db.tw</span>, <span class="mono">poe2wiki.net</span>, <span class="mono">poe2scout.com</span> &amp; official notes.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ==================== FLOATING POE2 TOOLTIP CONTAINER ==================== -->
+  <div class="poe-tooltip" id="poe-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <!-- ==================== TOOLTIP CODEX MODAL ==================== -->
+  <div class="codex-modal" id="codex-modal" role="dialog" aria-modal="true" aria-labelledby="codex-modal-title">
+    <div class="codex-dialog">
+      <div class="codex-header">
+        <div>
+          <h2 id="codex-modal-title">PoE2 Currency, Omens &amp; Gold Tooltip Codex</h2>
+          <span style="font-size:12px; color:var(--text-secondary);">Browse and search all verified Patch 1.0.1 PoE2 currency, specialized crafting &amp; economy cards</span>
+        </div>
+        <button type="button" class="codex-close" id="codex-close-btn" aria-label="Close Codex">&times;</button>
+      </div>
+      <div class="codex-toolbar">
+        <input type="search" class="codex-search" id="codex-search" placeholder="Search orb, shard, essence, alloy, catalyst, emotion, omen, bone, gold..." aria-label="Search Tooltip Codex">
+        <div class="pill-group" id="codex-cat-filters">
+          <button type="button" class="filter-pill active" data-codex-cat="all">All</button>
+          <button type="button" class="filter-pill" data-codex-cat="currency">Core, Essences &amp; Omens</button>
+          <button type="button" class="filter-pill" data-codex-cat="corrupted">Vaal, Temple &amp; Disabled</button>
+          <button type="button" class="filter-pill" data-codex-cat="unique">Divines, Bosses &amp; Gold</button>
+          <button type="button" class="filter-pill" data-codex-cat="gem">Jeweller's &amp; Gems</button>
+          <button type="button" class="filter-pill" data-codex-cat="rare-magic">Tiered &amp; Runes</button>
+          <button type="button" class="filter-pill" data-codex-cat="special">Fractured, Bones &amp; Warnings</button>
+          <button type="button" class="filter-pill" data-codex-cat="mechanic">Stations, Ange &amp; Systems</button>
+        </div>
+      </div>
+      <div class="codex-grid" id="codex-grid"></div>
+    </div>
+  </div>
+
+  <!-- Standard non-module scripts for zero-CORS file:// compatibility -->
+  <script src="currency-data.js"></script>
+  <script src="currency-app.js"></script>
+</body>
+</html>

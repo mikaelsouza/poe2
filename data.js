@@ -435,16 +435,16 @@ window.POE2_TOOLTIPS = {
     ]
   },
   "omen-of-corruption": {
-    name: "Omen of Corruption",
-    subtitle: "Ritual Omen — Removes 'No Change' Vaal Outcome",
+    name: "Omen of Corruption (Drop-Disabled 0.5.0)",
+    subtitle: "Legacy Ritual Omen — Standard Currency Exchange Only",
     category: "corrupted",
-    patch: "0.1.0 – 1.0.1",
-    props: ["Keep active in inventory (red border)"],
+    patch: "DISABLED 0.5.0",
+    props: ["Status: Drop-disabled since Patch 0.5.0", "Availability: Legacy Standard-league Exchange only"],
     explicits: [
-      "Forces your next Vaal Orb to skip the 'No Change' bucket (guarantees an active outcome, NOT a positive outcome)."
+      "Legacy copies force your next Vaal Orb to skip the 'No Change' bucket (guarantees an active outcome, NOT a positive outcome)."
     ],
     warnings: [
-      "5-Socket Gem Trap: Rolling '+1 Socket' on an already-5-socket gem consumes the Omen with no visible change! League drop availability varies by patch."
+      "Patch 0.5.0 Removal: 'Omen of Corruption can no longer be obtained' — do NOT hunt for it in Patch 1.0.1 challenge leagues! (Legacy 5-Socket Gem Trap: rolling '+1 Socket' on a 5-socket gem consumes it with no visible change.)"
     ]
   },
   "liquid-emotions": {

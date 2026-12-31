@@ -726,7 +726,7 @@ window.BASES_TOOLTIPS = {
     props: ["Lesser / Normal / Greater: Magic → Rare ONLY", "Perfect / Corrupted: Swap 1 Mod on Rare", "Cap: 1 Crafted Modifier per Item"],
     explicits: [
       "Lesser, Normal, and Greater Essences ONLY work on Magic (blue) items — they upgrade Magic → Rare with a guaranteed slot-specific modifier (NOT on White bases!).",
-      "Perfect & Corrupted Essences (Hysteria, Horror, Delirium, Insanity, Abyss, Breach) remove 1 random mod on a Rare and add an elite Crafted Modifier."
+      "Perfect & Corrupted Essences (Hysteria, Horror [60% Augment effect], Delirium, Insanity, Abyss, Breach) remove 1 random mod on a Rare and add an elite Crafted Modifier."
     ],
     warnings: [
       "1 Crafted Modifier Cap (0.5.0+): Essences and Alloys share ONE Crafted Modifier slot per item (separate from the 1-Desecrated-mod limit)."
@@ -2120,8 +2120,8 @@ window.OMENS_TABLE_DATA = [
   { name: bt("omen-abyss-suite", "Omen of Abyssal Echoes"), status: "active", group: "abyss", patch: "Active 1.0.1", effect: "Lets you <strong>reroll the 3 revealed choices once</strong> at the Act 2 Well of Souls." },
   { name: bt("omen-abyss-suite", "Omen of Light"), status: "active", group: "abyss", patch: "Active 1.0.1", effect: "Forces your next Orb of Annulment to remove <strong>ONLY the Desecrated modifier</strong> (clean retry loop!)." },
   { name: bt("omen-of-sanctification"), status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Divine Orb on a Rare multiplies each explicit mod by <strong>78%–122%</strong> and permanently locks (<strong>Sanctified</strong>)!" },
-  { name: "<strong>Omen of Corruption</strong>", status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Vaal Orb skips the 'No Change' outcome bucket (guarantees an active corruption roll)." },
   { name: "<strong>Omen of the Blessed</strong>", status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Divine Orb rerolls <strong>Implicit</strong> modifiers only (leaving explicit rolls untouched)." },
+  { name: "<strong>Omen of Corruption</strong>", status: "removed", group: "removed", patch: "DISABLED 0.5.0", effect: "<strong>Drop-disabled in Patch 0.5.0</strong> (<em>'can no longer be obtained'</em>; legacy Standard-league Currency Exchange only — do not hunt it in 1.0.1 challenge leagues!)." },
   { name: bt("removed-homogenising", "Omen of Homogenising Exaltation & Coronation"), status: "removed", group: "removed", patch: "REMOVED 0.4.0", effect: "<strong>Disabled from dropping in Patch 0.4.0</strong> (legacy Standard copies only). Ignore older 0.3 crafting recipes that depend on it!" },
   { name: bt("removed-recombinator", "Omen of Recombination"), status: "removed", group: "removed", patch: "REMOVED 0.5.0", effect: "<strong>Deleted on login in Patch 0.5.0</strong> alongside the Expedition Recombinator bench." },
   { name: bt("removed-homogenising", "Omen of Chaotic Rarity / Quantity / Monsters / Effectiveness"), status: "removed", group: "removed", patch: "REMOVED 1.0.0", effect: "<strong>Waystone Chaotic Omens removed in Patch 1.0.0</strong> as part of the Core Atlas overhaul." }
