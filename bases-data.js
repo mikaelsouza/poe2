@@ -10,19 +10,19 @@ window.BASES_TOOLTIPS = {
     name: "Base Item (The Chassis)",
     subtitle: "Core Drop Mechanic — Permanent Item Template",
     category: "mechanic",
-    patch: "0.2.0 / 1.0.0",
-    props: ["Examples: Gemini Bow, Vile Robe, Tasalian Focus, Breach Ring", "No More 'Advanced' / 'Expert' Names (replaced 0.2.0)"],
+    patch: "Patch 1.0.1",
+    props: ["Examples: Gemini Bow, Vile Robe, Tasalian Focus, Breach Ring", "Endgame Variety: 120+ bases across Acts 5–6 & Maps"],
     explicits: [
       "Fixes base weapon damage, attack speed, base crit, inherent granted skill, base Armour/Evasion/ES, Block Chance, hidden Move Speed penalty, and Implicit.",
       "Local % multipliers and Quality multiply directly off the base item's numbers — putting T1 mods on a weak Act 1 base yields a fraction of endgame power."
     ],
-    note: "Patch 1.0.0 added Acts 5 & 6 with 120+ new endgame bases, 1H/2H Swords, Daggers, Traps, and reworked Tower/Crest/Targe/Buckler shields."
+    note: "Includes 1H/2H Swords, Daggers, Traps, 2H Druid Talismans, and 4 distinct shield sub-classes (Tower, Crest, Targe, Buckler)."
   },
   "item-level": {
     name: "Item Level (ilvl)",
     subtitle: "Hidden Power Ceiling — Hold Alt (PC) / R3 (Console)",
     category: "mechanic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Formula: Area Level (+1 Magic, +2 Rare/Unique)", "Key Floors: 30, 41, 73, 75, 78, 81, 82+"],
     explicits: [
       "Permanently stamped when an item drops and controls the MAXIMUM modifier tiers the item can ever roll when identified or crafted.",
@@ -37,7 +37,7 @@ window.BASES_TOOLTIPS = {
     name: "Unidentified Drop Tier (Tier 2 – Tier 5)",
     subtitle: "Ground Loot Label — Higher Number Is BETTER",
     category: "rare",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Applies To: Unidentified Magic (Blue) & Rare (Yellow) Drops", "Direction: Tier 5 > Tier 4 > Tier 3 > Tier 2"],
     explicits: [
       "Acts as a built-in 'lucky culling' filter upon identification, deleting the weakest low-tier filler mods from the initial roll pool.",
@@ -50,23 +50,21 @@ window.BASES_TOOLTIPS = {
   },
   "modifier-tier-t1": {
     name: "Identified Modifier Tier (T1 = BEST)",
-    subtitle: "Alt-Tooltip Roll Rank — Reversed in Patch 0.2.1",
+    subtitle: "Alt-Tooltip Roll Rank — Lower Number Is Better",
     category: "rare",
-    patch: "0.2.1 Reversed",
+    patch: "Patch 1.0.1",
     props: ["Scale: T1 (Strongest) → T2 → T3 → ... → T9 (Weakest)", "View: Hold Alt over any identified item"],
     explicits: [
       "Shows how close an individual modifier rolled to the absolute strongest bracket for that modifier family.",
       "T1 is ALWAYS the best tier possible (e.g., T1 Hellion's = 35% Move Speed; T1 Merciless = 170–179% Phys; T1 of Tzteosh = 41–45% Ele Res)."
     ],
-    warnings: [
-      "Ignore outdated late-2024 / early-2025 videos! Early Access 0.1.0 inverted tiers temporarily, but Patch 0.2.1 permanently restored T1 = BEST."
-    ]
+    note: "Watch the Direction Flip: inside the Alt tooltip, T1 is BEST; on the ground before identifying, (Tier 5) is BEST!"
   },
   "exceptional-items": {
     name: "Exceptional Items",
     subtitle: "Endgame Jackpot Normal (White) Bases — Area Lvl 75+",
     category: "rare",
-    patch: "0.3.0 / 0.5.0 Atlas",
+    patch: "Patch 1.0.1",
     props: ["Minimum Area Level: 75+", "Bonus: 21%–30% Native Quality OR +1 Extra Augment Socket"],
     explicits: [
       "Rare Normal (white) endgame drops that naturally break standard 20% quality or normal socket limits right off the floor.",
@@ -78,7 +76,7 @@ window.BASES_TOOLTIPS = {
     name: "Fractured Item (Golden Locked Mod)",
     subtitle: "Permanent Crafting Anchor — Cannot Be Altered",
     category: "fractured",
-    patch: "1.0.0 Rules",
+    patch: "Patch 1.0.1",
     props: ["Created By: Fracturing Orb, Essence of the Breach, Varric's Reforging Bench", "Visual: Golden/tan modifier text"],
     fractured: "One explicit modifier is permanently bolted onto the item forever",
     explicits: [
@@ -86,14 +84,14 @@ window.BASES_TOOLTIPS = {
       "Jackpot: T1 chase mod locked on an ilvl 81–82+ meta base. Bricked: low-tier junk locked in gold (wastes 1 of 6 slots permanently)."
     ],
     warnings: [
-      "Always Divine a chase roll BEFORE fracturing! Patch 1.0.0 requires ≥4 ordinary fracturable mods for a Fracturing Orb (Desecrated mods don't count)."
+      "Always Divine a chase roll BEFORE fracturing! Fracturing Orbs require ≥4 ordinary fracturable mods (Desecrated mods don't count)."
     ]
   },
   "runeforged-base": {
     name: "Runeforged Base (Verisium Anvil)",
     subtitle: "Kalguuran Base Transformation — Adds Runic Ward",
     category: "magic",
-    patch: "0.5.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Station: Verisium Anvil (NPC Farrow)", "Eligible: Body, Helm, Gloves, Boots, Shields, Focuses"],
     explicits: [
       "Stamps 'Runeforged' onto armour/focuses and adds Runic Ward (regenerates 5%/s base, protects you at 1 Life).",
@@ -107,7 +105,7 @@ window.BASES_TOOLTIPS = {
     name: "Runic Ward",
     subtitle: "Secondary Regenerating Hit Pool (Verisium)",
     category: "magic",
-    patch: "0.5.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Base Regen: 5% per second", "Quality Currency: Armourer's Scrap (+1% MORE per 1% Q)"],
     explicits: [
       "Secondary local defence layer added via Verisium Anvil Runeforging or Runic Ward runes that absorbs fatal damage once your Life reaches 1 HP.",
@@ -119,20 +117,20 @@ window.BASES_TOOLTIPS = {
     name: "Desecrated Item (Abyssal Crafting)",
     subtitle: "Exclusive Lich Modifier — Well of Souls",
     category: "sanctified",
-    patch: "0.3.0 / 1.0.0 Rule",
+    patch: "Patch 1.0.1",
     props: ["Limit: Max 1 Desecrated Mod per Item", "Lich Families: Amanamu, Kurgal, Ulaman"],
     explicits: [
       "Created by applying slot-matched Abyssal Bones to a Rare item (keep an open affix slot so it doesn't overwrite a good mod), then unveiling 1 of 3 choices at the Act 2 Well of Souls."
     ],
     warnings: [
-      "Desecrated modifiers CANNOT be Fractured and no longer count toward a Fracturing Orb's 4-mod minimum as of Patch 1.0.0! Separate from the 1-Crafted-Modifier cap."
+      "Desecrated modifiers CANNOT be Fractured and do not count toward a Fracturing Orb's 4-mod minimum! Separate from the 1-Crafted-Modifier cap."
     ]
   },
   "corrupted-tag": {
     name: "Corrupted (Red Lock Tag)",
     subtitle: "Red-Flag Status — Normal Crafting Blocked",
     category: "corrupted",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Sources: Vaal Orb, failed Vaal Infuser, Architect's Orb, Corrupted Drops"],
     corrupted: "Corrupted — Judge Purely As-Is for Normal Crafting",
     explicits: [
@@ -145,7 +143,7 @@ window.BASES_TOOLTIPS = {
     name: "Mirrored (Frozen Copy Tag)",
     subtitle: "Red-Flag Status — Completely Frozen Duplicate",
     category: "corrupted",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Source: Mirror of Kalandra or Mirror Drop Mechanics"],
     corrupted: "Mirrored — Wear As-Is Only, Never a Crafting Base",
     explicits: [
@@ -160,7 +158,7 @@ window.BASES_TOOLTIPS = {
     name: "Sanctified (Permanent Divine Lock)",
     subtitle: "Red-Flag Status — Omen of Sanctification Finisher",
     category: "sanctified",
-    patch: "0.3.0+",
+    patch: "Patch 1.0.1",
     props: ["Created By: Omen of Sanctification + Divine Orb on a Rare Item"],
     sanctified: "Sanctified — Mods Multiplied 0.78×–1.22× & Permanently Locked",
     explicits: [
@@ -175,7 +173,7 @@ window.BASES_TOOLTIPS = {
     name: "Open Affix Slot ('Room to Craft')",
     subtitle: "Core Evaluation Principle — 4 Mods > 6 Bricked Mods",
     category: "mechanic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Standard Rare Max: 3 Prefixes + 3 Suffixes", "Jewel Rare Max: 2P + 2S | Flask/Charm: 1P + 1S"],
     explicits: [
       "A 4-mod Rare with 4 matching stats + 1 open Prefix & 1 open Suffix is FAR more valuable than a 6-mod Rare clogged with 2 dead filler rolls.",
@@ -187,7 +185,7 @@ window.BASES_TOOLTIPS = {
     name: "Hybrid Modifier (2 Stats in 1 Prefix)",
     subtitle: "How Endgame Gear Stacks Past Single-Mod Caps",
     category: "rare",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Examples: Dictator's (% Phys + Acc), Lich's (% more Spell + Mana), % Def + Life"],
     explicits: [
       "Bundles two related stats into ONE Prefix slot while belonging to a SEPARATE modifier family from pure % mods — so Pure % + Hybrid % + Flat stack together!",
@@ -201,20 +199,19 @@ window.BASES_TOOLTIPS = {
     name: "Gemini Bow",
     subtitle: "Premier Endgame Bow Base — Extra Projectile Chassis",
     category: "rare",
-    patch: "0.2.0 / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Requires Level 78, 163 Dex", "Category: Martial Weapon (Bow)"],
     implicits: ["Bow Attacks have +50% Surpassing chance to fire an additional Projectile"],
     explicits: [
       "Pairs with Bow suffix 'of the Multitude' (ilvl 82) for huge clear and single-target projectile scaling.",
       "Prime ilvl 82+ crafting base for both Physical and Elemental bow builds."
-    ],
-    note: "Replaced Early Access 'Expert Dualstring Bow' naming in Patch 0.2.0."
+    ]
   },
   "warmonger-bow": {
     name: "Warmonger Bow",
     subtitle: "Premier Endgame Bow Base — Highest Raw Physical",
     category: "rare",
-    patch: "0.2.0 / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Requires Level 77, 163 Dex", "Base Phys: 56–84 | 1.20 APS"],
     explicits: [
       "Top raw physical damage bow chassis — maximizes local % Phys, Hybrid % Phys, Flat Phys, and Blacksmith's Whetstone (MORE) quality scaling.",
@@ -225,7 +222,7 @@ window.BASES_TOOLTIPS = {
     name: "Cultist Bow (Pure Chaos Trap Base)",
     subtitle: "Martial Weapon Base — 0 Base Physical Damage",
     category: "warning",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Base Damage: Pure Chaos (0 Base Physical)"],
     explicits: [
       "Because base Physical Damage is ZERO, rolling '% increased Physical Damage' or applying Blacksmith's Whetstones adds 0% base damage unless local flat Physical also rolls!"
@@ -238,7 +235,7 @@ window.BASES_TOOLTIPS = {
     name: "Crackling Quarterstaff (Pure Lightning Trap)",
     subtitle: "Martial Weapon Base — 0 Base Physical Damage",
     category: "warning",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Base Damage: Pure Lightning (0 Base Physical)"],
     explicits: [
       "Pure elemental base with 0 base Physical Damage — '% increased Physical Damage' multiplies 0 = 0, and Whetstones add 0% unless flat Phys rolls."
@@ -249,49 +246,49 @@ window.BASES_TOOLTIPS = {
   },
   "druid-talisman": {
     name: "Druid Talisman (2H Martial Weapon)",
-    subtitle: "2H STR/INT Shapeshifting Weapon — NOT a PoE1 Amulet!",
+    subtitle: "2H STR/INT Shapeshifting Weapon",
     category: "rare",
-    patch: "0.4.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Weapon Class: Two-Handed Martial Weapon", "Quality: Blacksmith's Whetstone"],
     explicits: [
       "Powers Bear, Wolf, and Wyvern Druid shapeshifting builds.",
       "Chase Local Phys/Ele Prefixes + Attack Speed + Local Crit + up to +5 Melee Skills + Shapeshift % Bonus (20–30%+) & Maximum Rage (+13–18)."
     ],
     warnings: [
-      "PoE1 Trap: Talismans in PoE2 are 2H melee weapons taking Whetstones — never corrupted amulets! Whetstones do NOT scale item-granted skills."
+      "Whetstones scale the Talisman's local Physical Damage only — they do NOT scale item-granted skills (use GCPs on shapeshift skill gems)."
     ]
   },
   "mechanised-trap": {
-    name: "Traps / Mechanised Trap (1.0.0 Shadow Class)",
-    subtitle: "2H DEX/INT Shadow Weapon — Added Full Release 1.0.0",
+    name: "Traps / Mechanised Trap",
+    subtitle: "2H DEX/INT Shadow Weapon",
     category: "rare",
-    patch: "1.0.0 / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["20+ Base Types (Endgame: Mechanised Trap)", "Base Trap Limit: 7 (Patch 1.0.1)", "Cannot Attack Directly"],
     implicits: ["Mechanised Trap: +1 Cooldown Use"],
     explicits: [
       "Chase Weapon Damage/Crit Prefixes + Suffixes: +1–2 to Trap Limit (ilvl 70+), +2–5 to Level of all Trap Skills (ilvl 81), Cooldown Recovery (15–38%), Arming/Detonation Time, and AoE."
     ],
-    note: "Added alongside 1H/2H Swords (off-hand 1H Swords grant Parry) and high-crit Daggers in Patch 1.0.0."
+    note: "Shadow weapon class alongside 1H/2H Swords (off-hand 1H Swords grant Parry) and high-crit Daggers."
   },
   "caster-inherent-skill": {
     name: "Inherent Granted Skills (Wands, Staves, Sceptres)",
     subtitle: "Permanent Drop-Stamped Skill Level — Un-Levelable!",
     category: "gem",
-    patch: "0.2.0 / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Wands: Duelling / Siphoning / Attuned", "Staves: Gelid / Voltaic / Ashen", "Sceptres: Rattling / Stoic / Omen / Shrine"],
     explicits: [
       "Every caster base grants a built-in skill (e.g., Spellslinger, Power Siphon, Freezing Shards, Skeletal Warrior, Discipline, Malice).",
       "Inherent skills CANNOT be leveled with Uncut Skill Gems — their skill level (up to Level 20) is fixed permanently by the item's drop tier/ilvl!"
     ],
     warnings: [
-      "Arcanist's Etcher adds quality ONLY to this inherent skill — it NEVER scales Sceptre Spirit (fixed 0.2.0) or Spell Damage affixes."
+      "Arcanist's Etcher adds quality ONLY to this inherent skill — it NEVER scales Sceptre Spirit or Spell Damage affixes."
     ]
   },
   "vile-robe": {
     name: "Vile Robe & Premier Body Armours",
     subtitle: "Top Endgame Chest Chassis (Watch Move Speed Penalties!)",
     category: "rare",
-    patch: "0.2.0 / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Vile Robe: 171 ES (-3% MS)", "Sacramental Robe: 153 ES + ES Recharge", "Slipstrike Vest: 519 Ev (-3% MS)", "Soldier/Ornate/Utzaal Cuirass: 496 Ar (-5% MS)"],
     explicits: [
       "Huge base defences multiply with Triple-Defence local prefixes + 20%–30% Armourer's Scrap MORE quality.",
@@ -303,7 +300,7 @@ window.BASES_TOOLTIPS = {
     name: "Falconer's Jacket",
     subtitle: "Premier Hybrid Ev/ES Body Armour — Speed Implicit",
     category: "rare",
-    patch: "0.2.0 / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Requires Level 75", "Defence Type: Hybrid Evasion / Energy Shield"],
     implicits: ["5% increased Movement Speed"],
     explicits: [
@@ -314,10 +311,10 @@ window.BASES_TOOLTIPS = {
     name: "Tasalian Focus (Focus = Armour!)",
     subtitle: "Premier Lv 80 INT Off-Hand — Uses Armourer's Scrap",
     category: "magic",
-    patch: "1.0.0 Reworked",
+    patch: "Patch 1.0.1",
     props: ["Requires Level 80, 115 Int | Base ES: 91", "Quality Currency: Armourer's Scrap (NOT Etcher!)"],
     explicits: [
-      "Patch 1.0.0 moved '+1 to Level of all Spell Skills' (and Amanamu's Minion) to PREFIX and converted spell damage prefixes to '% more Spell Damage' (up to 20–21%).",
+      "Rolls '+1 to Level of all Spell Skills' (and Amanamu's Minion) as a PREFIX alongside multiplicative '% more Spell Damage' (up to 20–21%).",
       "Target +1 Skills + high % more Spell Damage + 250–400+ local ES + Cast Speed/Crit/Res."
     ],
     warnings: [
@@ -325,13 +322,13 @@ window.BASES_TOOLTIPS = {
     ]
   },
   "targe-shield": {
-    name: "Shields, Targes & Bucklers (1.0.0 Split)",
+    name: "Shields, Targes & Bucklers",
     subtitle: "4 Distinct Defensive Off-Hand Sub-Classes",
     category: "rare",
-    patch: "1.0.0 Rework",
+    patch: "Patch 1.0.1",
     props: ["Tower (STR): Raise Shield + Phys DR", "Crest (STR/INT): Raise Shield + ES", "Targe (STR/DEX): 25% Block + Parry", "Buckler (DEX): Evasion + Parry"],
     explicits: [
-      "Patch 1.0.0 introduced Targes (e.g., Golden Targe, Lv 80) combining Armour/Evasion with active Parry synergy.",
+      "Targes (e.g., Golden Targe, Lv 80) combine Armour/Evasion with active Parry synergy.",
       "Chase local % Block Chance, local Defences, Life, Additional Phys DR (up to 8% Tower), Deflection (Buckler/Targe), and high Res/Chaos Res."
     ],
     note: "Armourer's Scrap scales local Armour/Ev/ES/Runic Ward on shields, NEVER Block Chance."
@@ -340,7 +337,7 @@ window.BASES_TOOLTIPS = {
     name: "Breach Ring",
     subtitle: "Premier Endgame Ring — 40% Native Catalyst Cap",
     category: "rare",
-    patch: "0.2.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Base Catalyst Cap: 40%", "With Essence of the Breach: 60%", "With Vaal Catalysing Infuser: 70%*"],
     implicits: ["+20% to Maximum Quality"],
     explicits: [
@@ -352,7 +349,7 @@ window.BASES_TOOLTIPS = {
     name: "Refined Breach Ring",
     subtitle: "Genesis Tree Ring — 45% Native Catalyst Cap",
     category: "rare",
-    patch: "0.5.0 Added",
+    patch: "Genesis Tree",
     props: ["Base Catalyst Cap: 45%", "Source: 5% Genesis Tree birth (Refined Grip + Signet Wombgift)"],
     implicits: ["+25% to Maximum Quality"],
     explicits: [
@@ -363,7 +360,7 @@ window.BASES_TOOLTIPS = {
     name: "Dusk / Gloam / Penumbra / Tenebrous Rings",
     subtitle: "Special Affix-Shifting Ring Bases",
     category: "rare",
-    patch: "0.5.0 / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Dusk: +1P / -1S (4P+2S)", "Gloam: -1P / +1S (2P+4S)", "Penumbra: +2P / -2S (5P+1S)", "Tenebrous: -2P / +2S (1P+5S)"],
     explicits: [
       "The ONLY standard gear bases that break the normal 3 Prefix + 3 Suffix limit!",
@@ -374,7 +371,7 @@ window.BASES_TOOLTIPS = {
     name: "Stellar Amulet (Astramentis Chance Base)",
     subtitle: "Premier Attribute Amulet — Prime White Drop!",
     category: "rare",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Requires Level: 24 (Check ilvl with Alt!)", "World-Drop Chance Target: Astramentis"],
     implicits: ["+(5–7) to all Attributes"],
     explicits: [
@@ -387,7 +384,7 @@ window.BASES_TOOLTIPS = {
     name: "Solar Amulet",
     subtitle: "Premier Spirit Amulet Base",
     category: "rare",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Pairs With: T1 Countess' +47–50 Spirit Prefix (60–65 Total Spirit!)"],
     implicits: ["+(10–15) to Spirit"],
     explicits: [
@@ -397,31 +394,31 @@ window.BASES_TOOLTIPS = {
   },
   "enriched-amulets": {
     name: "Enriched Crimson & Enriched Bloodstone Amulets",
-    subtitle: "Patch 1.0.1 Bloodbound Rogues Exclusive Bases",
+    subtitle: "Bloodbound Rogues Exclusive Amulet Bases",
     category: "rare",
-    patch: "1.0.1 Added",
+    patch: "Patch 1.0.1",
     props: ["Source: Bloodbound Rogues Hunting Grounds (Patch 1.0.1)"],
     implicits: [
       "Enriched Crimson Amulet: (1.5–3)% Life Regenerated per second",
       "Enriched Bloodstone Amulet: (5–7)% increased Maximum Life"
     ],
     explicits: [
-      "Brand-new Patch 1.0.1 chase amulet bases offering rare percentage Life Regen and % Maximum Life implicits."
+      "Chase amulet bases offering rare percentage Life Regen and % Maximum Life implicits."
     ]
   },
   "belt-charm-slots": {
-    name: "Belt Charm Slot Implicit (Patch 1.0.0 Cap)",
+    name: "Belt Charm Slot Implicit",
     subtitle: "+1–2 Implicit Charm Slots · Max 6 Equipped Charms",
     category: "mechanic",
-    patch: "1.0.0 Standardized",
-    props: ["Implicit Breakpoint: ilvl 30+", "Belt Implicit Roll: Has (1–2) Charm Slots (rerollable via Divine Orb)", "No Belt Catalysts in PoE2"],
-    implicits: ["Has (1–2) Charm Slots (changed from 1–3 in Patch 1.0.0)"],
+    patch: "Patch 1.0.1",
+    props: ["Implicit Breakpoint: ilvl 30+", "Belt Implicit Roll: Has (1–2) Charm Slots (rerollable via Divine Orb)", "Belts have 0% Quality (No Belt Catalysts)"],
+    implicits: ["Has (1–2) Charm Slots"],
     explicits: [
-      "Patch 1.0.0 standardized Belt implicits to +1–2 Charm Slots while DOUBLING max total equipped Charms from 3 → 6!",
+      "Belts roll +1–2 Charm Slots as an implicit; players can equip up to 6 total Charms across all sources!",
       "Reach 3–6 equipped Charms via: 2-slot Belt + Act 2 Ancient Vows + Hunter's Talisman notable + Rune of Liberation + Idol of Maxarius + Bloodforged suffixes."
     ],
     warnings: [
-      "PoE1 Trap: Heavy Belt's implicit in PoE2 is Stun Threshold (20–30%), NOT Strength! And Utility/Fine Belts CANNOT be Chanced into boss/Abyss drops Ingenuity or Darkness Enthroned."
+      "Heavy Belt's implicit is (20–30)% increased Stun Threshold (and it is the Headhunter Chance base). Utility/Fine Belts CANNOT be Chanced into boss/Abyss drops Ingenuity or Darkness Enthroned."
     ]
   },
 
@@ -430,10 +427,10 @@ window.BASES_TOOLTIPS = {
     name: "Local vs. Global Modifiers ('Blue Numbers')",
     subtitle: "Why Local Mods Act Like Massive Multipliers",
     category: "mechanic",
-    patch: "1.0.0 Updated",
+    patch: "Patch 1.0.1",
     props: ["Visual Cue: Blue (augmented) headline stats at top of item card"],
     explicits: [
-      "LOCAL mods (% Phys, Flat Weapon Dmg, Weapon Attack Speed, 1.0.0 Local % Crit, Local Armour/Ev/ES/Runic Ward/Block) directly alter the item's top blue stats and multiply with Quality and your entire passive tree.",
+      "LOCAL mods (% Phys, Flat Weapon Dmg, Weapon Attack Speed, Local % Crit, Local Armour/Ev/ES/Runic Ward/Block) directly alter the item's top blue stats and multiply with Quality and your entire passive tree.",
       "GLOBAL mods (% Elemental Damage with Attacks on weapons, conditional mods, flat damage on rings/gloves/quivers) add to your character's big global pool instead."
     ],
     warnings: [
@@ -441,34 +438,34 @@ window.BASES_TOOLTIPS = {
     ]
   },
   "local-crit-100": {
-    name: "Local % Increased Critical Hit Chance (1.0.0)",
-    subtitle: "Martial Weapon Suffix Rework — T1 57–66% at ilvl 73",
+    name: "Local % Increased Critical Hit Chance",
+    subtitle: "Martial Weapon Suffix — T1 57–66% at ilvl 73",
     category: "rare",
-    patch: "1.0.0 Changed",
+    patch: "Patch 1.0.1",
     props: ["Slot: Martial Weapon Suffix", "T1 Roll: (57–66)% increased Local Crit (ilvl 73)"],
     explicits: [
-      "Patch 1.0.0 changed Martial Weapon local crit from flat '+X.XX%' to local '% increased Critical Hit Chance' — multiplying the weapon's native base crit directly before global crit applies!",
+      "Martial weapon local crit rolls as local '% increased Critical Hit Chance', multiplying the weapon's native base crit directly before global crit applies!",
       "Example: 60% increased local crit turns a 5% Sword into 8.0% base crit, or a 10% Shadow Dagger into an insane 16.0% base crit!"
     ],
-    note: "Pre-1.0.0 legacy weapons in Standard retain old flat crit rolls; verify weapon-specific crit pools on poe2db.tw."
+    note: "Verify weapon-specific crit pools on poe2db.tw."
   },
   "caster-prefix-rework": {
-    name: "Patch 1.0.0 Caster Weapon Prefix Rework",
-    subtitle: "+Spell Skills Moved to Prefix + '% more Spell Damage'",
+    name: "Caster Weapon Prefix Rules (+Skills & % More Spell)",
+    subtitle: "+Spell Skills in Prefix + Multiplicative '% more Spell Damage'",
     category: "gem",
-    patch: "1.0.0 Overhaul",
+    patch: "Patch 1.0.1",
     props: ["Wands: +3 All Spell (P) & 52–57% more Spell (P)", "Staves: +4 All Spell (P) & 88–99% more Spell (P)", "Focuses: +1 All Spell (P) & 20–21% more Spell (P)"],
     explicits: [
-      "Full Release 1.0.0 moved '+Level of all Spell Skills' on Wands, Staves, and Focuses (and Sceptre +4 Minion) from Suffix into PREFIX!",
-      "Spell damage prefixes were upgraded to multiplicative '% more Spell Damage' — making them dramatically stronger than generic passive-tree 'increased' damage."
+      "'+Level of all Spell Skills' on Wands, Staves, and Focuses (and Sceptre +4 Minion) rolls as a PREFIX!",
+      "Spell damage prefixes roll multiplicative '% more Spell Damage' — dramatically stronger than generic passive-tree 'increased' damage."
     ],
-    note: "Amulets (+3), Helmets (+2 Minion), Gloves (+2 Melee), Quivers (+2 Proj), Bows/Spears (+4), and 2H Melee/Traps (+5) kept +Skill Levels as SUFFIXES!"
+    note: "Amulets (+3), Helmets (+2 Minion), Gloves (+2 Melee), Quivers (+2 Proj), Bows/Spears (+4), and 2H Melee/Traps (+5) roll +Skill Levels as SUFFIXES!"
   },
   "double-rarity": {
     name: "Double Item Rarity (Prefix + Suffix Stacking)",
     subtitle: "Special PoE2 Affix Rule — Rings, Amulets & Helmets",
     category: "rare",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Prefix Family: ItemFoundRarityIncreasePrefix (Pirate's / Hoarder's)", "Suffix Family: ItemFoundRarityIncrease (of Plunder → of Windfall)"],
     explicits: [
       "'% increased Rarity of Items found' can roll as BOTH a Prefix AND a Suffix on Rings, Amulets, and Helmets (Suffix-only on Gloves/Boots).",
@@ -482,7 +479,7 @@ window.BASES_TOOLTIPS = {
     name: "Ring Speed Quirk (Cast Speed Only!)",
     subtitle: "Rare Rings Roll Cast Speed, NOT Generic Attack Speed",
     category: "magic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Ring Suffix: up to ~21–24% Cast Speed", "Attack Speed Slots: Weapons, Gloves, Quivers"],
     explicits: [
       "Rare Rings can roll high Cast Speed as a Suffix, but CANNOT naturally roll generic Attack Speed as a standard explicit affix.",
@@ -493,7 +490,7 @@ window.BASES_TOOLTIPS = {
     name: "Surpassing Additional Projectile (Bows)",
     subtitle: "Endgame Bow Multiplier — Gemini Implicit + ilvl 82 Suffix",
     category: "rare",
-    patch: "1.0.0 / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Gemini Bow Implicit: +50% Surpassing chance", "Bow Suffix: of the Multitude (ilvl 82)", "Also rolls on Quivers"],
     explicits: [
       "Grants a Surpassing chance for Bow Attacks to fire an additional projectile (percentages above 100% guarantee +1 and give a chance for +2!)."
@@ -503,11 +500,11 @@ window.BASES_TOOLTIPS = {
     name: "Jewels & Time-Lost Jewels (Max 4 Mods!)",
     subtitle: "Passive Tree Sockets — 2P + 2S Cap & Refined Catalysts",
     category: "magic",
-    patch: "0.5.0 / 0.5.4b",
+    patch: "Patch 1.0.1",
     props: ["Rare Cap: 4 Mods (2P + 2S) — NEVER 6!", "Base Types: Ruby (STR), Emerald (DEX), Sapphire (INT), Time-Lost"],
     explicits: [
       "Time-Lost Jewels boost allocated Small Passives and Notables in their tree radius.",
-      "Golden Rule: Match 3–4 mods to ONE build AND ONE Refined Catalyst tag (20% cap, fixed for Time-Lost Jewels in 0.5.4b)."
+      "Golden Rule: Match 3–4 mods to ONE build AND ONE Refined Catalyst tag (20% cap)."
     ],
     note: "Recycle mismatched 4-mod junk jewels 3-to-1 at the Forgemaster's Bench!"
   },
@@ -515,7 +512,7 @@ window.BASES_TOOLTIPS = {
     name: "Modifier Tags (Grey Alt-Tooltip Keywords)",
     subtitle: "How Catalysts, Essences & Omens Read Your Item",
     category: "mechanic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Examples: Physical, Fire, Cold, Lightning, Chaos, Attack, Caster, Life, Mana, Defences, Speed, Attribute, Minion"],
     explicits: [
       "Hold Alt to see the grey tags beside each modifier's tier header.",
@@ -528,19 +525,19 @@ window.BASES_TOOLTIPS = {
     name: "Orb of Transmutation",
     subtitle: "Tier 1 Starter Orb — Normal → 1-Mod Magic",
     category: "currency",
-    patch: "0.3.0 Greater/Perfect",
+    patch: "Patch 1.0.1",
     props: ["Standard: Min Mod Lvl 1", "Greater: Min Mod Lvl 44", "Perfect: Min Mod Lvl 70"],
     explicits: [
       "Upgrades a Normal (white) item into a Magic (blue) item with 1 random modifier.",
       "Use Greater or Perfect Transmutations on clean ilvl 81–82+ white bases to cut out low-tier filler mods right on step 1!"
     ],
-    note: "No Orb of Alteration exists in PoE2 — test fresh white drops cheaply and move on if it misses."
+    note: "Test fresh white drops cheaply and walk away if early rolls miss."
   },
   "orb-of-augmentation": {
     name: "Orb of Augmentation",
     subtitle: "Tier 1 Starter Orb — 1-Mod Magic → 2-Mod Magic",
     category: "currency",
-    patch: "0.3.0 Greater/Perfect",
+    patch: "Patch 1.0.1",
     props: ["Standard: Min Mod Lvl 1", "Greater: Min Mod Lvl 44", "Perfect: Min Mod Lvl 70"],
     explicits: [
       "Adds a 2nd modifier (matching the open Prefix or Suffix slot) to a 1-mod Magic item.",
@@ -551,7 +548,7 @@ window.BASES_TOOLTIPS = {
     name: "Regal Orb",
     subtitle: "Tier 1 Starter Orb — Magic → 3-Mod Rare",
     category: "currency",
-    patch: "0.3.0 Greater/Perfect",
+    patch: "Patch 1.0.1",
     props: ["Standard: Min Mod Lvl 1", "Greater: Min Mod Lvl 35", "Perfect: Min Mod Lvl 50", "10 Regal Shards = 1 Orb"],
     explicits: [
       "Upgrades a Magic (blue) item into a Rare (yellow) item, preserving existing mods and adding 1 random modifier.",
@@ -562,7 +559,7 @@ window.BASES_TOOLTIPS = {
     name: "Exalted Orb",
     subtitle: "Core PoE2 Slam Orb — Adds 1 Mod to a Rare",
     category: "currency",
-    patch: "0.3.0 Greater/Perfect",
+    patch: "Patch 1.0.1",
     props: ["Standard: Min Mod Lvl 1", "Greater: Min Mod Lvl 35", "Perfect: Min Mod Lvl 50"],
     explicits: [
       "Adds 1 random modifier to a Rare item with an open Prefix or Suffix (up to 3P + 3S max on gear, 2P + 2S on jewels).",
@@ -574,7 +571,7 @@ window.BASES_TOOLTIPS = {
     name: "Orb of Alchemy",
     subtitle: "Direct Rare Shortcut — Normal OR Magic → 4-Mod Rare",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Targets: Normal (White) OR Magic (Blue)", "No Greater/Perfect Alchemy Exists"],
     explicits: [
       "Upgrades a Normal or Magic item directly into a 4-modifier Rare item.",
@@ -583,9 +580,9 @@ window.BASES_TOOLTIPS = {
   },
   "greater-perfect-orbs": {
     name: "Greater & Perfect Currency Orbs",
-    subtitle: "Minimum Modifier Level Floors (Added Patch 0.3.0)",
+    subtitle: "Minimum Modifier Level Floors",
     category: "currency",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Transmute & Augment: Greater = Lvl 44 | Perfect = Lvl 70", "Regal, Exalt & Chaos: Greater = Lvl 35 | Perfect = Lvl 50"],
     explicits: [
       "Enforce a guaranteed Minimum Modifier Level FLOOR on the newly rolled stat, blocking low-level Act 1 filler rolls on endgame bases."
@@ -598,10 +595,10 @@ window.BASES_TOOLTIPS = {
     name: "Chaos Orb (PoE2 Surgical Swap)",
     subtitle: "Removes 1 Random Mod & Adds 1 Random Mod — Never Wipes!",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Standard: Lvl 1+ | Greater: Lvl 35+ | Perfect: Lvl 50+", "Respects Fractured Golden Mods"],
     explicits: [
-      "Unlike PoE1, a PoE2 Chaos Orb NEVER wipes an entire Rare item — it surgically removes 1 random non-fractured modifier and adds 1 random modifier.",
+      "A PoE2 Chaos Orb NEVER wipes an entire Rare item — it surgically removes 1 random non-fractured modifier and adds 1 random modifier.",
       "Combines with Omen of Whittling (removes lowest-lvl mod) or Sinistral/Dextral Erasure (removes Prefix/Suffix only)."
     ]
   },
@@ -609,7 +606,7 @@ window.BASES_TOOLTIPS = {
     name: "Orb of Annulment",
     subtitle: "Surgical Removal — Removes 1 Random Mod",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Respects Fractured Golden Mods", "Pairs With: Sinistral/Dextral Annulment & Omen of Light"],
     explicits: [
       "Removes 1 random non-fractured modifier from a Magic or Rare item to free up an open crafting slot.",
@@ -620,7 +617,7 @@ window.BASES_TOOLTIPS = {
     name: "Divine Orb",
     subtitle: "Rerolls Numeric Values Within Current Tiers",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Never Changes Modifier Tiers or Fractured Values", "Pairs With: Omen of the Blessed / Omen of Sanctification"],
     explicits: [
       "Randomizes numeric rolls within each modifier's existing tier bracket (also rerolls ilvl 30+ Belt Charm Slots within 1–2).",
@@ -631,7 +628,7 @@ window.BASES_TOOLTIPS = {
     name: "Orb of Chance",
     subtitle: "Normal (White) → World-Drop Chase Unique Gamble",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["10 Chance Shards = 1 Orb (Disenchant junk Uniques!)", "Target: Normal (White) Items ONLY"],
     explicits: [
       "Attempts to transform a white base into a global world-drop Unique on that exact base (or destroys it): White Stellar Amulet → Astramentis; Heavy Belt → Headhunter; Gold Amulet → Eye of Chayula.",
@@ -642,24 +639,24 @@ window.BASES_TOOLTIPS = {
     ]
   },
   "fracturing-orb": {
-    name: "Fracturing Orb (1.0.0 Rule)",
+    name: "Fracturing Orb",
     subtitle: "Permanently Locks 1 Random Ordinary Modifier in Gold",
     category: "fractured",
-    patch: "1.0.0 Updated",
+    patch: "Patch 1.0.1",
     props: ["Minimum Requirement: ≥4 Ordinary Fracturable Modifiers", "Source: Corrupted/Cleansed Endgame Mechanics"],
     fractured: "Locks 1 random ordinary explicit mod permanently (25% shot on a 4-mod Rare)",
     explicits: [
       "Once locked in gold, no Chaos, Annul, Essence, or Divine Orb can ever alter that modifier."
     ],
     warnings: [
-      "Patch 1.0.0 Rule: Desecrated modifiers CANNOT be fractured AND no longer count toward the 4-mod minimum (closing the old 3-ordinary + 1-Desecrated trick)!"
+      "Desecrated modifiers CANNOT be fractured and do not count toward the 4-mod minimum!"
     ]
   },
   "artificers-orb": {
     name: "Artificer's Orb & Shards",
     subtitle: "Adds Augment / Rune Sockets to Gear",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["10 Artificer's Shards = 1 Orb", "Source: Salvage Bench (1 Shard per socket)"],
     explicits: [
       "Adds an Augment socket to martial weapons or armour up to standard limits (typically 1 on 1H/helm/gloves/boots; 2 on 2H/body armour).",
@@ -671,7 +668,7 @@ window.BASES_TOOLTIPS = {
     name: "Orb of Extraction",
     subtitle: "Recovers Valuable Non-Socket-Bound Augments",
     category: "currency",
-    patch: "0.5.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Trade-off: Destroys Host Item to Save Socketed Runes/Idols"],
     explicits: [
       "Destroys the equipped item to recover its socketed Runes, Soul Cores, or Azmeri Idols intact."
@@ -684,7 +681,7 @@ window.BASES_TOOLTIPS = {
     name: "Vaal Orb (Final Corruption Gamble)",
     subtitle: "Irreversible Endgame Finisher — Stamps 'Corrupted'",
     category: "corrupted",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Always Step 4 (Final Lock Step!)"],
     corrupted: "Corrupted — Permanently Blocks Normal Crafting",
     explicits: [
@@ -696,7 +693,7 @@ window.BASES_TOOLTIPS = {
     name: "Architect's Orb",
     subtitle: "Atziri's Temple — Double-Corrupt Already-Corrupted Gear",
     category: "corrupted",
-    patch: "0.4.0+",
+    patch: "Atziri's Temple",
     props: ["Target: Already-Corrupted Gear or Jewels", "Odds: 50% Destroy / 50% Add 2nd Corrupted Enchantment"],
     corrupted: "High-Risk 50/50 Double-Corruption Finisher",
     explicits: [
@@ -707,7 +704,7 @@ window.BASES_TOOLTIPS = {
     name: "Hinekora's Lock",
     subtitle: "Mirror-Tier Foresight Currency — Beginners: SELL IT!",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Effect: Previews Exact Outcome of Next Currency Click"],
     explicits: [
       "Lets mirror-tier crafters preview the exact result of their next Vaal Orb, Vaal Infuser, Fracturing Orb, or Sanctification before committing."
@@ -719,17 +716,17 @@ window.BASES_TOOLTIPS = {
 
   /* ==================== 5. ESSENCES, ALLOYS, BONES, CATALYSTS & QUALITY (11) ==================== */
   "essences-rework": {
-    name: "Reworked Essences (Magic → Rare ONLY!)",
-    subtitle: "Guaranteed Fixed Modifiers — Overhauled Patch 0.3.0",
+    name: "Essences (Magic → Rare ONLY!)",
+    subtitle: "Guaranteed Fixed Modifiers & 1-Crafted-Modifier Cap",
     category: "currency",
-    patch: "0.3.0 / 0.5.0 Cap",
+    patch: "Patch 1.0.1",
     props: ["Lesser / Normal / Greater: Magic → Rare ONLY", "Perfect / Corrupted: Swap 1 Mod on Rare", "Cap: 1 Crafted Modifier per Item"],
     explicits: [
       "Lesser, Normal, and Greater Essences ONLY work on Magic (blue) items — they upgrade Magic → Rare with a guaranteed slot-specific modifier (NOT on White bases!).",
       "Perfect & Corrupted Essences (Hysteria, Horror [60% Augment effect], Delirium, Insanity, Abyss, Breach) remove 1 random mod on a Rare and add an elite Crafted Modifier."
     ],
     warnings: [
-      "1 Crafted Modifier Cap (0.5.0+): Essences and Alloys share ONE Crafted Modifier slot per item (separate from the 1-Desecrated-mod limit)."
+      "1 Crafted Modifier Cap: Essences and Alloys share ONE Crafted Modifier slot per item (separate from the 1-Desecrated-mod limit)."
     ],
     note: "Always Augment a 1-mod Magic item to 2 good mods BEFORE applying a Lesser/Normal/Greater Essence!"
   },
@@ -737,34 +734,34 @@ window.BASES_TOOLTIPS = {
     name: "Essence of the Breach",
     subtitle: "Corrupted Essence — Fractured +20% Max Quality on Rare Jewellery",
     category: "fractured",
-    patch: "1.0.0 Fractured",
+    patch: "Patch 1.0.1",
     props: ["Target: Rare Rings & Amulets ONLY (Not Uniques)", "Req. Level: 57"],
-    fractured: "Jewellery: +20% to Maximum Quality (Fractured in Patch 1.0.0)",
+    fractured: "Jewellery: +20% to Maximum Quality (Fractured)",
     explicits: [
       "Removes 1 random mod on a Rare Ring or Amulet and adds a Fractured +20% Max Quality prefix — unlocking 40% standard jewellery (pushing +3 Spell/Minion Skill amulets to +4 at ≥34% Catalyst Q!)."
     ]
   },
   "sanguar-essences": {
     name: "Bloodbound Essence & Essence of the Sanguar",
-    subtitle: "Patch 1.0.1 Conquerors Corrupted Essences",
+    subtitle: "Conquerors Corrupted Essences (Patch 1.0.1)",
     category: "corrupted",
-    patch: "1.0.1 Added",
+    patch: "Conquerors 1.0.1",
     props: ["Target: Rare Weapons (Swaps 1 Random Mod)", "Shares 1-Crafted-Modifier Cap"],
     explicits: [
       "Bloodbound Essence (Rare Martial Weapon Suffix): Critical Hits inflict Corrupted Blood.",
       "Essence of the Sanguar (Rare Wand / Staff Suffix): Empowered Spells inflict Corrupted Blood."
     ],
-    note: "Added in Patch 1.0.1; pairs with Omen of Dextral Crystallisation to target Suffixes safely."
+    note: "Pairs with Omen of Dextral Crystallisation to target Suffixes safely."
   },
   "alloys-crafted-cap": {
     name: "Alloys & The 1-Crafted-Modifier Cap",
-    subtitle: "Rare Mod-Swapping Currencies (Patch 0.5.0+)",
+    subtitle: "Rare Mod-Swapping Currencies",
     category: "currency",
-    patch: "0.5.0 / 1.0.0 Omen",
+    patch: "Patch 1.0.1",
     props: ["Examples: Runic, Adaptive, & Celestial Alloys", "Target: Rare Items (Swaps 1 Random Mod)"],
     explicits: [
       "Work like Perfect Essences on Rare gear to swap 1 random modifier for a unique guaranteed Crafted Modifier.",
-      "Patch 1.0.0 updated Omen of Sinistral/Dextral Crystallisation so it now works with Alloys as well as Perfect/Corrupted Essences!"
+      "Omen of Sinistral/Dextral Crystallisation works with both Alloys and Perfect/Corrupted Essences!"
     ],
     warnings: [
       "Shares the strict 1-Crafted-Modifier limit with Essences — an item cannot hold both an Essence crafted mod and an Alloy crafted mod at once."
@@ -774,7 +771,7 @@ window.BASES_TOOLTIPS = {
     name: "Abyssal Bones (Desecration Crafting)",
     subtitle: "Gnawed (≤64) · Preserved (Uncapped) · Ancient (Endgame)",
     category: "sanctified",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Jawbone: Weapons/Quivers | Rib: Armour | Collarbone: Jewellery | Cranium: Jewels"],
     explicits: [
       "Apply slot-matched Bones to a Rare item to infuse 1 hidden Desecrated modifier (keep an open slot so it doesn't overwrite a good stat!).",
@@ -785,7 +782,7 @@ window.BASES_TOOLTIPS = {
     name: "Well of Souls (Act 2 Unveiling)",
     subtitle: "Mastodon Badlands → Lightless Passage",
     category: "mechanic",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Choice: Pick 1 of 3 Revealed Lich Modifiers", "Lich Pools: Amanamu, Kurgal, Ulaman"],
     explicits: [
       "Unveils hidden Abyssal Desecrated modifiers (e.g., 'of Kurgal' +(3–5)% Skill Quality on Amulets).",
@@ -796,10 +793,10 @@ window.BASES_TOOLTIPS = {
     name: "Standard Catalysts (13 Families — Genesis Tree)",
     subtitle: "Rings & Amulets ONLY — NOT Belts!",
     category: "currency",
-    patch: "0.5.0 / 0.5.2 Necrotic",
-    props: ["Cap: 20% Std / 40% Breach / 45% Refined Breach", "Farm: Exclusively Genesis Tree (0.5.0+)"],
+    patch: "Genesis Tree",
+    props: ["Cap: 20% Std / 40% Breach / 45% Refined Breach", "Farm: Exclusively Genesis Tree"],
     explicits: [
-      "13 tag-specific families (incl. 0.5.2 Necrotic for Minions) add +1% increased magnitude per 1% Q (always floored down!).",
+      "13 tag-specific families (incl. Necrotic for Minions) add +1% increased magnitude per 1% Q (always floored down!).",
       "Flagship Breakpoint: ≥34% Sibilant (Caster) or Necrotic (Minion) Catalyst turns +3 Skill Amulets into +4!"
     ],
     warnings: [
@@ -810,32 +807,30 @@ window.BASES_TOOLTIPS = {
     name: "Refined Catalysts (All 13 Jewel Families)",
     subtitle: "Regular & Time-Lost Jewels — Up to 20% Quality",
     category: "currency",
-    patch: "0.5.0 / 0.5.4b Fixed",
+    patch: "Genesis Tree",
     props: ["Targets: Regular & Time-Lost Jewels", "Farm: Exclusively Genesis Tree"],
     explicits: [
       "Scales every modifier sharing 1 matching tag on a Jewel up to 20% (making single-tag 3–4 mod jewels exponentially stronger).",
-      "Patch 0.5.4b fixed Time-Lost Jewel passive tree scaling with Refined Catalysts."
+      "Scales both direct jewel modifiers and allocated passive tree nodes in Time-Lost Jewel radius."
     ]
   },
   "liquid-emotions": {
-    name: "Liquid Emotions (fka Distilled Emotions)",
-    subtitle: "Amulet Instilling (Anoints) & Jewel Crafting",
+    name: "Liquid Emotions",
+    subtitle: "Amulet Instilling (Anoints) & Basic Jewel Crafting",
     category: "currency",
-    patch: "0.3.0 / 0.4.0 Changed",
+    patch: "Patch 1.0.1",
     props: ["Amulets: 3 Emotions → Free Instilled Notable", "Jewels: Single Emotion → Guaranteed Mod"],
     explicits: [
       "Instills a free Notable Passive directly onto an Amulet above the divider (does NOT consume Prefix/Suffix slots and can be freely overwritten later).",
-      "Single Liquid Emotions craft guaranteed modifiers onto Jewels."
+      "Single Liquid Emotions craft guaranteed modifiers onto Basic Jewels."
     ],
-    warnings: [
-      "Outdated Guide Trap: Liquid Emotions STOPPED instilling Waystones in Patch 0.4.0! Endgame Delirium maps use Precursor Tablets instead."
-    ]
+    note: "Endgame Delirium maps use Precursor Tablets; save Liquid Emotions for Amulet Instills and Basic Jewels."
   },
   "quality-currencies": {
     name: "Standard Quality Currencies (Know Your Targets!)",
     subtitle: "Whetstone · Scrap · Etcher · Bauble (20% Standard Cap)",
     category: "currency",
-    patch: "0.2.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Whetstone: Martial + Talismans (+1% MORE Phys)", "Scrap: Armour + Shields + Focuses (+1% MORE Def/Ward)", "Etcher: Wands/Staves/Sceptres (Skill Q only)", "Bauble: Life/Mana Flasks ONLY (+1% MORE Recov)"],
     explicits: [
       "Weapon Phys, Armour/Focus Defences, and Flask Recovery quality are multiplicative MORE bonuses in PoE2!"
@@ -845,14 +840,14 @@ window.BASES_TOOLTIPS = {
     ]
   },
   "vaal-infusers": {
-    name: "The 4 Split Vaal Infusers (Atziri's Temple)",
+    name: "The 4 Vaal Infusers (Atziri's Temple)",
     subtitle: "Over-Quality Push (+10% Above Max Cap)",
     category: "corrupted",
-    patch: "0.5.0 Split / 1.0.0 50%",
+    patch: "Atziri's Temple",
     props: ["4 Types: Blacksmith's, Armourer's, Arcanist's, Catalysing", "Requires: Item already at ≥ Max Quality"],
     corrupted: "Escalating Corruption Risk Above 20% (Never Bricks Mods)",
     explicits: [
-      "Pushes quality +10% beyond standard cap (20% → 30%, or 40%-max 1H Maces → 50% under Patch 1.0.0's raised 50% cap).",
+      "Pushes quality +10% beyond standard cap (20% → 30%, or 40%-max 1H Maces → 50% matching the 50% item quality hard cap).",
       "Failure simply stamps Corrupted without touching affixes — always Infuse blank/cheap bases BEFORE spending big currency on affixes!"
     ]
   },
@@ -862,10 +857,10 @@ window.BASES_TOOLTIPS = {
     name: "Salvage Bench (Act 1: Renly)",
     subtitle: "Recycle Quality & Socketed Gear — Including Corrupted!",
     category: "mechanic",
-    patch: "0.1.1 / 0.5.0 Catalysts",
+    patch: "Patch 1.0.1",
     props: ["Unlock: Act 1 'Finding the Forge'", "Quality Yield: floor(Q/5) + remainder chance", "Socket Yield: 1 Artificer's Shard / socket"],
     explicits: [
-      "Accepts Normal, Magic, Rare, and CORRUPTED gear with Quality or Sockets, plus quality Flasks/Charms (0.1.1+) and Catalyzed Rings/Amulets (0.5.0+).",
+      "Accepts Normal, Magic, Rare, and CORRUPTED gear with Quality or Sockets, plus quality Flasks/Charms and Catalyzed Rings/Amulets.",
       "Buy vendor items matching '\"quality\"' in town for Gold and Salvage them for cheap Whetstones/Scraps/Etchers!"
     ],
     warnings: [
@@ -876,7 +871,7 @@ window.BASES_TOOLTIPS = {
     name: "Disenchanting (Town Caster NPCs)",
     subtitle: "Una · Zarka · Servi — Turn Junk Uniques into Chance Shards!",
     category: "mechanic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Magic → 1 Transmute Shard", "Rare → 1–2 Regal Shards (2 if 6 mods)", "Unique → 1–2 Chance Shards (2 if 6+ mods)", "10 Shards = 1 Full Orb"],
     explicits: [
       "Always Disenchant unwanted Uniques to stockpile Chance Shards for Orb of Chance gambles on Exceptional bases (e.g., white Stellar Amulets & Heavy Belts)."
@@ -887,9 +882,9 @@ window.BASES_TOOLTIPS = {
   },
   "forgemasters-bench": {
     name: "Forgemaster's Bench (3-to-1 Station)",
-    subtitle: "Act 3 'Treasures of Utzaal' — Renamed in Patch 1.0.0",
+    subtitle: "Act 3 'Treasures of Utzaal'",
     category: "mechanic",
-    patch: "1.0.0 Renamed",
+    patch: "Patch 1.0.1",
     props: ["Input: 3 Identical Uncorrupted Same-Base & Rarity Items", "Waystones: 3 Same-Tier → +1 Tier Waystone"],
     explicits: [
       "Combines 3 matching items (Rings, Amulets, Rares, Jewels, Flasks, Charms) into 1 fresh rolled item, or upgrades 3 same-tier Waystones / Runes / Essences / Catalysts / Emotions."
@@ -897,13 +892,13 @@ window.BASES_TOOLTIPS = {
     warnings: [
       "CRITICAL ilvl RULE: Output gear inherits the LOWEST ilvl of the 3 inputs! Mixing one ilvl 28 ring with two ilvl 82 rings bricks the result down to ilvl 28!"
     ],
-    note: "Formerly called the Reforging Bench prior to 1.0.0 — distinct from Varric's new Reforging Bench!"
+    note: "Distinct from Act 1's Varric's Reforging Bench!"
   },
   "varrics-reforging-bench": {
-    name: "Varric's Reforging Bench (1.0.0 Conquerors)",
+    name: "Varric's Reforging Bench (Conquerors)",
     subtitle: "Targeted Single-Item Fractured Reforging — Act 1 'Forged in Blood'",
     category: "fractured",
-    patch: "1.0.0 / 1.0.0c",
+    patch: "Conquerors 1.0.1",
     props: ["One-Shot Rule: Once per Item (Cannot Already Be Fractured)", "Distinct From 3-to-1 Forgemaster's Bench!"],
     fractured: "Marked unwanted mods are replaced with random permanently Fractured rolls",
     explicits: [
@@ -913,9 +908,9 @@ window.BASES_TOOLTIPS = {
   },
   "forgemarks-bloodvials": {
     name: "Forgemarks, Sanguar Materials & Bloodvials",
-    subtitle: "Patch 1.0.0 / 1.0.0c Conquerors Bench Currencies",
+    subtitle: "Conquerors Reforging Currencies",
     category: "fractured",
-    patch: "1.0.0c Renamed",
+    patch: "Conquerors 1.0.1",
     props: ["Reroll Marks: Crimson/Sovereign Iron, Scarlet Hide, Vermilion Gold", "Upgrade Marks (≤ilvl 35): Sanguar Resin / Thread / Oil", "Endgame (ilvl 65+): Bloodvials (Suffix-Only)"],
     explicits: [
       "Sanguar Resin (Weapons/Quivers), Sanguar Thread (Armour/Belts), and Sanguar Oil (Rings/Amulets) upgrade a chosen modifier's tier by +1 on ≤ilvl 35 gear before locking it.",
@@ -926,7 +921,7 @@ window.BASES_TOOLTIPS = {
     name: "Verisium Anvil (NPC Farrow)",
     subtitle: "Expedition Runeforging — Always Do Step 1 FIRST!",
     category: "warning",
-    patch: "0.5.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Quest: Farrow's 'The Runeseeker'", "Cannot Target: Corrupted, Mirrored, or Sanctified Items"],
     explicits: [
       "Spends Verisium to add Runic Ward to armour/shields/focuses or upgrade low-level Uniques to higher-tier bases."
@@ -939,7 +934,7 @@ window.BASES_TOOLTIPS = {
     name: "Ange — Merchant's Tabs & Currency Exchange",
     subtitle: "Act 4 / Hideout — Offline Async Trade & Instant Stackables",
     category: "mechanic",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Quick Shop Hotkey: Ctrl + Alt + Click Ange", "Seller Gold Fee: 0 Gold! (Buyer Pays Gold Fee)"],
     explicits: [
       "Merchant's Tabs: List priced gear, Uniques, Jewels, and Waystones that buyers purchase INSTANTLY even while you are offline!",
@@ -951,7 +946,7 @@ window.BASES_TOOLTIPS = {
     name: "The Market ('/' In-Game Browser)",
     subtitle: "Official Price-Checking & Instant Buying ('Secure Item')",
     category: "mechanic",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Hotkey: Press '/' Anywhere In-Game", "Buy Action: 'Secure Item' → Auto-Teleport to Seller's Ange"],
     explicits: [
       "Search comparable bases + your top 2–3 stats in seconds to price-check drops before deciding to sell, craft, or disenchant.",
@@ -962,7 +957,7 @@ window.BASES_TOOLTIPS = {
     name: "Free Instant Mass-Identify (Ctrl + Left-Click)",
     subtitle: "The Hooded One (Campaign) · Doryani (Endgame/Hideout)",
     category: "mechanic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Hotkey: Ctrl + Left-Click NPC", "Cost: 0 Gold / 0 Scrolls of Wisdom"],
     explicits: [
       "Identifies every single unidentified item in your inventory in one instant click for FREE — stop burning Scrolls of Wisdom one by one in town!"
@@ -972,7 +967,7 @@ window.BASES_TOOLTIPS = {
     name: "FilterBlade.xyz & NeverSink#3349",
     subtitle: "Cloud-Synced PoE2 Loot Filters — PC, PS5 & Xbox!",
     category: "mechanic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Enable In-Game: Options → Game → Guidance → Item Filter", "Progression: Regular/Semi-Strict → Strict → Very/Uber Strict"],
     explicits: [
       "Solves 80% of drop triage automatically by color-coding Tier 2–5 drops, Exceptional white bases, ilvl 81–82+ meta bases, Salvage fodder, and high-value Omens/Orbs.",
@@ -980,7 +975,7 @@ window.BASES_TOOLTIPS = {
     ]
   },
 
-  /* ==================== 7. KEY OMENS & REMOVED TRAPS (8) ==================== */
+  /* ==================== 7. KEY ACTIVE OMENS (6) ==================== */
   "omen-of-whittling": {
     name: "Omen of Whittling",
     subtitle: "Active Ritual Omen — Surgical Low-Tier Chaos Removal",
@@ -1019,8 +1014,8 @@ window.BASES_TOOLTIPS = {
     name: "Omen of Sinistral / Dextral Crystallisation",
     subtitle: "Active Ritual Omen — Safe Essence & Alloy Swaps",
     category: "currency",
-    patch: "1.0.0 Alloy Support",
-    props: ["Pairs With: Perfect Essence, Corrupted Essence, OR Alloy (added 1.0.0)"],
+    patch: "Active 1.0.1",
+    props: ["Pairs With: Perfect Essence, Corrupted Essence, OR Alloy"],
     explicits: [
       "Forces your next Perfect/Corrupted Essence or Alloy to remove a Prefix (Sinistral) or Suffix (Dextral) only when swapping in its guaranteed Crafted Modifier."
     ]
@@ -1044,30 +1039,6 @@ window.BASES_TOOLTIPS = {
     sanctified: "Multiplies explicit rolls by 78%–122% and permanently stamps Sanctified",
     warnings: [
       "Always finish Quality, Catalysts, Sockets, Runes, and Amulet Instills BEFORE Sanctifying!"
-    ]
-  },
-  "removed-recombinator": {
-    name: "REMOVED: Expedition Recombinator & Omen of Recombination",
-    subtitle: "Outdated 0.2–0.4 Guide Trap — Deleted in Patch 0.5.0!",
-    category: "corrupted",
-    patch: "REMOVED 0.5.0",
-    corrupted: "DISABLED / DELETED — Does NOT Exist in Patch 1.0.1",
-    explicits: [
-      "Grinding Gear Games disabled the Expedition Recombinator bench and deleted Omen of Recombination on login in Patch 0.5.0 (Return of the Ancients)."
-    ],
-    warnings: [
-      "Do NOT hoard mediocre 1-mod Magic items expecting to recombine them — ignore older 0.2.0–0.4.0 YouTube guides!"
-    ]
-  },
-  "removed-homogenising": {
-    name: "REMOVED: Homogenising & Waystone Chaotic Omens",
-    subtitle: "Outdated Crafting Guide Traps — Disabled 0.4.0 / 1.0.0",
-    category: "corrupted",
-    patch: "REMOVED 0.4.0 / 1.0.0",
-    corrupted: "NO LONGER DROP IN PATCH 1.0.1",
-    explicits: [
-      "Omen of Homogenising Exaltation & Coronation were disabled from dropping in Patch 0.4.0 (legacy Standard copies only).",
-      "Omen of Chaotic Rarity / Quantity / Monsters / Effectiveness (Waystone Omens) were removed in Patch 1.0.0's Atlas overhaul."
     ]
   }
 };
@@ -1142,7 +1113,7 @@ window.FATE_MATRIX_DATA = [
     num: 4,
     fate: bt("salvage-bench", "Salvage Bench"),
     badgeClass: "badge-yes",
-    when: `Any gear with <strong>Quality</strong> or <strong>Sockets</strong> (incl. ${bt("corrupted-tag", "Corrupted")}), quality Flasks/Charms (0.1.1+), and Catalyzed Rings/Amulets (0.5.0+).`,
+    when: `Any gear with <strong>Quality</strong> or <strong>Sockets</strong> (incl. ${bt("corrupted-tag", "Corrupted")}), quality Flasks/Charms, and Catalyzed Rings/Amulets.`,
     output: `<span class="mono">floor(Q/5)</span> + remainder chance for ${bt("quality-currencies", "Quality Currency")}; portion of Catalysts; <strong>1 Artificer's Shard/socket</strong>.`,
     watchout: `<strong>Gems are rejected.</strong> Permanently destroys item &amp; socketed Runes with <strong>no buyback</strong> — never Salvage a junk Unique!`
   },
@@ -1167,7 +1138,7 @@ window.FATE_MATRIX_DATA = [
     fate: "Vendor for Gold / Leave",
     badgeClass: "badge-low",
     when: "Plain junk with no quality, no sockets, no high-ilvl crafting potential, and healthy shard reserves.",
-    output: "<strong>Gold</strong> <em>(no PoE1 40% quality vendor recipes!)</em>.",
+    output: "<strong>Gold</strong> <em>(town vendors never return quality currency)</em>.",
     watchout: "Gold pays for Async Trade buyer fees, Currency Exchange fees, passive respecs, and buying '\"quality\"' vendor gear to Salvage."
   }
 ];
@@ -1183,16 +1154,16 @@ window.PREMIER_BASES_DATA = [
     trap: `Early Act 1–3 bows; ${bt("cultist-bow")} (pure Chaos — Whetstone adds <strong>0%</strong> damage unless flat Phys rolls!).`
   },
   {
-    slot: "1.0.0 Martial & Traps",
+    slot: "Martial & Traps",
     premier: `Top <strong>1H/2H Swords</strong> <em>(off-hand 1H grants Parry)</em> · High-crit <strong>Daggers</strong> · ${bt("mechanised-trap", "Mechanised Trap")} <em>(+1 Cooldown use)</em> · ${bt("druid-talisman", "2H Druid Talismans")}`,
-    why: "High attack speed, huge base crit (multiplied by 1.0.0 local % crit), Parry utility, or Trap/Shapeshift scaling.",
-    trap: `Campaign bases; <strong>PoE1 Trap:</strong> ${bt("druid-talisman", "Talismans")} are 2H melee weapons (Whetstones), NOT amulets! ${bt("crackling-quarterstaff")} is pure Lightning.`
+    why: "High attack speed, huge base crit (multiplied by local % crit), Parry utility, or Trap/Shapeshift scaling.",
+    trap: `Campaign bases; ${bt("crackling-quarterstaff")} (pure Lightning — 0 base Phys); using Whetstones on ${bt("druid-talisman", "Talismans")} expecting item-granted skill quality.`
   },
   {
     slot: "Caster Weapons",
     premier: `${bt("caster-inherent-skill", "Duelling / Siphoning / Attuned Wands")} · <strong>Gelid / Voltaic / Ashen Staves</strong> · <strong>Rattling / Stoic / Omen / Shrine Sceptres</strong>`,
     why: "Base picks your <strong>Inherent Granted Skill</strong> (cannot be leveled with Uncut Gems — high-ilvl Lv 19–20 drops are far stronger!).",
-    trap: "Low-ilvl caster bases stuck with low-level inherent skills; expecting Etchers to scale Sceptre Spirit (fixed 0.2.0!)."
+    trap: "Low-ilvl caster bases stuck with low-level inherent skills; expecting Etchers to scale Sceptre Spirit (scales granted skill only!)."
   },
   {
     slot: "Body Armours",
@@ -1203,7 +1174,7 @@ window.PREMIER_BASES_DATA = [
   {
     slot: "Off-Hands",
     premier: `${bt("tasalian-focus")} <em>(Lv 80, 91 ES)</em> · <strong>Primed / Visceral Quivers</strong> · ${bt("targe-shield", "Tower / Crest / Golden Targe / Bucklers")}`,
-    why: "High base ES/Block, Parry synergy on Targes & Bucklers (1.0.0), or Attack Speed / Crit implicits on Quivers.",
+    why: "High base ES/Block, Parry synergy on Targes & Bucklers, or Attack Speed / Crit implicits on Quivers.",
     trap: "Trying to use Etchers on Focuses (use <strong>Armourer's Scrap</strong>!) or trying to put Quality on Quivers (0% cap)."
   },
   {
@@ -1221,7 +1192,7 @@ window.PREMIER_BASES_DATA = [
   {
     slot: "Belts",
     premier: `${bt("belt-charm-slots", "ilvl 30+ 2-Charm-Slot Belts")}: <strong>Heavy Belt</strong> <em>(Stun Threshold; Headhunter Chance base)</em> · <strong>Utility Belt</strong> · <strong>Fine Belt</strong>`,
-    why: "Hitting max <strong>+2 Charm Slots</strong> implicit (1.0.0 Belt cap; up to 6 equipped Charms via other sources) + flask/stun utility.",
+    why: "Hitting max <strong>+2 Charm Slots</strong> implicit (up to 6 equipped Charms via other sources) + flask/stun utility.",
     trap: "ilvl < 30 1-slot belts; Chancing Utility/Fine Belts for boss/Abyss drops (Ingenuity / Darkness Enthroned CANNOT be Chanced!); no Belt Catalysts!"
   }
 ];
@@ -1241,7 +1212,7 @@ window.LOCK_TAGS_DATA = [
   },
   {
     tag: bt("sanctified-tag", "Sanctified"),
-    how: `${bt("omen-of-sanctification")} + ${bt("divine-orb")} on a Rare item (0.3.0+).`,
+    how: `${bt("omen-of-sanctification")} + ${bt("divine-orb")} on a Rare item.`,
     locked: "Multiplies explicit mods by <strong>0.78×–1.22×</strong> (can exceed T1 caps!) and permanently locks crafting, Divining, Locks &amp; Mirroring.",
     exceptions: "Irreversible final finisher — finish Quality, Catalysts, Sockets, Runes, and Amulet Instills FIRST!"
   }
@@ -1255,9 +1226,9 @@ window.ILVL_BREAKPOINTS_DATA = [
     ilvl: 30,
     slotGroup: "jewellery",
     slotLabel: "Belts",
-    title: "Belt +2 Charm Slots Implicit (1.0.0 Cap)",
+    title: "Belt +2 Charm Slots Implicit",
     mod: `Has (1–2) Charm Slots implicit (rerollable via ${bt("divine-orb")})`,
-    why: "Patch 1.0.0 standardized Belt implicits to +1–2 Charm Slots (reach 6 total Charms via Ancient Vows, Hunter's Talisman, Rune of Liberation, Idol of Maxarius, or Bloodforged suffixes)."
+    why: "Belts roll +1–2 Charm Slots as an implicit (reach up to 6 total Charms via Ancient Vows, Hunter's Talisman, Rune of Liberation, Idol of Maxarius, or Bloodforged suffixes)."
   },
   {
     ilvl: 41,
@@ -1278,7 +1249,7 @@ window.ILVL_BREAKPOINTS_DATA = [
   {
     ilvl: 70,
     slotGroup: "weapons",
-    slotLabel: "Traps (1.0.0)",
+    slotLabel: "Traps",
     title: "T1 Trap Limit Suffix (+1–2 Max Traps)",
     mod: "of Preparation / Scheming: +1–2 to Trap Limit",
     why: `Major Shadow ${bt("mechanised-trap", "Trap")} damage multiplier on top of Patch 1.0.1's base Trap Limit of 7.`
@@ -1287,7 +1258,7 @@ window.ILVL_BREAKPOINTS_DATA = [
     ilvl: 73,
     slotGroup: "weapons",
     slotLabel: "Martial Weapons",
-    title: "T1 Local Weapon Critical Hit Chance (1.0.0)",
+    title: "T1 Local Weapon Critical Hit Chance",
     mod: `${bt("local-crit-100", "(57–66)% increased Local Critical Hit Chance")} (Suffix)`,
     why: "Early-map swords, daggers, bows, and quarterstaves can already roll top local crit!"
   },
@@ -1329,7 +1300,7 @@ window.ILVL_BREAKPOINTS_DATA = [
     slotLabel: "Staves & Sceptres",
     title: "T1 Staff +4 All Spell & Sceptre +4 Minion Prefixes",
     mod: `${bt("caster-prefix-rework", "Sorceror's (+4 All Spell Prefix)")} · +4 Minion Skills (Sceptre Prefix)`,
-    why: "Patch 1.0.0 moved caster weapon +Skills into Prefixes — ilvl 78 unlocks top Staff & Sceptre skill tiers."
+    why: "Caster weapon +Skills roll as Prefixes — ilvl 78 unlocks top Staff & Sceptre skill tiers."
   },
   {
     ilvl: 79,
@@ -1429,7 +1400,7 @@ window.ANATOMY_PRESETS = {
         text: "165% increased Physical Damage (155–169)",
         title: "[P1] Prefix #1 — Local % Phys (Tier 2)",
         badge: "Prefix · Local",
-        what: "<strong>[P1]</strong> uses 1 of 3 Prefix slots. <strong>(T2)</strong> means 2nd-best tier in PoE2 (<strong>T1 is BEST</strong> since Patch 0.2.1!). Grey tags <em>Physical, Damage</em> show how crafting systems classify it.",
+        what: "<strong>[P1]</strong> uses 1 of 3 Prefix slots. <strong>(T2)</strong> means 2nd-best tier in PoE2 (<strong>T1 is ALWAYS BEST!</strong>). Grey tags <em>Physical, Damage</em> show how crafting systems classify it.",
         why: "Local % Phys multiplies Base + Flat Phys and stacks multiplicatively with 20% Whetstone quality.",
         rule: "Roll range <code>(155–169)</code> shows how high this roll landed inside T2 (165 is near the top!)."
       },
@@ -1483,11 +1454,11 @@ window.ANATOMY_PRESETS = {
         tier: "T1",
         tags: ["Attack", "Critical"],
         text: "62% increased Critical Hit Chance (57–66)",
-        title: "[S2] Suffix #2 — Patch 1.0.0 Local % Crit Chance",
-        badge: "Patch 1.0.0 Change",
-        what: "<strong>Changed in Full Release 1.0.0!</strong> Martial weapon local crit switched from flat <code>+X.XX%</code> to <strong>local % increased Crit Chance</strong> (T1 <code>57–66%</code>, ilvl 73).",
+        title: "[S2] Suffix #2 — Local % Crit Chance",
+        badge: "Local Crit",
+        what: "Martial weapon local crit rolls as <strong>local % increased Crit Chance</strong> (T1 <code>57–66%</code>, ilvl 73).",
         why: "Multiplies the weapon's native base crit directly (5.0% → 8.10% blue!) before all global crit scaling applies.",
-        rule: "High base-crit bases (Daggers, Swords, Quarterstaves, Traps) scale ridiculously well with 1.0.0 local % crit!"
+        rule: "High base-crit bases (Daggers, Swords, Quarterstaves, Traps) scale ridiculously well with local % crit!"
       },
       {
         id: "s3",
@@ -1504,7 +1475,7 @@ window.ANATOMY_PRESETS = {
   },
 
   wand: {
-    tabLabel: "2. Patch 1.0.0 Caster Wand",
+    tabLabel: "2. Caster Wand (Prefix +Skills)",
     itemName: "AETHER SPIRE",
     baseName: "Duelling Wand",
     parts: [
@@ -1549,11 +1520,11 @@ window.ANATOMY_PRESETS = {
         tier: "T1",
         tags: ["Caster", "Gem"],
         text: "+3 to Level of all Spell Skills",
-        title: "[P1] Patch 1.0.0 Shift: +Spell Skills Is Now a PREFIX!",
-        badge: "1.0.0 Rework!",
-        what: "In Full Release <strong>1.0.0</strong>, GGG moved <code>+Level of all Spell Skills</code> on <strong>Wands (+3 cap), Staves (+4 cap), and Focuses (+1 cap)</strong> from Suffix into <strong>PREFIX</strong>!",
-        why: "It now competes directly in the 3-Prefix budget with <code>% more Spell Damage</code> and <code>Gain % Extra</code> — freeing up Suffixes for Cast Speed, Spell Crit, and Extra Projectiles!",
-        rule: "Ignore pre-1.0.0 guides calling Wand/Staff +Spell Skills a Suffix! (Amulets still roll +3 as a Suffix.)"
+        title: "[P1] Caster Weapons Roll +Spell Skills as a PREFIX!",
+        badge: "Caster Prefix",
+        what: "On <strong>Wands (+3 cap), Staves (+4 cap), and Focuses (+1 cap)</strong>, <code>+Level of all Spell Skills</code> rolls in the <strong>PREFIX</strong> pool!",
+        why: "It shares the 3-Prefix budget with <code>% more Spell Damage</code> and <code>Gain % Extra</code> — freeing up Suffixes for Cast Speed, Spell Crit, and Extra Projectiles!",
+        rule: "Remember: Wands, Staves, Focuses, and Sceptres roll +Skills as Prefixes, while Amulets roll +3 as a Suffix."
       },
       {
         id: "p2",
@@ -1565,8 +1536,8 @@ window.ANATOMY_PRESETS = {
         tags: ["Caster", "Damage"],
         text: "56% more Spell Damage (52–57)",
         title: "[P2] Multiplicative '% more Spell Damage'",
-        badge: "1.0.0 MORE Mod",
-        what: "Patch 1.0.0 upgraded caster weapon spell damage prefixes from additive <em>increased</em> to multiplicative <strong>MORE Spell Damage</strong> (T1 52–57% on Wands; 88–99% on Staves; 20–21% on Focuses).",
+        badge: "MORE Multiplier",
+        what: "Caster weapon spell damage prefixes roll multiplicative <strong>MORE Spell Damage</strong> (T1 52–57% on Wands; 88–99% on Staves; 20–21% on Focuses).",
         why: "Because <em>more</em> multiplies your entire passive tree instead of adding to it, a single T1 Runic prefix is a colossal DPS multiplier.",
         rule: "A Wand missing BOTH <code>+Spell Skills</code> and <code>% more Spell Damage</code> is almost always instant vendor/disenchant fodder."
       },
@@ -1609,11 +1580,11 @@ window.ANATOMY_PRESETS = {
         tier: "T1",
         tags: ["Caster", "Critical"],
         text: "84% increased Critical Hit Chance for Spells",
-        title: "[S2] Spell Crit Suffix (Extra Valuable in 1.0.0!)",
+        title: "[S2] Spell Crit Suffix",
         badge: "Suffix · Crit",
         what: "Raises spell critical strike consistency.",
-        why: "Because Patch 1.0.0 pruned several passive-tree spell crit nodes, high Spell Crit & Crit Damage suffixes on Wands, Staves, and Focuses are worth more than ever.",
-        rule: "Also watch for 1.0.0's new <em>% chance for Spell Skills to fire an Additional Projectile</em> suffix!"
+        why: "High Spell Crit &amp; Crit Damage suffixes on Wands, Staves, and Focuses are top-priority endgame DPS scalers.",
+        rule: "Also watch for the <em>% chance for Spell Skills to fire an Additional Projectile</em> suffix!"
       },
       {
         id: "s3",
@@ -1902,19 +1873,19 @@ window.LOCAL_VS_GLOBAL_DATA = [
   { mod: "Adds X–Y Phys / Ele / Chaos Damage <em>(on Weapons)</em>", scope: "LOCAL", badge: "badge-yes", note: "Directly raises the weapon's blue top-card Damage numbers." },
   { mod: "% increased Physical Damage <em>(on Weapons)</em>", scope: "LOCAL", badge: "badge-yes", note: "Multiplies Base + Flat Phys AND multiplies with Whetstone MORE quality!" },
   { mod: "% increased Attack Speed <em>(on Weapons)</em>", scope: "LOCAL", badge: "badge-yes", note: "Directly raises blue Attacks per Second (multiplies all global attack speed!)." },
-  { mod: `${bt("local-crit-100", "% increased Critical Hit Chance")} <em>(Martial Weapons, T1 57–66%, ilvl 73)</em>`, scope: "LOCAL (1.0.0)", badge: "badge-yes", note: "<strong>Changed in 1.0.0!</strong> Multiplies weapon base crit directly (e.g., 10% Dagger → 16%) before global crit applies." },
+  { mod: `${bt("local-crit-100", "% increased Critical Hit Chance")} <em>(Martial Weapons, T1 57–66%, ilvl 73)</em>`, scope: "LOCAL", badge: "badge-yes", note: "Multiplies weapon base crit directly (e.g., 10% Dagger → 16%) before global crit applies." },
   { mod: "Flat & % Armour / Ev / ES / Runic Ward / Block <em>(Armour, Shields, Focuses)</em>", scope: "LOCAL", badge: "badge-yes", note: "Raises blue top defences and multiplies with Armourer's Scrap MORE quality (except Block)." },
   { mod: "% increased Elemental Damage with Attacks <em>(on Weapons)</em>", scope: "GLOBAL", badge: "badge-warn", note: "<strong>#1 Beginner Trap!</strong> Does NOT change top weapon numbers — adds to your big global pool. Bonus only, never replaces local flat!" },
   { mod: "+X% to Critical Damage Bonus <em>(on Weapons)</em>", scope: "BASE-UPGRADING", badge: "badge-patch", note: "Adds flat to your base 100% crit damage bonus (100% → 130%) before global % increased Crit Damage multiplies it." },
-  { mod: `${bt("caster-prefix-rework", "% more Spell Damage")} &amp; Gain % Extra <em>(Wands, Staves, Focuses)</em>`, scope: "MORE (Spells)", badge: "badge-yes", note: "Upgraded to multiplicative <strong>MORE</strong> Spell Damage in Patch 1.0.0 — huge multiplier over passive-tree increased!" },
+  { mod: `${bt("caster-prefix-rework", "% more Spell Damage")} &amp; Gain % Extra <em>(Wands, Staves, Focuses)</em>`, scope: "MORE (Spells)", badge: "badge-yes", note: "Multiplicative <strong>MORE</strong> Spell Damage — huge multiplier over passive-tree increased!" },
   { mod: "Adds X–Y Damage to Attacks <em>(Rings/Gloves/Quivers)</em> · % Defences <em>(Amulets)</em>", scope: "GLOBAL", badge: "badge-low", note: "Applies globally to all attacks or your total character defence pool." },
   { mod: "Any Conditional Mod <em>('Recently', 'on Low Life', 'against Ignited')</em>", scope: "ALWAYS GLOBAL", badge: "badge-low", note: "Universal PoE2 rule: if a modifier has a condition, it is always global." }
 ];
 
 window.SKILL_LEVEL_SLOTS_DATA = [
-  { slot: "Staves", mod: "+ to Level of all Spell Skills", type: "PREFIX (1.0.0)", isPrefix: true, cap: "+4 (ilvl 78+; Ele +5 at 81*)" },
-  { slot: "Wands", mod: "+ to Level of all Spell Skills", type: "PREFIX (1.0.0)", isPrefix: true, cap: "+3 (Ele +4 at 75*)" },
-  { slot: "Focuses (Foci)", mod: "+ to Level of all Spell / Minion (Amanamu's) Skills", type: "PREFIX (1.0.0)", isPrefix: true, cap: "+1" },
+  { slot: "Staves", mod: "+ to Level of all Spell Skills", type: "PREFIX", isPrefix: true, cap: "+4 (ilvl 78+; Ele +5 at 81*)" },
+  { slot: "Wands", mod: "+ to Level of all Spell Skills", type: "PREFIX", isPrefix: true, cap: "+3 (Ele +4 at 75*)" },
+  { slot: "Focuses (Foci)", mod: "+ to Level of all Spell / Minion (Amanamu's) Skills", type: "PREFIX", isPrefix: true, cap: "+1" },
   { slot: "Sceptres", mod: "+ to Level of all Minion Skills", type: "PREFIX", isPrefix: true, cap: "+4 (ilvl 78+)" },
   { slot: "Amulets", mod: "+ to Level of all Spell / Melee / Proj / Minion / Trap Skills", type: "SUFFIX", isPrefix: false, cap: "+3 (ilvl 75+; +4 at ≥34% Catalyst!)" },
   { slot: "Helmets", mod: "+ to Level of all Minion Skills", type: "SUFFIX", isPrefix: false, cap: "+2" },
@@ -1932,7 +1903,7 @@ window.SLOT_GUIDE_DATA = [
   {
     id: "slot-martial",
     group: "weapons",
-    title: "Martial Weapons & Traps (1.0.0)",
+    title: "Martial Weapons & Traps",
     subtitle: "Swords · Daggers · Bows · Crossbows · Maces · Spears · Quarterstaves · Traps · 2H Druid Talismans",
     prefixes: `<strong>Phys:</strong> Local <code>% Phys</code> + Flat Phys + ${bt("hybrid-modifier", "Hybrid % Phys/Acc")}<br><strong>Ele:</strong> 2–3 High Flat Ele + <code>% Ele w/ Attacks</code>`,
     suffixes: `Local <strong>Attack Speed</strong> (25–28%), ${bt("local-crit-100", "Local % Crit")} (T1 57–66%, ilvl 73), +Crit Dmg, <strong>+4–5 Skills</strong>; Bows: ${bt("surpassing-proj", "Surpassing +1 Proj")}; ${bt("mechanised-trap", "Traps")}: <strong>+1–2 Trap Limit</strong>, CDR/AoE; ${bt("druid-talisman", "Talismans")}: Shapeshift % / Max Rage`,
@@ -1943,10 +1914,10 @@ window.SLOT_GUIDE_DATA = [
   {
     id: "slot-wands-staves",
     group: "weapons",
-    title: "Wands & Staves (1.0.0 Caster Rework)",
+    title: "Wands & Staves (Caster Weapons)",
     subtitle: "Inherent Granted Skill Base · Arcanist's Etcher = Skill Quality Only",
     prefixes: `${bt("caster-prefix-rework", "+3 Wand / +4 Staff Spell Skills (PREFIX!)")}, <strong>% more Spell Damage</strong> (52–57% Wand / 88–99% Staff), Hybrid <code>% more + Mana</code> or <code>Gain % Extra Ele</code>`,
-    suffixes: `<strong>Cast Speed</strong>, <strong>Spell Crit Chance / Crit Damage</strong> (extra valuable in 1.0.0!), <code>% Spell Extra Projectile</code>, Intelligence, Mana Regen`,
+    suffixes: `<strong>Cast Speed</strong>, <strong>Spell Crit Chance / Crit Damage</strong>, <code>% Spell Extra Projectile</code>, Intelligence, Mana Regen`,
     campaign: "+1–2 (Wand) / +2–3 (Staff) Spell Skills + 1 % more Spell prefix + Cast Speed.",
     endgame: "<strong>+3 Wand / +4 Staff</strong> + high <code>% more Spell Damage</code> + 3rd offensive prefix + Cast Speed &amp; Spell Crit.",
     redFlag: "Missing BOTH <code>+Spell Skills</code> and <code>% more Spell Damage</code>; mismatched elemental damage types."
@@ -1967,18 +1938,18 @@ window.SLOT_GUIDE_DATA = [
     group: "offhand",
     title: "Quivers (Bows Only — No Quality)",
     subtitle: "Primed / Visceral / Toxic Bases · 0% Quality Cap",
-    prefixes: "<code>% Damage w/ Bow Skills</code> (T1 41–45% in 1.0.0), Flat Added Phys to Attacks, Maximum Life, <code>% Projectile Speed</code> (36–40%).",
+    prefixes: "<code>% Damage w/ Bow Skills</code> (T1 41–45%), Flat Added Phys to Attacks, Maximum Life, <code>% Projectile Speed</code> (36–40%).",
     suffixes: "<strong>+2 Projectile Skills</strong> (<em>of the Fletcher</em>, ilvl 41!), Attack Speed, Crit Chance / Crit Dmg, Bow Surpassing Proj, Dex / Pierce / Leech.",
     campaign: "% Bow Damage + Flat Damage or Life + Attack Speed or Crit.",
     endgame: "<strong>35%+ Bow Damage</strong> + Life/Flat + <strong>+2 Projectile Skills</strong> + Attack Speed + Crit.",
-    redFlag: "No Bow Damage, no +2 Projectile Skills, no Attack Speed, and no Crit. <em>(Note: 1.0.0 removed T1 flat elemental prefixes from Quivers.)</em>"
+    redFlag: "No Bow Damage, no +2 Projectile Skills, no Attack Speed, and no Crit."
   },
   {
     id: "slot-focuses",
     group: "offhand",
     title: "Focuses (INT Off-Hand — Armourer's Scrap!)",
-    subtitle: "Classified as ARMOUR · 1.0.0 +1 Skills Prefix Rework",
-    prefixes: `${bt("tasalian-focus", "+1 Spell / Minion Skills (PREFIX in 1.0.0)")}, <strong>% more Spell Damage</strong> (20–21%), Local Flat + <code>% Energy Shield</code> (scales with Scrap!).`,
+    subtitle: "Classified as ARMOUR · +1 Skills in Prefix",
+    prefixes: `${bt("tasalian-focus", "+1 Spell / Minion Skills (PREFIX)")}, <strong>% more Spell Damage</strong> (20–21%), Local Flat + <code>% Energy Shield</code> (scales with Scrap!).`,
     suffixes: "Cast Speed, Spell Crit Chance / Crit Damage, Ele &amp; Chaos Resistances, Intelligence, Faster Start of ES Recharge.",
     campaign: "100+ ES + % more Spell Damage or +1 Skills + 1 useful Suffix.",
     endgame: "<strong>+1 Skills</strong> + <strong>15–21% more Spell</strong> + <strong>250–400+ ES</strong> + Cast Speed / Crit / Resistances.",
@@ -1987,7 +1958,7 @@ window.SLOT_GUIDE_DATA = [
   {
     id: "slot-shields",
     group: "offhand",
-    title: "Shields & Bucklers (1.0.0 4-Class Split)",
+    title: "Shields & Bucklers (4 Sub-Classes)",
     subtitle: "Tower (STR) · Crest (STR/INT) · Targe (STR/DEX Parry) · Buckler (DEX Parry)",
     prefixes: `Local <strong>% Block Chance</strong>, Local Flat + <code>%</code> + Hybrid Defences (Armour / Ev / ES / ${bt("runic-ward")}), Maximum Life (150+).`,
     suffixes: "<strong>Additional Phys DR</strong> (up to 8%, Tower!), High Ele &amp; Chaos Res, All Res, <strong>Deflection</strong> (Buckler/Targe), Parry / Attributes / ES Recharge.",
@@ -2065,9 +2036,9 @@ window.SLOT_GUIDE_DATA = [
     id: "slot-belts",
     group: "jewellery",
     title: "Belts (No Catalysts — Check Charm Slots First!)",
-    subtitle: "Patch 1.0.0 Implicit Cap: +1–2 Charm Slots (ilvl 30+)",
+    subtitle: "Implicit Cap: +1–2 Charm Slots (ilvl 30+; max 6 total Charms)",
     prefixes: `${bt("belt-charm-slots", "IMPLICIT FIRST: +2 Charm Slots")}, High <strong>Maximum Life</strong> (160–179), Mana/Armour, Charm Effect Duration (Prefix), Flask Recovery.`,
-    suffixes: "High Ele &amp; Chaos Res, <strong>Strength</strong> <em>(Heavy Belt implicit is Stun Threshold, NOT Str!)</em>, <strong>Flask &amp; Charm Charges Gained / Reduced Used</strong>.",
+    suffixes: "High Ele &amp; Chaos Res, <strong>Strength</strong> <em>(Heavy Belt implicit is Stun Threshold)</em>, <strong>Flask &amp; Charm Charges Gained / Reduced Used</strong>.",
     campaign: "2 Charm Slots (Act 3+ / ilvl 30+) + 70+ Life + 40%+ total Res.",
     endgame: "<strong>2 Charm Slots</strong> + <strong>120+ Life</strong> + 2–3 High Res/Chaos Res + Strength or Flask/Charm sustain.",
     redFlag: "1 Charm Slot in endgame (unless an ilvl 30+ god-roll worth Divining up to 2 slots) or zero Life."
@@ -2091,13 +2062,13 @@ window.SLOT_GUIDE_DATA = [
     prefixes: "<strong>Flasks:</strong> Instant / Partial Instant Recovery (28–30%), % Amount Recovered (93–100%), Faster Recovery.<br><strong>Charms:</strong> Useful Immunity (<em>Thawing/Stone/Staunching/Golden</em>) + Duration.",
     suffixes: "<strong>Flasks:</strong> <code>0.25 Charges/s</code> (boss king!), Reduced Charges Used, Increased Charges Gained.<br><strong>Charms:</strong> Charges Gained/s, Reduced Used, Guard/Recovery.",
     campaign: "Up-to-date Life/Mana Flask + Thawing (Freeze) &amp; Stone (Stun) Charms.",
-    endgame: "20% Ultimate Flasks w/ 1 Recovery P + 1 Sustain S; rolled immunity/Golden Charms filling all active slots (up to 6 in 1.0.0).",
+    endgame: "20% Ultimate Flasks w/ 1 Recovery P + 1 Sustain S; rolled immunity/Golden Charms filling all active slots (up to 6 total).",
     redFlag: "Low-level campaign flasks in Maps; running empty Charm slots; unrolled white Charms."
   }
 ];
 
 /* ==========================================================================
-   Section 6: Crafting Ladder Tables, Active/Removed Omens & Checklist
+   Section 6: Crafting Ladder Tables, Active Omens & Checklist
    ========================================================================== */
 window.GREATER_PERFECT_ORBS_DATA = [
   { orb: bt("orb-of-transmutation"), std: "Lvl 1+", greater: "Lvl 44", perfect: "Lvl 70", effect: "Normal (White) → 1-Mod Magic (Blue)" },
@@ -2114,17 +2085,13 @@ window.OMENS_TABLE_DATA = [
   { name: bt("omen-sinistral-dextral", "Omen of Sinistral / Dextral Exaltation"), status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Exalted Orb (Std/Greater/Perfect) adds a <strong>Prefix</strong> or <strong>Suffix</strong> only." },
   { name: "<strong>Omen of Greater Exaltation</strong>", status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Exalted Orb adds <strong>2 random modifiers</strong> instead of 1." },
   { name: bt("omen-catalysing-exaltation"), status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Exalted Orb <strong>consumes ALL Catalyst quality</strong> on a Ring/Amulet to heavily weight matching-tag modifiers." },
-  { name: bt("omen-crystallisation"), status: "active", group: "ritual", patch: "1.0.0 Alloys", effect: "Next <strong>Perfect/Corrupted Essence or Alloy</strong> removes a Prefix/Suffix only when swapping in its Crafted Modifier." },
+  { name: bt("omen-crystallisation"), status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next <strong>Perfect/Corrupted Essence or Alloy</strong> removes a Prefix/Suffix only when swapping in its Crafted Modifier." },
   { name: bt("omen-sinistral-dextral", "Omen of Sinistral / Dextral Necromancy"), status: "active", group: "abyss", patch: "Active 1.0.1", effect: "Next Abyssal Desecration adds a <strong>Prefix</strong> or <strong>Suffix</strong> only." },
   { name: bt("omen-abyss-suite", "Omen of the Liege / Blackblooded / Sovereign"), status: "active", group: "abyss", patch: "Active 1.0.1", effect: "Next Weapon/Jewellery Desecration (ilvl 65+) guarantees an <strong>Amanamu</strong> / <strong>Kurgal</strong> / <strong>Ulaman</strong> Lich-family modifier." },
   { name: bt("omen-abyss-suite", "Omen of Abyssal Echoes"), status: "active", group: "abyss", patch: "Active 1.0.1", effect: "Lets you <strong>reroll the 3 revealed choices once</strong> at the Act 2 Well of Souls." },
   { name: bt("omen-abyss-suite", "Omen of Light"), status: "active", group: "abyss", patch: "Active 1.0.1", effect: "Forces your next Orb of Annulment to remove <strong>ONLY the Desecrated modifier</strong> (clean retry loop!)." },
   { name: bt("omen-of-sanctification"), status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Divine Orb on a Rare multiplies each explicit mod by <strong>78%–122%</strong> and permanently locks (<strong>Sanctified</strong>)!" },
-  { name: "<strong>Omen of the Blessed</strong>", status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Divine Orb rerolls <strong>Implicit</strong> modifiers only (leaving explicit rolls untouched)." },
-  { name: "<strong>Omen of Corruption</strong>", status: "removed", group: "removed", patch: "DISABLED 0.5.0", effect: "<strong>Drop-disabled in Patch 0.5.0</strong> (<em>'can no longer be obtained'</em>; legacy Standard-league Currency Exchange only — do not hunt it in 1.0.1 challenge leagues!)." },
-  { name: bt("removed-homogenising", "Omen of Homogenising Exaltation & Coronation"), status: "removed", group: "removed", patch: "REMOVED 0.4.0", effect: "<strong>Disabled from dropping in Patch 0.4.0</strong> (legacy Standard copies only). Ignore older 0.3 crafting recipes that depend on it!" },
-  { name: bt("removed-recombinator", "Omen of Recombination"), status: "removed", group: "removed", patch: "REMOVED 0.5.0", effect: "<strong>Deleted on login in Patch 0.5.0</strong> alongside the Expedition Recombinator bench." },
-  { name: bt("removed-homogenising", "Omen of Chaotic Rarity / Quantity / Monsters / Effectiveness"), status: "removed", group: "removed", patch: "REMOVED 1.0.0", effect: "<strong>Waystone Chaotic Omens removed in Patch 1.0.0</strong> as part of the Core Atlas overhaul." }
+  { name: "<strong>Omen of the Blessed</strong>", status: "active", group: "ritual", patch: "Active 1.0.1", effect: "Next Divine Orb rerolls <strong>Implicit</strong> modifiers only (leaving explicit rolls untouched)." }
 ];
 
 window.BASES_CHECKLIST_STEPS = [
@@ -2167,28 +2134,28 @@ window.BASES_CHECKLIST_STEPS = [
 ];
 
 /* ==========================================================================
-   Section 7: Top 10 Beginner Mistakes & PoE1 Traps (Myth vs. Reality)
+   Section 7: Top 10 Beginner Mistakes (Live Patch 1.0.1)
    ========================================================================== */
 window.BASES_MISTAKES_DATA = [
   {
     num: 1,
-    myth: "Waiting for PoE1 Scouring Orbs, Alteration Orbs, Hideout Crafting Bench, or 40% Vendor Recipes.",
-    reality: `<strong>NONE exist in PoE2!</strong> You craft ground-up on fresh Normal/Magic bases, patch resists via Runes, recycle quality/sockets at the ${bt("salvage-bench")}, and town vendors pay <strong>Gold only</strong>.`
+    myth: "Hoarding bricked Rares instead of starting fresh on clean high-ilvl bases.",
+    reality: `<strong>PoE2 crafts ground-up!</strong> Loot fresh clean Normal &amp; Magic bases, test early rolls cheaply, walk away immediately if early rolls miss, patch resists with Runes, and recycle quality/socket gear at the ${bt("salvage-bench")} (town vendors pay <strong>Gold only</strong>).`
   },
   {
     num: 2,
-    myth: "Reading identified Modifier Tiers backwards (from old 0.1.0 guides) — or confusing Ground Drop Tier with Mod Tier.",
-    reality: `Since <strong>Patch 0.2.1</strong>, inside the Alt tooltip ${bt("modifier-tier-t1", "T1 is ALWAYS BEST")}! On the ground before identifying, ${bt("unidentified-tier", "(Tier 5) is BEST")} (ID culling only — never carries to crafting).`
+    myth: "Confusing ground (Tier 5) drop labels with Alt-tooltip T1 modifier ranks.",
+    reality: `Remember the direction flip: on the ground before identifying, ${bt("unidentified-tier", "(Tier 5) is BEST")} (initial ID culling only — never carries to crafting); inside the Alt tooltip, ${bt("modifier-tier-t1", "T1 is ALWAYS BEST")}!`
   },
   {
     num: 3,
     myth: "Skipping White (Normal) and Blue (Magic) drops once you reach Endgame Maps.",
-    reality: `With no Scouring Orbs, ilvl 75+ ${bt("exceptional-items")} (21–30% Q or +1 socket), ilvl 81–82+ meta bases, and 1–2 T1-mod Magic drops are often worth <strong>more</strong> than random Rares!`
+    reality: `Clean ilvl 75+ ${bt("exceptional-items")} (21–30% Q or +1 socket), ilvl 81–82+ meta white bases, and 1–2 T1-mod Magic drops are often worth <strong>more</strong> than random Rares!`
   },
   {
     num: 4,
-    myth: "Following outdated 0.2–0.4 crafting guides using Expedition Recombinators or Homogenising Omens.",
-    reality: `${bt("removed-homogenising", "Homogenising Omens")} were <strong>disabled in Patch 0.4.0</strong> and the ${bt("removed-recombinator", "Expedition Recombinator + Omen of Recombination")} were <strong>deleted in Patch 0.5.0</strong>. Neither drops in 1.0.1!`
+    myth: "Valuing 6-mod Rares over clean 4-mod Rares with Open Affix Slots.",
+    reality: `A 4-mod Rare with 4 matching stats + an ${bt("open-affix-slot", "Open Prefix or Suffix")} is FAR more valuable than a 6-mod Rare clogged with 2 dead filler rolls — open slots let you safely finish with Exalts, Desecration, or Sinistral/Dextral Omens!`
   },
   {
     num: 5,
@@ -2228,8 +2195,8 @@ window.BASES_MISTAKES_DATA = [
 window.BASES_EDGE_CASES_DATA = [
   {
     num: 1,
-    title: "Conquerors of Wraeclast League Permanence (1.0.x → 1.1.0)",
-    body: `${bt("varrics-reforging-bench")} (${bt("forgemarks-bloodvials", "Forgemarks, Sanguar Resin/Thread/Oil, Bloodvials")}) and Patch 1.0.1's ${bt("sanguar-essences")} are current live <strong>1.0.x Conquerors of Wraeclast</strong> league mechanics — check future 1.1.0 notes for whether they go core unchanged.`
+    title: "Conquerors of Wraeclast League Permanence (Patch 1.0.1)",
+    body: `${bt("varrics-reforging-bench")} (${bt("forgemarks-bloodvials", "Forgemarks, Sanguar Resin/Thread/Oil, Bloodvials")}) and Patch 1.0.1's ${bt("sanguar-essences")} are live <strong>Conquerors of Wraeclast</strong> league mechanics — check future major patch notes for whether they go core unchanged.`
   },
   {
     num: 2,
@@ -2237,17 +2204,12 @@ window.BASES_EDGE_CASES_DATA = [
     body: `<ul style="margin:6px 0 0; padding-left:18px;">
       <li><strong>Inherent Granted Skill Levels (Lv 18–20):</strong> Exact integer ilvl cutoffs on Wands/Staves/Sceptres vary — always read the granted skill level directly on the weapon tooltip!</li>
       <li><strong>Element-Specific Caster Caps &amp; 1H Melee +Skills:</strong> Verify exact 1.0.1 ceilings for element-specific Wand/Staff prefixes vs. generic <code>+3/+4/+1</code>, and 1H Sword/Dagger/Mace <code>+3</code> vs. <code>+4</code> caps per base class.</li>
-      <li><strong>Slot Pool Boundaries:</strong> Confirm exact T1 Body Armour flat Spirit / T1 flat elemental weapon ilvl cutoffs per base, Glove <code>Crit Damage Bonus</code> natural drop vs. Essence pool, and remaining lower-tier elemental Quiver prefixes after Patch 1.0.0's T1 removal.</li>
+      <li><strong>Slot Pool Boundaries:</strong> Confirm exact T1 Body Armour flat Spirit / T1 flat elemental weapon ilvl cutoffs per base, Glove <code>Crit Damage Bonus</code> natural drop vs. Essence pool, and Quiver prefix pools.</li>
     </ul>`
   },
   {
     num: 3,
     title: "Verisium Anvil, Salvage Catalyst Ratio & Locked-Gear Rune Swaps",
-    body: `Check the live preview carefully before ${bt("verisium-anvil", "Runeforging")} skill-granting Uniques (community-reported skill-level drop edge case); official 0.5.0+ notes do not publish a fixed divisor for Catalyst ${bt("salvage-bench", "Salvaging")}; and finalize Runes <em>before</em> ${bt("sanctified-tag", "Sanctifying")} or ${bt("mirrored-tag", "Mirroring")} (while ${bt("corrupted-tag", "Corrupted")} gear is confirmed to allow rune overwriting).`
-  },
-  {
-    num: 4,
-    title: "Legacy Standard League Exceptions",
-    body: `Pre-0.4.0 legacy ${bt("removed-homogenising", "Homogenising Omens")} and pre-1.0.0 flat-crit weapons exist only in permanent Standard leagues (whereas ${bt("removed-recombinator", "Omen of Recombination")} was deleted on login in Patch 0.5.0).`
+    body: `Check the live preview carefully before ${bt("verisium-anvil", "Runeforging")} skill-granting Uniques (community-reported skill-level drop edge case); Catalyst ${bt("salvage-bench", "Salvaging")} does not publish a fixed divisor; and finalize Runes <em>before</em> ${bt("sanctified-tag", "Sanctifying")} or ${bt("mirrored-tag", "Mirroring")} (while ${bt("corrupted-tag", "Corrupted")} gear is confirmed to allow rune overwriting).`
   }
 ];

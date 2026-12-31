@@ -1,6 +1,6 @@
 /* ==========================================================================
    Path of Exile 2 — Complete Currency & Gold Guide Data (Patch 1.0.1)
-   Verified against poe2db.tw, poe2wiki.net, poe2scout.com & official 0.1.0 -> 1.0.1 notes
+   Verified against poe2db.tw, poe2wiki.net, poe2scout.com & official Patch 1.0.1 notes
    Zero ES modules / Zero fetch() — 100% file:// & http:// compatible
    ========================================================================== */
 
@@ -10,7 +10,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Scroll of Wisdom",
     subtitle: "Stackable Currency — Identification (Tier 1)",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 40", "Targets: Unidentified Magic, Rare, or Unique Items"],
     explicits: [
       "Identifies 1 unidentified item on the spot (including Waystones, Jewels, Flasks, and Charms)."
@@ -21,7 +21,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Free Instant Mass-Identification",
     subtitle: "Town NPC Shortcut — Zero Scrolls, Zero Gold",
     category: "mechanic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Hotkey: Ctrl + Left-Click", "NPCs: The Hooded One (Acts 1–6) · Doryani (Endgame/Hideout)"],
     explicits: [
       "Instantly identifies every unidentified item in your inventory for 0 Scrolls and 0 Gold."
@@ -32,7 +32,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Orb of Transmutation",
     subtitle: "Core Affix Currency — Standard / Greater / Perfect (Tier 1–4)",
     category: "currency",
-    patch: "0.3.0 Tiered",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 40", "Target: Normal (White) Uncorrupted Item", "Min Mod Lvl: Std 1 · Greater 44 · Perfect 70"],
     explicits: [
       "Upgrades a Normal (White) item to Magic (Blue) with 1 random modifier.",
@@ -47,7 +47,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Orb of Augmentation",
     subtitle: "Core Affix Currency — Standard / Greater / Perfect (Tier 1–4)",
     category: "currency",
-    patch: "0.3.0 Tiered",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 30", "Target: 1-Mod Magic (Blue) Item", "Min Mod Lvl: Std 1 · Greater 44 · Perfect 70"],
     explicits: [
       "Adds a 2nd random modifier to a 1-mod Magic item (reaching the Magic cap of 1 Prefix + 1 Suffix).",
@@ -59,11 +59,11 @@ window.CURRENCY_TOOLTIPS = {
     name: "Greater & Perfect Transmute / Augment",
     subtitle: "Tiered Magic Starter Orbs — Min Mod Lvl 44 / 70",
     category: "magic",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Transmute Stack: 40 · Augment Stack: 30", "Greater Floor: Lvl 44 · Perfect Floor: Lvl 70"],
     explicits: [
       "Culls every modifier tier below Required Modifier Level 44 (Greater) or 70 (Perfect) when rolling a Magic item.",
-      "Because PoE2 has NO Alteration Orbs, clean ilvl 81–82+ White/Blue bases + Perfect Transmute/Augment are the premier starter crafting loop."
+      "Clean ilvl 81–82+ White/Blue bases + Perfect Transmute/Augment are the premier ground-up starter crafting loop."
     ],
     warnings: [
       "Min Mod Level is a FLOOR, never a ceiling boost — it cannot roll mods above your item's ilvl, and never guarantees T1."
@@ -73,7 +73,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Regal Orb",
     subtitle: "Core Affix Currency — Standard / Greater / Perfect (Tier 1–4)",
     category: "currency",
-    patch: "0.3.0 Tiered",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Target: Magic Gear, Jewels, Waystones (NOT Flasks/Charms)", "Min Mod Lvl: Std 1 · Greater 35 · Perfect 50"],
     explicits: [
       "Upgrades a Magic (Blue) item to Rare (Yellow), keeping all existing modifiers and adding 1 new random modifier."
@@ -84,25 +84,25 @@ window.CURRENCY_TOOLTIPS = {
     name: "Orb of Alchemy",
     subtitle: "Core Affix Currency — Standard Tier ONLY (Tier 2)",
     category: "currency",
-    patch: "0.3.1 Magic Support",
-    props: ["Stack Size: 20", "Target: Normal (White) OR Magic (Blue) Gear, Jewels, Waystones", "Greater/Perfect Variants: DO NOT EXIST"],
+    patch: "Patch 1.0.1",
+    props: ["Stack Size: 20", "Target: Normal (White) OR Magic (Blue) Gear, Jewels, Waystones", "Greater/Perfect Variants: None"],
     explicits: [
       "Upgrades a Normal OR Magic item straight to a 4-modifier Rare (Yellow) item."
     ],
     warnings: [
-      "Patch 0.3.1 Trap: Clicking an Orb of Alchemy on a Magic item DISCARDS its existing Magic modifiers and rolls 4 completely fresh random mods! Use a Regal Orb or Essence to keep Magic mods."
+      "Magic Trap: Clicking an Orb of Alchemy on a Magic item DISCARDS its existing Magic modifiers and rolls 4 completely fresh random mods! Use a Regal Orb or Essence to keep Magic mods."
     ],
-    note: "Confirmed: NO Greater or Perfect Orb of Alchemy exists, and NO Alchemy Shards exist in live PoE2 1.0.1."
+    note: "No Greater or Perfect Orb of Alchemy exists — Orbs of Alchemy drop whole only."
   },
   "exalted-orb": {
     name: "Exalted Orb",
     subtitle: "Tier 3 Everyday Trade Backbone — PoE2's '$1 Bill'",
     category: "rare",
-    patch: "0.3.0 Tiered / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Target: Rare Item (<6 Mods Gear / <4 Jewels)", "Min Mod Lvl: Std 1 · Greater 35 · Perfect 50"],
     explicits: [
       "Adds 1 new random modifier to a Rare item with an open Prefix or Suffix slot.",
-      "Standard Exalted Orbs drop commonly from Act 1 onward, making 1 Exalted Orb PoE2's universal small-trade unit (replacing PoE1's Chaos Orb!)."
+      "Standard Exalted Orbs drop commonly from Act 1 onward, making 1 Exalted Orb PoE2's universal small-trade unit."
     ],
     warnings: [
       "Beginner #1 Trap: Stop blind-slamming Exalts onto mediocre leveling gear! Your first 20–50 Exalts buy massive finished upgrades on '/' The Market."
@@ -111,13 +111,13 @@ window.CURRENCY_TOOLTIPS = {
   },
   "chaos-orb": {
     name: "Chaos Orb",
-    subtitle: "Redesigned Surgical Reroll Orb — Tier 4 (~14–25 ≈ 1 Div)",
+    subtitle: "Surgical Reroll Orb — Tier 4 (~14–25 ≈ 1 Div)",
     category: "currency",
-    patch: "0.3.0 Tiered / 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Target: Rare Item with ≥1 Non-Fractured Mod", "Min Mod Lvl: Std 1 · Greater 35 · Perfect 50"],
     explicits: [
       "Removes 1 random non-fractured modifier and adds 1 new random modifier.",
-      "Unlike PoE1 (where Chaos wipes the entire item), PoE2 Chaos Orbs are rare surgical crafting tools worth multiple Exalts each."
+      "PoE2 Chaos Orbs are rare surgical crafting tools worth multiple Exalts each — they never wipe an entire item."
     ],
     warnings: [
       "Do not blind-gamble Chaos Orbs on low-ilvl gear — sell them early for Exalts, or pair with Fractured anchors and Ritual Omens (Whittling, Erasure) in endgame."
@@ -127,7 +127,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Greater & Perfect Regal / Exalt / Chaos",
     subtitle: "Tiered Rare Crafting Orbs — Min Mod Lvl 35 / 50",
     category: "rare",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20 each", "Greater Floor: Lvl 35 · Perfect Floor: Lvl 50", "3-to-1 Bench Upgrade: NOT ALLOWED"],
     explicits: [
       "Removes all weak modifier tiers below Required Modifier Level 35 (Greater) or 50 (Perfect) when adding a modifier.",
@@ -141,7 +141,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Orb of Annulment",
     subtitle: "Precision Removal Currency — Tier 4 (~3–5 ≈ 1 Div)",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Target: Magic or Rare Item with ≥1 Non-Fractured Mod"],
     explicits: [
       "Removes 1 random non-fractured modifier from a Magic or Rare item.",
@@ -155,7 +155,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Divine Orb",
     subtitle: "Tier 5 Macro Trade Anchor — PoE2's '$100 Bill'",
     category: "unique",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 10", "Week 3 1.0.1 Snapshot: ~300–420 Exalts (Volatile!)", "Target: Magic, Rare, or Unique Item"],
     explicits: [
       "Randomises the numeric values of all explicit modifiers within their current tiers (never changes which mods or tiers exist).",
@@ -169,7 +169,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Orb of Chance",
     subtitle: "Unique Gambling Orb — Tier 2",
     category: "unique",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 10", "Target: Normal (White) Uncorrupted Base with a World-Drop Unique"],
     explicits: [
       "Heavily weighted gamble: either upgrades a Normal (White) base into a world-drop Unique of that EXACT base type, OR completely destroys the item.",
@@ -184,21 +184,21 @@ window.CURRENCY_TOOLTIPS = {
     name: "Fracturing Orb",
     subtitle: "Tier 5 Endgame Crafting Anchor (~3.5–5+ Divines)",
     category: "fractured",
-    patch: "1.0.0 Rule Update",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Source: Cleansed Atlas Maps (Corrupted Nexuses)", "Requirement: ≥4 Ordinary Fracturable Mods"],
     fractured: "Locks 1 random ordinary explicit modifier permanently in gold",
     explicits: [
       "Permanently Fractures 1 random ordinary explicit modifier on a Rare item so Chaos, Annul, Divine, and Essences can never alter or remove it."
     ],
     warnings: [
-      "Patch 1.0.0 Rule: Desecrated modifiers DO NOT count toward the 4-modifier minimum and cannot be fractured! Cannot target already-Fractured, Corrupted, Mirrored, Sanctified, or Unique items."
+      "Desecrated modifiers DO NOT count toward the 4-modifier minimum and cannot be fractured! Cannot target already-Fractured, Corrupted, Mirrored, Sanctified, or Unique items."
     ]
   },
   "hinekoras-lock": {
     name: "Hinekora's Lock",
     subtitle: "Tier 6 Mythic Jackpot (~540–630+ Divines — STOP!)",
     category: "sanctified",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 10", "Min Drop Level: 46", "Target: Non-Corrupted / Non-Mirrored / Non-Sanctified Item"],
     explicits: [
       "Applies divine foresight to an item so hovering ANY currency orb (Vaal, Chaos, Exalt, Sanctification, etc.) previews the EXACT outcome before spending it.",
@@ -212,14 +212,14 @@ window.CURRENCY_TOOLTIPS = {
     name: "Mirror of Kalandra",
     subtitle: "Tier 6 Ultimate Mythic Jackpot (~3,000–3,400+ Divines)",
     category: "rare",
-    patch: "0.1.0 – 1.0.1",
-    props: ["Stack Size: 10", "Min Drop Level: 35", "Mirror Shards in PoE2: DO NOT EXIST"],
+    patch: "Patch 1.0.1",
+    props: ["Stack Size: 10", "Min Drop Level: 35", "Drops Whole Only"],
     explicits: [
       "Creates an exact, permanently frozen (Mirrored) duplicate of a non-Unique, non-Corrupted, non-Sanctified, non-Mirrored item.",
       "Preserves Exceptional/Infused over-quality, Catalysts, Fractured mods, sockets, and Runes — the copy can never be modified again."
     ],
     warnings: [
-      "Rarest item in PoE2! Confirmed: NO Mirror Shards exist in live PoE2 1.0.1 (Mirrors only drop whole). Never accidentally right-click it on personal gear!"
+      "Rarest item in PoE2! Mirrors drop whole only — stash immediately and never accidentally right-click it on personal gear!"
     ]
   },
 
@@ -228,21 +228,19 @@ window.CURRENCY_TOOLTIPS = {
     name: "The ONLY 4 Live Shards in PoE2",
     subtitle: "10 Shards → 1 Full Orb (Auto-Combines)",
     category: "mechanic",
-    patch: "1.0.1 Verified",
+    patch: "Patch 1.0.1",
     props: ["Live Shards: Transmutation · Regal · Chance · Artificer's", "Stack Size: 10 each"],
     explicits: [
       "Collecting 10 matching Shards automatically fuses them into 1 full currency orb.",
       "Transmutation, Regal, and Chance Shards come from Disenchanting (Una, Zarka, Servi, Rog); Artificer's Shards come from the Salvage Bench."
     ],
-    warnings: [
-      "DOES NOT EXIST in live PoE2 1.0.1: Mirror Shard, Exalted Shard, Chaos Shard, Alchemy Shard, Annulment Shard ('Not in game' leftovers), and Divine/Ancient/Horizon/Engineer's Shards!"
-    ]
+    note: "All higher-tier currencies (Exalted, Chaos, Divine, Mirror, etc.) drop whole only — only these 4 shard types exist in PoE2."
   },
   "transmutation-shard": {
     name: "Transmutation Shard",
     subtitle: "Live Shard #1 of 4 (10 → 1 Orb of Transmutation)",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 10 → 1 Orb of Transmutation", "Source: Disenchant Magic (Blue) Items"],
     explicits: ["Disenchanting any Magic item at Una, Zarka, Servi, or Rog (Act 4 Kingsmarch) yields 1 Transmutation Shard."]
   },
@@ -250,7 +248,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Regal Shard",
     subtitle: "Live Shard #2 of 4 (10 → 1 Regal Orb)",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 10 → 1 Regal Orb", "Source: Disenchant Rare (Yellow) Items"],
     explicits: ["Disenchanting a Rare item yields 1 Regal Shard (3–5 mods) or 2 Regal Shards (6+ mods)."],
     note: "In Trade League, vendoring plain junk Rares for Gold beats 1–2 cheap Regal Shards; Disenchant Rares mainly in early SSF."
@@ -259,7 +257,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Chance Shard",
     subtitle: "Live Shard #3 of 4 (10 → 1 Orb of Chance)",
     category: "unique",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 10 → 1 Orb of Chance", "Source: Disenchant Unwanted Unique Items"],
     explicits: ["Disenchanting an unwanted Unique yields 1 Chance Shard (or 2 on certain multi-line Uniques like Painter's Servant or Slivertongue)."],
     warnings: ["NEVER Salvage an unwanted Unique — Salvaging destroys it with no buyback and yields 0 Chance Shards!"]
@@ -268,7 +266,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Artificer's Shard",
     subtitle: "Live Shard #4 of 4 (10 → 1 Artificer's Orb)",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 10 → 1 Artificer's Orb", "Source: Salvage Bench on Socketed Gear"],
     explicits: ["Salvaging any gear with Augment Sockets (including Corrupted gear!) yields 1 Artificer's Shard per socket."],
     note: "After every level-up, search town vendors for 'socket', buy cheap items with Gold, and Salvage them into tradeable Artificer's Shards!"
@@ -277,7 +275,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Blacksmith's Whetstone",
     subtitle: "Standard Quality Orb — Martial Weapons (Tier 1)",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Targets: Martial Weapons (incl. 2H Druid Talismans & Traps)", "Std Cap: 20% (40% Serle's Grit)"],
     explicits: ["Each 1% Quality grants +1% MORE local Physical Damage (multiplicative after flat & % Phys mods!)."],
     warnings: ["Zero effect on pure Elemental/Chaos weapons (e.g., Crackling Quarterstaff, Cultist Bow) unless flat Physical Damage rolls on them!"]
@@ -286,7 +284,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Armourer's Scrap",
     subtitle: "Standard Quality Orb — Armour & Focuses (Tier 1)",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Targets: Body, Helm, Gloves, Boots, Shields, Bucklers, Targes, FOCUSES", "Std Cap: 20%"],
     explicits: ["Each 1% Quality grants +1% MORE local Defences (Armour, Evasion, Energy Shield, Runic Ward)."],
     warnings: ["Focuses take Armourer's Scrap, NOT Arcanist's Etcher! Never scales Block Chance or Spirit."]
@@ -295,16 +293,16 @@ window.CURRENCY_TOOLTIPS = {
     name: "Arcanist's Etcher",
     subtitle: "Standard Quality Orb — Wands, Staves & Sceptres (Tier 1)",
     category: "currency",
-    patch: "0.2.0 Spirit Fix",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Targets: Wands, Staves, Sceptres ONLY", "Std Cap: 20%"],
     explicits: ["Each 1% Quality grants +1% Quality to the caster weapon's inherent granted skill."],
-    warnings: ["NEVER scales Sceptre Spirit (fixed in Patch 0.2.0) and does NOT work on Focuses!"]
+    warnings: ["NEVER scales Sceptre Spirit and does NOT work on Focuses!"]
   },
   "glassblowers-bauble": {
     name: "Glassblower's Bauble",
     subtitle: "Standard Quality Orb — Life & Mana Flasks ONLY (Tier 1)",
     category: "currency",
-    patch: "0.1.1+ Salvage",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Targets: Life & Mana Flasks ONLY", "Std Cap: 20% (23% Vaal)"],
     explicits: ["Each 1% Quality grants +1% MORE Life or Mana recovery on Flasks."],
     warnings: ["CANNOT be applied to Charms! Charms only gain Quality from drops or Vaal Orbs — even though salvaging Quality Charms returns Baubles!"]
@@ -313,7 +311,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Gemcutter's Prism (GCP)",
     subtitle: "Skill Gem Quality Orb — +5% per Prism (Tier 2)",
     category: "gem",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Yield: +5% Quality per GCP (Only 4 GCPs = 20%!)", "Targets: Active Skill, Spirit, & Meta Gems"],
     explicits: [
       "Adds +5% Quality to a Skill, Persistent Buff/Spirit, or Meta Gem up to 20% (tailored bonus per skill).",
@@ -327,10 +325,10 @@ window.CURRENCY_TOOLTIPS = {
     name: "Lesser Jeweller's Orb",
     subtitle: "Skill Gem Sockets — Sets to 3 Sockets (Tier 1)",
     category: "gem",
-    patch: "0.2.0 / 0.5.0",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Min Drop Level: 25", "Result: 3 Support Sockets (4-Link Equivalent)"],
     explicits: [
-      "Sets an uncorrupted Skill Gem (or Item-Granted Skill, 0.5.0+) with <3 sockets to 3 Support Sockets.",
+      "Sets an uncorrupted Skill Gem or Item-Granted Skill with <3 sockets to 3 Support Sockets.",
       "Sockets persist when upgrading the gem's level with Uncut Skill Gems!"
     ],
     warnings: ["Cannot be 3-to-1 upgraded into Greater Jeweller's Orbs at the Forgemaster's Bench."]
@@ -339,7 +337,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Greater Jeweller's Orb",
     subtitle: "Skill Gem Sockets — Sets to 4 Sockets (Tier 4)",
     category: "gem",
-    patch: "0.2.0 / 0.5.0",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Min Drop Level: 45", "Result: 4 Support Sockets (5-Link Equivalent)"],
     explicits: [
       "Directly sets any <4-socket Skill Gem (even a fresh 2-socket gem!) or Item-Granted Skill to 4 Support Sockets."
@@ -350,11 +348,11 @@ window.CURRENCY_TOOLTIPS = {
     name: "Perfect Jeweller's Orb",
     subtitle: "Skill Gem Sockets — Direct Jump 2 → 5 Sockets! (Tier 5)",
     category: "gem",
-    patch: "0.2.0 Skip / 0.5.0",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Min Drop Level: 65", "Result: 5 Support Sockets (Max / 6-Link Equivalent)"],
     explicits: [
       "YES — skips directly from 2 → 5 Support Sockets in ONE click (no Lesser or Greater orb needed first!).",
-      "Works on uncorrupted Skill Gems AND Item-Granted Skills (0.5.0+)."
+      "Works on uncorrupted Skill Gems AND Item-Granted Skills."
     ],
     warnings: ["High-value Tier 5 drop! Only use on your permanent endgame main skill, or sell on Ange's Currency Exchange to gear your whole build first."]
   },
@@ -362,7 +360,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Artificer's Orb",
     subtitle: "Equipment Augment Sockets (Tier 1)",
     category: "currency",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Max Std Sockets: 2 (2H / Body) · 1 (1H / Wand / Non-Body)", "10 Artificer's Shards = 1 Orb"],
     explicits: [
       "Adds 1 Augment Socket (for Runes, Soul Cores, or Azmeri Idols) to Martial Weapons, Wands, Staves, and Armour (incl. Focuses).",
@@ -374,7 +372,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Orb of Extraction",
     subtitle: "Augment Recovery Tool — Destroys Gear! (Tier 2)",
     category: "warning",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 10", "Target: Gear with Non–Socket-Bound Augments"],
     explicits: [
       "Permanently DESTROYS the equipment item to recover all non–Socket-Bound Runes, Soul Cores, or Azmeri Idols inside it."
@@ -389,7 +387,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Vaal Orb",
     subtitle: "Corruption Finisher — Permanently Locks Item (Tier 2)",
     category: "corrupted",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Stack Size: 20", "Targets: Gear, Uniques, Skill Gems, Waystones, Jewels, Flasks & Charms"],
     explicits: [
       "Permanently Corrupts an item and rolls an unpredictable outcome: +1 Socket (Martial/Armour), ±10% Q clamped 0–23% (Caster/Flasks/Charms), 0.78×–1.22× Unique rolls, ±1 Lvl/Socket/23% Q on Gems, or T15 → T16 Waystones."
@@ -398,16 +396,16 @@ window.CURRENCY_TOOLTIPS = {
     warnings: [
       "ONLY Vaal items you can afford to brick! Good news: Corrupted Skill Gems CAN still be leveled with Uncut Gems, and Corrupted gear can still accept non–Socket-Bound Runes & be Salvaged!"
     ],
-    note: "The ONLY currency that can add Quality to Charms! Note: Omen of Corruption was drop-disabled in Patch 0.5.0."
+    note: "The ONLY currency that can add Quality to Charms!"
   },
   "vaal-blacksmiths-infuser": {
     name: "Vaal Blacksmith's Infuser",
     subtitle: "Atziri's Temple Over-Quality — Martial Weapons (Tier 5)",
     category: "corrupted",
-    patch: "0.5.0 Split / 1.0.0 50% Cap",
+    patch: "Atziri's Temple",
     props: ["Stack Size: 10", "Target: Martial Weapons at ≥Max Quality (20% or 40% Serle's Grit)", "Bonus: Up to +10% Above Max"],
     explicits: [
-      "Pushes maxed Martial Weapons from 20% → 30% Quality (or 40% → 50% on Serle's Grit maces under 1.0.0's 50% cap) with escalating chance to stamp Corrupted."
+      "Pushes maxed Martial Weapons from 20% → 30% Quality (or 40% → 50% on Serle's Grit maces, matching the 50% item hard cap) with escalating chance to stamp Corrupted."
     ],
     warnings: ["Non-bricking risk: Failure only stamps Corrupted (never rerolls mods or destroys the weapon). Infuse blank/cheap bases BEFORE affix crafting, or sell on Ange!"]
   },
@@ -415,7 +413,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Vaal Armourer's Infuser",
     subtitle: "Atziri's Temple Over-Quality — Armour & Focuses (Tier 5)",
     category: "corrupted",
-    patch: "0.5.0 Split",
+    patch: "Atziri's Temple",
     props: ["Stack Size: 10", "Target: Armour, Shields, Bucklers, Targes, FOCUSES at ≥20% Q", "Bonus: 20% → 30%"],
     explicits: [
       "Pushes maxed Armour and defensive off-hands (including Focuses) up to +10% above max quality with escalating Corruption chance."
@@ -426,7 +424,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Vaal Arcanist's Infuser",
     subtitle: "Atziri's Temple Over-Quality — Wands, Staves & Sceptres (Tier 5)",
     category: "corrupted",
-    patch: "0.5.0 Split",
+    patch: "Atziri's Temple",
     props: ["Stack Size: 10", "Target: Wands, Staves, Sceptres at ≥20% Q", "Bonus: 20% → 30%"],
     explicits: [
       "Pushes maxed caster weapons from 20% → 30% Quality, scaling the weapon's inherent granted skill, with escalating Corruption chance."
@@ -437,7 +435,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Vaal Catalysing Infuser",
     subtitle: "Atziri's Temple Over-Quality — Rings & Amulets (Tier 5)",
     category: "corrupted",
-    patch: "0.5.0 Split / 1.0.0",
+    patch: "Atziri's Temple",
     props: ["Stack Size: 10", "Target: Max-Catalyzed Rings & Amulets (20% / 40% / 45%)", "Bonus: +10% Catalyst Q"],
     explicits: [
       "Pushes Catalyzed Rings and Amulets up to +10% above max Catalyst quality with escalating Corruption risk.",
@@ -449,10 +447,10 @@ window.CURRENCY_TOOLTIPS = {
     name: "Crystallised Corruption",
     subtitle: "Atziri's Temple Gem Double-Corruption (Tier 5)",
     category: "corrupted",
-    patch: "0.4.0 / 0.5.0 Core",
+    patch: "Atziri's Temple",
     props: ["Stack Size: 10", "Target: Already-Corrupted Skill Gem", "Outcome: 50% Survive Twice-Corrupted vs. 50% DESTROY"],
     explicits: [
-      "Double-corrupts a Corrupted Skill Gem, eliminating BOTH 'No Change' and any outcome bucket previously hit on the gem."
+      "Double-corrupts a Corrupted Skill Gem, eliminating BOTH 'No Change' and any outcome bucket already hit on the gem."
     ],
     corrupted: "Twice-Corrupted — Prime path to Level 21 / 23% Quality!",
     note: "Pro Trick: Start from an already-23%-Quality corrupted gem so the Quality bucket is eliminated, dramatically boosting odds for +1 Gem Level!"
@@ -461,7 +459,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Architect's Orb",
     subtitle: "Atziri's Temple Gear & Jewel Double-Corruption (Tier 5)",
     category: "corrupted",
-    patch: "0.4.0 – 1.0.1",
+    patch: "Atziri's Temple",
     props: ["Stack Size: 10", "Source: Atziri's Temple (Locus of Corruption)", "Target: Already-Corrupted Gear or Jewels"],
     explicits: [
       "Exact poe2db.tw wording: 'Modifies a Corrupted Equipment or Jewel item unpredictably, or destroys it.'",
@@ -473,7 +471,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Vaal Cultivation Orb",
     subtitle: "Atziri's Temple Unique Transformer (Tier 5)",
     category: "corrupted",
-    patch: "Atziri's Temple / 1.0.1",
+    patch: "Atziri's Temple",
     props: ["Stack Size: 10", "Target: Corrupted Vaal Uniques OR Any Other Unique"],
     explicits: [
       "On a Corrupted Vaal Unique: replaces up to 2 modifiers with exclusive Cultivated modifiers.",
@@ -485,7 +483,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Vaal Siphoner",
     subtitle: "Atziri's Temple Corrupted Jewellery Finisher (Tier 5)",
     category: "corrupted",
-    patch: "Atziri's Temple / 1.0.1",
+    patch: "Atziri's Temple",
     props: ["Stack Size: 10", "Target: Corrupted Rare Rings & Amulets", "Mechanic: 'Bathing in Blood' Kill Threshold"],
     explicits: [
       "Applies a 'Bathing in Blood' kill threshold to a Corrupted Rare Ring or Amulet.",
@@ -499,21 +497,21 @@ window.CURRENCY_TOOLTIPS = {
     name: "Lesser / Normal / Greater Essences",
     subtitle: "Targeted Magic → Rare Upgrade Orbs (Tier 1–2)",
     category: "currency",
-    patch: "0.3.0 Rework / 0.5.0 Cap",
+    patch: "Patch 1.0.1",
     props: ["Target: MAGIC (Blue) Items ONLY!", "Cap: Shares 1-Crafted-Modifier Slot"],
     explicits: [
       "Upgrades a Magic item to Rare (like a targeted Regal Orb), injecting 1 guaranteed slot-specific Crafted Modifier."
     ],
     warnings: [
       "NEVER click on a 1-mod Magic item — always use an Orb of Augmentation first so you enter Rare with 2 good Magic mods + 1 guaranteed Essence mod!",
-      "3-to-1 Warning: Check Forgemaster's Bench preview before recycling Essences (historic 3× Greater downgrade trap) — sell unwanted stacks on Ange instead!"
+      "3-to-1 Tip: Always inspect the live Forgemaster's Bench preview before combining Essences — selling unwanted stacks on Ange is usually better!"
     ]
   },
   "perfect-essences": {
     name: "Perfect Essences",
     subtitle: "Elite Rare Mod-Swap Essences (Tier 4–5)",
     category: "rare",
-    patch: "0.3.0 / 0.5.0 Cap",
+    patch: "Patch 1.0.1",
     props: ["Target: RARE (Yellow) Items ONLY", "Cap: Shares 1-Crafted-Modifier Slot"],
     explicits: [
       "Removes 1 random modifier from a Rare item and injects an elite guaranteed Crafted Modifier.",
@@ -524,7 +522,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Essence of Hysteria",
     subtitle: "Corrupted Essence — Rare Mod-Swap (Tier 5)",
     category: "corrupted",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Source: Vaal Orb on Imprisoned Essence Monster", "Target: Rare Gear (Slot-Specific)"],
     explicits: ["Removes 1 random mod on a Rare and injects build-defining exclusive mods (e.g., +1 to Level of all Minion Skills on Helmets)."]
   },
@@ -532,18 +530,18 @@ window.CURRENCY_TOOLTIPS = {
     name: "Essence of Horror",
     subtitle: "Corrupted Essence — 60% Socketed Augment Effect (Tier 5)",
     category: "corrupted",
-    patch: "1.0.1 Verified (60%)",
+    patch: "Patch 1.0.1",
     props: ["Source: Vaal Orb on Imprisoned Essence Monster", "Target: Rare Gloves / Boots (Slot-Specific)"],
     explicits: [
       "Removes 1 random mod and grants '60% increased effect of Socketed Augment Items' (massive multiplier for Runes and Soul Cores!)."
     ],
-    warnings: ["Patch 1.0.1 Correction: Value is 60% increased effect (nerfed from its earlier 100% value on outdated guides)."]
+    note: "Shares the 1-Crafted-Modifier cap; pair with Omen of Sinistral/Dextral Crystallisation for safe suffix/prefix targeting."
   },
   "essence-of-delirium": {
     name: "Essence of Delirium",
     subtitle: "Corrupted Essence — Notable Passive on Body Armour (Tier 5)",
     category: "corrupted",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Source: Corrupted Essence Monster", "Target: Rare Body Armour"],
     explicits: ["Removes 1 random mod and grants a random Notable Passive from the Passive Skill Tree directly on your Body Armour."]
   },
@@ -551,7 +549,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Essence of Insanity",
     subtitle: "Corrupted Essence — Dual Corruption Enchant Belts (Tier 5)",
     category: "corrupted",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Source: Corrupted Essence Monster", "Target: Rare Belts"],
     explicits: ["Removes 1 random mod on a Rare Belt and grants a Crafted Modifier causing the Belt to receive TWO Enchantments upon Corruption."]
   },
@@ -559,7 +557,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Essence of the Abyss",
     subtitle: "Corrupted Essence — Abyssal Exclusive Mods (Tier 5)",
     category: "corrupted",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Source: Abyss / Corrupted Essence", "Target: Rare Equipment"],
     explicits: ["Removes 1 random mod and injects high-tier Abyssal exclusive effects such as Mark of the Abyssal Lord."]
   },
@@ -567,26 +565,26 @@ window.CURRENCY_TOOLTIPS = {
     name: "Essence of the Breach",
     subtitle: "Corrupted Essence — Fractured +20% Max Quality (Tier 5)",
     category: "fractured",
-    patch: "1.0.0 Fractured Upgrade",
-    props: ["Target: Rare Rings & Amulets ONLY (Never Uniques)", "Patch 1.0.0: Applies as FRACTURED Crafted Mod!"],
+    patch: "Patch 1.0.1",
+    props: ["Target: Rare Rings & Amulets ONLY (Never Uniques)", "Applies as a FRACTURED Crafted Mod!"],
     fractured: "Jewellery: +20% to Maximum Quality (Pushes 20% → 40%, Breach Rings → 60%+!)",
     explicits: ["Removes 1 random mod on a Rare Ring or Amulet and adds a permanently Fractured +20% Maximum Quality prefix."],
-    note: "Verify in-game whether fractured Essence of the Breach consumes the 1-Crafted-Mod slot or bypasses 1.0.0's 50% standard cap on Breach Rings."
+    note: "Verify in-game whether fractured Essence of the Breach consumes the 1-Crafted-Mod slot or bypasses the 50% standard item cap on Breach Rings."
   },
   "bloodbound-essence": {
     name: "Bloodbound Essence",
-    subtitle: "Patch 1.0.1 Conquerors Sanguar Essence — Martial Weapons (Tier 5)",
+    subtitle: "Conquerors Sanguar Essence — Martial Weapons (Tier 5)",
     category: "corrupted",
-    patch: "1.0.1 Added",
+    patch: "Conquerors 1.0.1",
     props: ["Source: Sanguar Essence Packs / Lattices of Blood", "Target: Rare Martial Weapons (incl. Talismans & Traps)"],
     explicits: ["Removes 1 random mod and grants: Critical Hits with this weapon inflict Corrupted Blood on Hit (DoT scaling off hit damage)."],
     note: "Shares the 1-Crafted-Modifier cap; works with Omen of Sinistral/Dextral Crystallisation."
   },
   "essence-of-the-sanguar": {
     name: "Essence of the Sanguar",
-    subtitle: "Patch 1.0.1 Conquerors Sanguar Essence — Caster Weapons (Tier 5)",
+    subtitle: "Conquerors Sanguar Essence — Caster Weapons (Tier 5)",
     category: "corrupted",
-    patch: "1.0.1 Added",
+    patch: "Conquerors 1.0.1",
     props: ["Source: Sanguar Essence Packs / Lattices of Blood", "Target: Rare Staves & Wands"],
     explicits: ["Removes 1 random mod and grants: Empowered Spells inflict Corrupted Blood on Hit."]
   },
@@ -594,19 +592,19 @@ window.CURRENCY_TOOLTIPS = {
     name: "Alloys (Runic / Aldur Alloys — 13 Total)",
     subtitle: "Kalguuran Rare Mod-Swap Currencies (Tier 4–5)",
     category: "currency",
-    patch: "0.5.0 Added / 1.0.0c Tablets",
+    patch: "Patch 1.0.1",
     props: ["Count: 13 Alloys (Runic → The Runefather's)", "Target: Rare Items ONLY", "Cap: Shares 1-Crafted-Mod Slot w/ Essences"],
     explicits: [
       "Think of Alloys as 'Expedition Perfect Essences': removes 1 random mod on a Rare item and injects a guaranteed Kalguuran Crafted Modifier.",
-      "Farmed from Remnant encounters (after Farrow's Act 2 quest) and Expedition Tablet maps (1.0.0c+)."
+      "Farmed from Remnant encounters (after Farrow's Act 2 quest) and Expedition Tablet maps."
     ],
-    note: "Patch 1.0.0 confirmed Omen of Sinistral & Dextral Crystallisation work with ALL Alloys!"
+    note: "Omen of Sinistral & Dextral Crystallisation work with ALL Alloys!"
   },
   "runic-adaptive-alloy": {
     name: "Runic & Adaptive Alloys",
     subtitle: "Early-to-Mid Tier Expedition Alloys (Drop Lvl 13–23+)",
     category: "currency",
-    patch: "0.5.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Tiers: Scrap/Chipped/Impure Verisium Band", "Target: Rare Gear"],
     explicits: [
       "Runic Alloy: Runic Ward jewellery scaling (+37–49 max Ward Rings, 6–10% Amulets, 15–20% Ward Regen Belts).",
@@ -617,10 +615,10 @@ window.CURRENCY_TOOLTIPS = {
     name: "Celestial, Runebinder's & Runefather's Alloys",
     subtitle: "Endgame & Mythic Chase Alloys (Drop Lvl 65–70+)",
     category: "unique",
-    patch: "1.0.0 Updated",
+    patch: "Patch 1.0.1",
     props: ["Tiers: Endgame & Mythic Verisium Band", "Target: Rare Endgame Weapons & Gear"],
     explicits: [
-      "Celestial Alloy: +1 to Level of all Spell Skills + Mana on Wands/Staves; Patch 1.0.0 updated Martial Weapons to increased Critical Hit Chance (replacing Attack Speed).",
+      "Celestial Alloy: +1 to Level of all Spell Skills + Mana on Wands/Staves; increased Critical Hit Chance on Martial Weapons.",
       "The Runebinder's Alloy: Caster/Druid Nature's Archon & Plant Overgrowing mods.",
       "The Runefather's Alloy: Ultra-rare Martial exclusives (Mace Glory retention, Quarterstaff extra hits, Spear range)."
     ],
@@ -632,29 +630,29 @@ window.CURRENCY_TOOLTIPS = {
     name: "Standard Catalysts (13 Families)",
     subtitle: "Tag-Specific Quality for Rings & Amulets ONLY (Tier 2–4)",
     category: "currency",
-    patch: "0.5.0 Genesis Tree / 0.5.2",
+    patch: "Genesis Tree",
     props: ["Targets: Rings & Amulets ONLY (NEVER Belts!)", "Std Cap: 20% (+1% increased matching mod per 1%, floored)", "Source: Genesis Tree EXCLUSIVELY"],
     explicits: [
-      "13 Families: Flesh (Life), Neural (Mana), Carapace (Defences), Uul-Netol's (Phys), Xoph's (Fire), Tul's (Cold), Esh's (Lightning), Chayula's (Chaos), Reaver (Attack), Sibilant (Caster), Skittering (Speed), Adaptive (Attribute), and Necrotic (Minion, 0.5.2)."
+      "13 Families: Flesh (Life), Neural (Mana), Carapace (Defences), Uul-Netol's (Phys), Xoph's (Fire), Tul's (Cold), Esh's (Lightning), Chayula's (Chaos), Reaver (Attack), Sibilant (Caster), Skittering (Speed), Adaptive (Attribute), and Necrotic (Minion)."
     ],
-    note: "3 identical Standard Catalysts reroll into 1 random Catalyst at the Forgemaster's Bench. Salvaging Catalyzed Rings/Amulets returns a portion of Catalysts (0.5.0+)."
+    note: "3 identical Standard Catalysts reroll into 1 random Catalyst at the Forgemaster's Bench. Salvaging Catalyzed Rings/Amulets returns a portion of Catalysts."
   },
   "refined-catalysts": {
     name: "Refined Catalysts (13 Families)",
     subtitle: "Tag-Specific Quality for Jewels & Time-Lost Jewels (Tier 2–4)",
     category: "rare",
-    patch: "0.5.0 / 0.5.4b Time-Lost",
+    patch: "Genesis Tree",
     props: ["Targets: Basic Jewels & Time-Lost Jewels", "Std Cap: 20%", "Source: Genesis Tree EXCLUSIVELY"],
     explicits: [
-      "Mirrors all 13 Standard Catalyst families (including 0.5.2 Refined Necrotic Catalyst for Minions) specifically to scale matching tags on Jewels."
+      "Mirrors all 13 Standard Catalyst families (including Refined Necrotic Catalyst for Minions) specifically to scale matching tags on Regular & Time-Lost Jewels."
     ],
     warnings: ["Jewels cannot be Salvaged. Check live Forgemaster's Bench preview before assuming 3-to-1 rerolling works on Refined Catalysts."]
   },
   "necrotic-catalyst": {
     name: "Necrotic & Refined Necrotic Catalyst",
-    subtitle: "13th Catalyst Family — Minion Tag (Patch 0.5.2+)",
+    subtitle: "13th Catalyst Family — Minion Tag",
     category: "currency",
-    patch: "0.5.2 Added",
+    patch: "Genesis Tree",
     props: ["Tag Scaled: Minion Modifiers", "Source: Genesis Tree (e.g., Lavish Wombgift)"],
     explicits: [
       "Adds Minion Quality to Rings/Amulets (Standard) or Jewels/Time-Lost Jewels (Refined).",
@@ -663,23 +661,21 @@ window.CURRENCY_TOOLTIPS = {
   },
   "liquid-emotions-ladder": {
     name: "Liquid Emotions (10-Step Standard Ladder)",
-    subtitle: "Delirium Currencies (fka Distilled Emotions — Tier 1–4)",
+    subtitle: "Delirium Currencies — Tier 1–4",
     category: "currency",
-    patch: "0.3.0 Renamed / 0.4.0",
+    patch: "Patch 1.0.1",
     props: ["Ladder: Diluted Ire (1) → Concentrated Isolation (10)", "3-to-1 Upgrade: 3^9 = 19,683 Ire = 1 Isolation!"],
     explicits: [
       "Amulet Instilling: Combine 3 Emotions at The Withered Willow / Decanter of Madness to anoint a Notable Passive onto an Amulet.",
       "Basic Jewel Crafting: Click 1 Emotion onto a Rare Basic Jewel to swap 1 mod for a Crafted Modifier (shares 1-Crafted-Mod cap)."
     ],
-    warnings: [
-      "WAYSTONE INSTILLING WAS REMOVED IN PATCH 0.4.0! Delirium mapping uses Precursor Tablets — never waste Liquid Emotions on Waystones."
-    ]
+    note: "Endgame Delirium mapping uses Precursor Tablets — save Liquid Emotions for Amulet Instilling and Rare Basic Jewels."
   },
   "potent-liquid-emotions": {
     name: "Potent Liquid Emotions (3 Boss Drops)",
     subtitle: "Melancholy (Humanoid) · Ferocity (Beast) · Contempt (Construct)",
     category: "unique",
-    patch: "0.5.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Source: Unique Bosses Inside Delirium Fog (NOT 3× Isolation!)", "Basic Jewel Craft Req: Inside a 50% Delirious Area"],
     explicits: [
       "Drops from specific boss types in Delirium: Melancholy (Humanoid), Ferocity (Beast), and Contempt (Construct).",
@@ -691,7 +687,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Potent Liquid Contempt",
     subtitle: "Construct Delirium Boss Drop — +1 Affix Limit on Jewels!",
     category: "unique",
-    patch: "0.5.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Source: Construct Unique Bosses in Delirium", "Jewel Craft Req: 50% Delirious Area"],
     explicits: [
       "On a Rare Basic Jewel (inside 50% Delirious area): can inject '+1 to Prefix or Suffix Limit'!",
@@ -702,7 +698,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Paragon & Zarokh's Gift (Hidden Anoints)",
     subtitle: "Secret Potent Liquid Amulet Instillments",
     category: "mechanic",
-    patch: "0.5.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Station: The Withered Willow / Decanter of Madness"],
     explicits: [
       "Paragon (+5% Quality of all Skills, +5 All Attributes): Potent Liquid Ferocity + Concentrated Liquid Isolation + Liquid Despair.",
@@ -711,9 +707,9 @@ window.CURRENCY_TOOLTIPS = {
   },
   "ancient-liquid-emotions": {
     name: "Ancient Liquid Emotions (13 Time-Lost Variants)",
-    subtitle: "Rare Time-Lost Jewel Crafting Exclusive (Patch 0.5.0+)",
+    subtitle: "Rare Time-Lost Jewel Crafting Exclusive",
     category: "sanctified",
-    patch: "0.5.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Count: 13 Mirrored Variants (Ancient Diluted Ire → Ancient Potent Contempt)", "Target: Rare Time-Lost Jewels ONLY"],
     explicits: [
       "Unlocked via Atlas Passives; exclusively crafts Rare Time-Lost Jewels (e.g., Ancient Potent Melancholy upgrades radius to Large/Very Large; Ancient Potent Contempt adds an extra affix slot as a fractured crafted mod)."
@@ -721,7 +717,7 @@ window.CURRENCY_TOOLTIPS = {
     warnings: ["CANNOT be used for standard Amulet Instilling! Check Forgemaster's Bench preview before assuming 3-to-1 applies."]
   },
 
-  /* ==================== 7. ACTIVE & REMOVED OMENS (16) ==================== */
+  /* ==================== 7. ACTIVE OMENS (14) ==================== */
   "omen-of-whittling": {
     name: "Omen of Whittling",
     subtitle: "Active Ritual Crafting Omen — Tier 5",
@@ -768,7 +764,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Omen of Sinistral / Dextral Crystallisation",
     subtitle: "Active Ritual Omen — Essences & Alloys (Tier 5)",
     category: "currency",
-    patch: "1.0.0 Alloy Support",
+    patch: "Active 1.0.1",
     props: ["Sinistral = Prefix · Dextral = Suffix", "Paired With: Perfect/Corrupted Essences & Alloys"],
     explicits: ["Forces your next Alloy, Perfect Essence, or Corrupted Essence to remove only a Prefix (Sinistral) or only a Suffix (Dextral) when injecting its Crafted Modifier."]
   },
@@ -782,7 +778,7 @@ window.CURRENCY_TOOLTIPS = {
   },
   "omen-of-the-blessed": {
     name: "Omen of the Blessed",
-    subtitle: "Active Ritual Omen — PoE2's Blessed Orb Replacement (Tier 4)",
+    subtitle: "Active Ritual Omen — Implicit-Only Divine (Tier 4)",
     category: "currency",
     patch: "Active 1.0.1",
     props: ["Paired With: Divine Orb"],
@@ -843,34 +839,11 @@ window.CURRENCY_TOOLTIPS = {
     name: "Expedition Sagas (5 Active Boss/Map Omens)",
     subtitle: "Aldur's · Medved's · Vorana's · Uhtred's · Olroth's Saga",
     category: "unique",
-    patch: "0.5.0 Ocean Atlas",
+    patch: "Active 1.0.1",
     props: ["Item Class: Omen (Active in Inventory)", "Paired With: Ocean Atlas Logbooks / Grand Expeditions"],
     explicits: [
       "Aldur's Saga adds special modifiers to revealed Grand Expeditions.",
       "Medved's, Vorana's, Uhtred's, and Olroth's Saga GUARANTEE an encounter with that Expedition boss (incl. Olroth, Origin of the Fall)!"
-    ]
-  },
-  "omen-of-corruption-removed": {
-    name: "Omen of Corruption (DROP-DISABLED 0.5.0!)",
-    subtitle: "Legacy Standard-League Exchange Only — Do NOT Hunt in 1.0.1",
-    category: "corrupted",
-    patch: "DISABLED 0.5.0",
-    props: ["Status: Drop-Disabled since Patch 0.5.0", "Availability: Legacy Standard-league Currency Exchange ONLY"],
-    explicits: [
-      "Historically forced your next Vaal Orb to skip the 'No Change' bucket.",
-      "Official Patch 0.5.0 notes: 'Omen of Corruption can no longer be obtained.'"
-    ],
-    warnings: ["Outdated 0.1–0.4 guides still tell players to farm or buy Omen of Corruption in challenge leagues — it no longer drops!"]
-  },
-  "removed-omens-suite": {
-    name: "8 Removed / Drop-Disabled Omens (0.4.0–1.0.0)",
-    subtitle: "Ignore Outdated Guides Citing These Omens!",
-    category: "warning",
-    patch: "0.4.0 / 0.5.0 / 1.0.0",
-    props: ["Removed 0.4.0: Homogenising Exaltation & Coronation", "Deleted 0.5.0: Recombination · Disabled 0.5.0: Corruption", "Removed 1.0.0: 4 Waystone Chaotic Omens"],
-    explicits: [
-      "Homogenising Exaltation & Coronation (disabled 0.4.0); Omen of Recombination (deleted on login 0.5.0); Omen of Corruption (drop-disabled 0.5.0).",
-      "Omen of Chaotic Rarity, Quantity, Monsters, & Effectiveness were all removed from Ritual drop tables in Patch 1.0.0."
     ]
   },
 
@@ -879,19 +852,19 @@ window.CURRENCY_TOOLTIPS = {
     name: "Abyssal Bones (Desecration — Separate Cap!)",
     subtitle: "Gnawed (≤64) · Preserved (Uncapped) · Ancient (Min 40)",
     category: "sanctified",
-    patch: "0.3.0 / 0.5.0 / 1.0.0",
+    patch: "Patch 1.0.1",
     props: ["Slots: Jawbone (Wpn/Quiv) · Rib (Armour) · Collarbone (Jewellery) · Cranium (Jewel) · Vertebrae (Waystone)", "Cap: 1 Desecrated Mod (SEPARATE from 1 Crafted Mod!)"],
     explicits: [
       "Adds 1 hidden Desecrated modifier to a Rare item (if already 6 mods, removes 1 random mod first), unveiled as pick-1-of-3 at the Act 2 Well of Souls.",
       "Pairs with Omen of Sinistral/Dextral Necromancy, Lich Omens (Liege/Blackblooded/Sovereign), Abyssal Echoes, and Omen of Light."
     ],
-    warnings: ["Patch 1.0.0 Fracturing Rule: Desecrated modifiers DO NOT count toward Fracturing Orb's minimum 4 ordinary fracturable modifiers!"]
+    warnings: ["Fracturing Rule: Desecrated modifiers DO NOT count toward Fracturing Orb's minimum 4 ordinary fracturable modifiers!"]
   },
   "ancient-bones": {
     name: "Ancient Jawbone / Rib / Collarbone",
     subtitle: "Tier 5 Endgame Abyssal Bones — Min Mod Lvl 40",
     category: "sanctified",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Floor: Minimum Modifier Level 40", "Only Available for Jawbone, Rib, & Collarbone"],
     explicits: ["Culls weak low-level unveils below level 40 when desecrating Weapons/Quivers, Armour, or Jewellery."],
     warnings: ["Expensive chase bones — sell early on Ange's Currency Exchange unless finishing ilvl 81–82+ keeper gear!"]
@@ -900,18 +873,18 @@ window.CURRENCY_TOOLTIPS = {
     name: "Preserved Cranium & Preserved Vertebrae",
     subtitle: "Jewel & Waystone Desecration Bones (Preserved Tier Only)",
     category: "sanctified",
-    patch: "0.4.0 Core",
+    patch: "Patch 1.0.1",
     props: ["Preserved Cranium: Rare Jewels", "Preserved Vertebrae: Endgame Waystones"],
     explicits: [
       "Only exist in the Preserved tier (no Gnawed or Ancient variants).",
-      "Preserved Vertebrae adds high-reward Abyssal modifiers to endgame Waystones (replacing PoE1 Chisels & removed Chaotic Omens)."
+      "Preserved Vertebrae adds high-reward Abyssal modifiers to endgame Waystones."
     ]
   },
   "runes-tiers": {
     name: "Runes (Lesser → Normal → Greater → Perfect)",
     subtitle: "Plug-and-Play Gear Augments (Tier 1–4)",
     category: "currency",
-    patch: "0.5.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Req. Level: Lesser 5 · Normal 15 · Greater 30 · Perfect 50", "3-to-1 Bench: Lesser → Normal → Greater ONLY"],
     explicits: [
       "Socket into gear with Augment Sockets (from Artificer's Orbs) for instant Physical Damage, Spell Damage, Defences, or Resistances.",
@@ -923,7 +896,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Masterwork Rune",
     subtitle: "Huge Money-Saver — In-Place Greater → Perfect Upgrader!",
     category: "rare",
-    patch: "0.5.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Drop Level: 37+", "Target: An Already-Socketed Greater Rune"],
     explicits: [
       "Click directly onto a socketed Greater Rune inside your gear to upgrade it to a Perfect Rune in place!"
@@ -934,7 +907,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Trial of Chaos Soul Cores",
     subtitle: "Specialized Limited-to-1 Endgame Augments (Tier 2–4)",
     category: "corrupted",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Source: Trial of Chaos", "3-to-1 Forgemaster's Bench: 3 Identical → 1 Random Soul Core"],
     explicits: [
       "Provides rare stats regular Runes can't roll (Spirit, Chaos Res, Crit Damage, Damage Conversion, % Life/Mana), often tagged Limited to 1."
@@ -943,9 +916,9 @@ window.CURRENCY_TOOLTIPS = {
   },
   "azmeri-idols": {
     name: "Azmeri Idols & Bonded Modifiers",
-    subtitle: "Renamed from Azmeri Talismans in Patch 0.4.0",
+    subtitle: "Socketable Augments with Bonded Modifiers",
     category: "unique",
-    patch: "0.4.0 Renamed",
+    patch: "Patch 1.0.1",
     props: ["Examples: Fox Idol (+5% Skill Quality Bonded), Yeena, Greust, Maxarius"],
     explicits: [
       "Both Runes and Azmeri Idols show a secondary 'Bonded:' stat block — INACTIVE by default!",
@@ -956,10 +929,10 @@ window.CURRENCY_TOOLTIPS = {
     name: "Aldur's Legacy (Socket-Bound Legacy Runes)",
     subtitle: "Destroys Kalguuran/Ezomyte Unique → Permanent Rune (Tier 5)",
     category: "unique",
-    patch: "0.5.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Target: Uncorrupted Kalguuran/Ezomyte Unique w/ Empty Socket", "Output: Socket-Bound Legacy Rune (Req Lv 65)"],
     explicits: [
-      "Socketing Aldur's Legacy destroys the Unique and forges a distilled Socket-Bound Legacy Rune (e.g., Legacy of Serle's Grit = Max Quality 40% on any 1H Mace!)."
+      "Socketing Aldur's Legacy destroys the Unique and forges a Socket-Bound Legacy Rune (e.g., Legacy of Serle's Grit = Max Quality 40% on any 1H Mace!)."
     ],
     warnings: [
       "PERMANENTLY SOCKET-BOUND: Once placed in gear, Orb of Extraction CANNOT recover a Socket-Bound rune! Never put one in temporary leveling gear!"
@@ -969,7 +942,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Verisium & Exceptional Verisium",
     subtitle: "Verisium Anvil Runeforging Metal (Drop Lv 13+ / 65+)",
     category: "currency",
-    patch: "0.5.0 Added",
+    patch: "Patch 1.0.1",
     props: ["Station: Verisium Anvil (Unlocked via Farrow's Act 2 Quest)", "Farm: Expedition / Kalguuran Remnants"],
     explicits: [
       "Infuses gear with Runic Ward (free on ≤Lv 55 gear; trades partial base defences on Lv 56+).",
@@ -980,12 +953,12 @@ window.CURRENCY_TOOLTIPS = {
     ]
   },
 
-  /* ==================== 9. CONQUERORS 1.0.1, BOSS KEYS, RETIRED & GOLD SYSTEMS (22) ==================== */
+  /* ==================== 9. CONQUERORS 1.0.1, BOSS KEYS & GOLD SYSTEMS (21) ==================== */
   "forgemarks-matrix": {
     name: "Conquerors Forgemarks (3×3 Matrix)",
-    subtitle: "One-Shot Replacement → Permanent Fractured Mod (1.0.0 League)",
+    subtitle: "One-Shot Replacement → Permanent Fractured Mod",
     category: "fractured",
-    patch: "1.0.0 Conquerors",
+    patch: "Conquerors 1.0.1",
     props: ["Station: Varric's Reforging Bench (Act 1)", "Normal ≤ilvl 64 · Greater Min 35 · Perfect Min 50"],
     fractured: "Replaces 1 chosen unwanted mod with a random permanently FRACTURED mod!",
     explicits: [
@@ -997,10 +970,10 @@ window.CURRENCY_TOOLTIPS = {
   },
   "sanguar-upgraders": {
     name: "Sanguar Resin, Thread & Oil",
-    subtitle: "Act 1–2 +1 Tier Upgraders (Renamed Patch 1.0.0c — Tier 4)",
+    subtitle: "Act 1–2 +1 Tier Upgraders (Tier 4)",
     category: "rare",
-    patch: "1.0.0c Renamed",
-    props: ["Former Names: Crimson Copper / Leather / Silver", "Cap: ≤ ilvl 35 Items · Station: Varric's Bench"],
+    patch: "Conquerors 1.0.1",
+    props: ["Cap: ≤ ilvl 35 Items · Station: Varric's Bench"],
     explicits: [
       "Apply to a GOOD modifier of your choice — Varric's Reforging Bench upgrades that exact mod by +1 Tier!",
       "Sanguar Resin (Weapons/Quivers) · Sanguar Thread (Armour/Belts) · Sanguar Oil (Amulets/Rings)."
@@ -1010,7 +983,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Bloodvials (Eldra · Komaki · Rithva · Sevira)",
     subtitle: "Tier 5 Endgame Warlord Suffix-Only Bloodforged Currencies",
     category: "corrupted",
-    patch: "1.0.0 Conquerors",
+    patch: "Conquerors 1.0.1",
     props: ["Requirement: ilvl 65+ Unfractured Rare · Suffix ONLY (Limit 1)", "Station: Varric's Reforging Bench"],
     fractured: "Replaces chosen Suffix with an exclusive FRACTURED Bloodforged mod (Min Lvl 65)!",
     explicits: [
@@ -1022,51 +995,49 @@ window.CURRENCY_TOOLTIPS = {
     name: "Treasury Keys & Army Supplies",
     subtitle: "Conquerors of Wraeclast Stronghold & Vault Currencies",
     category: "mechanic",
-    patch: "1.0.0 / 1.0.0c",
+    patch: "Conquerors 1.0.1",
     props: ["Army Supplies: Stronghold Buildings & Missions", "Treasury Keys: Castle Vaults (Perfect Forgemarks & Bloodvials)"],
     explicits: [
-      "Army Supplies build/upgrade your ~23 Stronghold structures and launch missions (whereas recruiting/replacing troops uses GOLD — cut -50% in 1.0.0c!).",
+      "Army Supplies build/upgrade your ~23 Stronghold structures and launch missions (whereas recruiting/replacing troops uses GOLD).",
       "Treasury Keys open Castle Treasury Rooms packed with Gold, Perfect Forgemarks, and Bloodvials."
     ]
   },
   "breachstone-loop": {
     name: "300 Breach Splinters → Breachstone",
-    subtitle: "Patch 0.5.0+ Genesis Tree Loop (Realmgate REMOVED!)",
+    subtitle: "Genesis Tree Breachstone Loop",
     category: "corrupted",
-    patch: "0.5.0 Rework",
+    patch: "Genesis Tree",
     props: ["Conversion: 300 Breach Splinters → 1 Revelatory Wombgift → Genesis Tree (+ Hiveblood) → 1 Breachstone"],
     explicits: [
       "Used on Atlas Breach Domains (Breach Hives / Sky Hives / Sky Fortresses) to challenge Xesht, We That Are One."
     ],
-    warnings: ["The Realmgate (and 0.3.0's 50/100/150 direct splinter tiers) was REMOVED in Patch 0.5.0! Tip: If a 300-stack stalls, split 1 splinter off and re-merge."]
+    note: "Tip: If a 300-stack stalls on auto-conversion, split 1 splinter off and re-merge."
   },
   "simulacrum-loop": {
     name: "300 Simulacrum Splinters → Simulacrum",
     subtitle: "100% Delirious Atlas Map 7-Wave Gauntlet",
     category: "currency",
-    patch: "0.5.0 / 1.0.0 Drops",
-    props: ["Conversion: 300 Simulacrum Splinters → 1 Simulacrum", "Patch 1.0.0: Splinters now drop mid-encounter!"],
+    patch: "Patch 1.0.1",
+    props: ["Conversion: 300 Simulacrum Splinters → 1 Simulacrum", "Splinters drop mid-encounter!"],
     explicits: [
       "Applied directly to a 100% Delirious Atlas Map to enter the 7-wave Simulacrum gauntlet (Kosis & Omniphobia)."
-    ],
-    note: "No longer launched via The Realmgate (removed in 0.5.0)."
+    ]
   },
   "audience-with-the-king": {
     name: "An Audience with the King",
-    subtitle: "Ritual Pinnacle Key — King in the Mists (0.5.0+)",
+    subtitle: "Ritual Pinnacle Key — King in the Mists",
     category: "unique",
-    patch: "0.5.0 Caer Tarth",
+    patch: "Patch 1.0.1",
     props: ["Source: Fill 'Offer Tribute to the King' bar via Aoife at Caer Tarth", "Destination: Crux of Nothingness"],
     explicits: [
       "Keep in your CHARACTER INVENTORY (NOT your Stash!) to reveal Crux of Nothingness on the Atlas and fight The King in the Mists."
-    ],
-    note: "Replaced retired Petition Splinters in Patch 0.5.0."
+    ]
   },
   "crisis-calamity-fragments": {
     name: "Crisis & Calamity Fragments (+ Kulemak & Fates)",
     subtitle: "Atlas Pinnacle, Uber Arbiter, Abyss & Trialmaster Keys",
     category: "unique",
-    patch: "0.5.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Arbiter of Ash: Ancient + Faded + Weathered Crisis Fragments (1-Attempt T15+ Citadels!)", "Uber Arbiter: 3 Calamity Fragments"],
     explicits: [
       "Kulemak's Invitation: Carry to Act 2 Well of Souls → 'Jump In' → Vessel of Kulemak.",
@@ -1074,26 +1045,14 @@ window.CURRENCY_TOOLTIPS = {
       "Reliquary Keys (Ancient, Timeworn, Vaal, Cosmic, etc.): Single-use Map Device vault for guaranteed foiled Uniques."
     ]
   },
-  "retired-050-currencies": {
-    name: "7 Retired Currencies (Patch 0.5.0 — Vendor for Gold!)",
-    subtitle: "'This item is no longer usable' — Do NOT Farm!",
-    category: "warning",
-    patch: "RETIRED 0.5.0",
-    props: ["Retired: 4 Expedition Artifacts · Exotic Coinage · Runic Splinter · Petition Splinter", "Also Removed: The Realmgate"],
-    explicits: [
-      "Black Scythe, Broken Circle, Order, and Sun Artifacts + Exotic Coinage + Runic Splinter + Petition Splinter were all retired in Patch 0.5.0 and removed from Ange's Exchange.",
-      "Hideout Rog/Gwennen/Dannig/Tujen became non-interactable doodads (Act 4 Kingsmarch versions remain standard town vendors)."
-    ],
-    note: "Leftover Standard-league copies can simply be vendored for Gold."
-  },
   "gold-currency": {
     name: "Gold (Account-Bound Town & Market Fuel)",
     subtitle: "Non-Tradeable · Auto-Looted · League-Shared",
     category: "mechanic",
-    patch: "1.0.1 Updated",
-    props: ["Tradeable: NO (Strictly Account-Bound)", "Direct Crafting: None", "PoE1 Kingsmarch Wages: DO NOT EXIST!"],
+    patch: "Patch 1.0.1",
+    props: ["Tradeable: NO (Strictly Account-Bound)", "Direct Crafting: None"],
     explicits: [
-      "Fuels 8 systems: Ange Exchange fees, '/' Async Trade buyer taxes, Passive/Ascendancy (5×) respecs & Gem Reshaping, Town Vendor Salvage loop + Doryani Waystones, Gambling, Ventor's Contraption, and Conquerors (-50% in 1.0.0c) armies."
+      "Fuels 7 systems: Ange Exchange fees, '/' Async Trade buyer taxes, Passive/Ascendancy (5×) respecs & Gem Reshaping, Town Vendor Salvage loop + Doryani Waystones, Gambling, Ventor's Contraption, and Conquerors armies."
     ],
     note: "Because Gold cannot be traded, bots cannot flip the market infinitely without actively playing the game!"
   },
@@ -1101,7 +1060,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Ange's Currency Exchange",
     subtitle: "Universal Instant Stackable Converter (Act 4 Pier + Hideout)",
     category: "mechanic",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Unlock: Immediately at Act 4 Kingsmarch Pier ('Hostile Takeover' unlocks Shoreline Hideout)", "Hotkey: Ctrl + Left-Click Ange"],
     explicits: [
       "Converts ANY stackable currency into ANY other at live market ratios for an upfront Gold fee — zero whispering, zero scam risk, works offline!",
@@ -1115,7 +1074,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Asynchronous Trade ('/' The Market)",
     subtitle: "Instant Offline Gear Buying & 0-Gold Selling",
     category: "mechanic",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Hotkey: Press '/' Anywhere In-Game", "Buyer Pays: Currency + Dynamic Gold Tax", "Seller Pays: 0 GOLD!"],
     explicits: [
       "Search non-stackable gear, Uniques, and bases in-game, click 'Secure Item' to teleport to the seller's hideout, and buy from their proxy Ange even while they're offline!"
@@ -1126,7 +1085,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Ventor's Contraption (Unique Strongbox)",
     subtitle: "PoE2's #1 In-Map Gold Sink — 200 → ~2,000,000 Gold!",
     category: "unique",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Opens: Up to 5 Total Pulls (1st + 4 Reopens)", "Escalation: +950% to +1,050% per Reopen"],
     explicits: [
       "Pull #1: 200 Gold → #2: ~2,000 → #3: ~20,000 → #4: ~200,000 → #5: ~2,000,000 Gold.",
@@ -1149,7 +1108,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Gem Reshaping (Undo Cut Gems for Gold)",
     subtitle: "Revert Uncorrupted Gems Back to Uncut Gems",
     category: "gem",
-    patch: "1.0.1 Verified",
+    patch: "Patch 1.0.1",
     props: ["NPCs: The Hooded One (Campaign) · Doryani (Endgame)", "Cost: Small Gold Fee"],
     explicits: [
       "Converts an uncorrupted cut Skill, Support (non-Lineage), or Spirit gem back into an Uncut Gem of the exact same type and level."
@@ -1158,9 +1117,9 @@ window.CURRENCY_TOOLTIPS = {
   },
   "forgemasters-bench": {
     name: "Forgemaster's Bench (Act 3 — 3-to-1 Bench)",
-    subtitle: "Renamed from 'Reforging Bench' in Patch 1.0.0!",
+    subtitle: "Act 3 3-to-1 Recycling & Upgrade Station",
     category: "mechanic",
-    patch: "1.0.0 Renamed",
+    patch: "Patch 1.0.1",
     props: ["Unlock: Act 3 Molten Vault (Defeat Mektul → Hammer of Kamasa to Oswald)", "Rule: 3 Identical Uncorrupted Inputs → 1 Output"],
     explicits: [
       "Upgrades: 3× Lesser/Normal Runes, 3× Liquid Emotions (10-step ladder), 3× same-tier Waystones (+1 Tier).",
@@ -1171,10 +1130,10 @@ window.CURRENCY_TOOLTIPS = {
     ]
   },
   "varrics-reforging-bench": {
-    name: "Varric's Reforging Bench (Act 1 — Conquerors 1.0.0)",
+    name: "Varric's Reforging Bench (Act 1 — Conquerors)",
     subtitle: "One-Shot Fractured Forgemark / Sanguar / Bloodvial Station",
     category: "fractured",
-    patch: "1.0.0 Conquerors",
+    patch: "Conquerors 1.0.1",
     props: ["Unlock: Act 1 'Forged in Blood' Quest", "Limit: 1 Reforge per Unfractured Rare Item"],
     explicits: [
       "Resolves 9 Forgemarks (replace unwanted mod → Fractured mod), 3 Sanguar Tier-Upgraders (+1 tier on ≤ilvl 35), and 4 Bloodvials (Suffix-only Fractured Bloodforged mod on ilvl 65+)."
@@ -1185,7 +1144,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Currency Stash Tab (#1 Stash Priority)",
     subtitle: "75 Points (Wait for ~3-Week Weekend Tab Sales!)",
     category: "mechanic",
-    patch: "0.1.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Price: 75 Points (~55–60 on Sale)", "Stack Limit: 5,000 per Slot"],
     explicits: [
       "Auto-sorts every core orb & shard via Stash Affinities and links cleanly with Ange's Currency Exchange.",
@@ -1196,18 +1155,17 @@ window.CURRENCY_TOOLTIPS = {
     name: "Merchant's Tab (#2 Stash Priority — Offline Selling)",
     subtitle: "40 Points (or 6 for 200 Points) · 0 Gold Seller Fee!",
     category: "mechanic",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Price: 40 Points (6-Pack: 200 Points)", "Seller Gold Fee: 0 GOLD"],
     explicits: [
       "Drop gear in via Ange (Ctrl + Alt + Click), set a price, and buyers teleport to buy asynchronously while you map or sleep!"
-    ],
-    note: "Pre-0.3.0 Premium Stash Tabs convert into Merchant's Tabs for FREE at pathofexile.com/my-account/merchants-tabs!"
+    ]
   },
   "salvage-bench": {
     name: "Salvage Bench (Act 1 Renly — Direct Full Orbs!)",
     subtitle: "Formula: floor(Q / 5) + (Q mod 5)/5 Chance + 1 Shard/Socket",
     category: "mechanic",
-    patch: "0.5.0 Catalyst Salvage",
+    patch: "Patch 1.0.1",
     props: ["Unlock: Act 1 'Finding the Forge' (Renly)", "Works on Corrupted Gear: YES!"],
     explicits: [
       "Returns FULL quality orbs (Whetstone, Scrap, Etcher, Bauble from Flasks & Charms, portion of Catalysts from Rings/Amulets) plus 1 Artificer's Shard per Augment Socket."
@@ -1216,12 +1174,12 @@ window.CURRENCY_TOOLTIPS = {
   },
   "genesis-tree": {
     name: "Genesis Tree (Monastery of the Keepers)",
-    subtitle: "Exclusive Catalyst Farm & Breachstone Birthplace (0.5.0+)",
+    subtitle: "Exclusive Catalyst Farm & Breachstone Birthplace",
     category: "mechanic",
-    patch: "0.5.0 – 1.0.1",
+    patch: "Genesis Tree",
     props: ["Inputs: Hiveblood & Wombgifts (e.g., Revelatory / Lavish)", "Outputs: All 13×2 Catalysts & Breachstones"],
     explicits: [
-      "Since Patch 0.5.0, regular Breach monsters no longer drop Catalysts — the Genesis Tree is the EXCLUSIVE source of all 13 Standard & Refined Catalysts!",
+      "The EXCLUSIVE farming source of all 13 Standard & 13 Refined Catalyst families!",
       "Matures Revelatory Wombgifts (from 300 Breach Splinters) into Breachstones for Xesht."
     ]
   },
@@ -1229,7 +1187,7 @@ window.CURRENCY_TOOLTIPS = {
     name: "Well of Souls (Act 2 Abyssal Hub)",
     subtitle: "Unveil Desecrated Mods (Pick 1 of 3) & Fight Vessel of Kulemak",
     category: "sanctified",
-    patch: "0.3.0 – 1.0.1",
+    patch: "Patch 1.0.1",
     props: ["Location: Act 2", "Inputs: Desecrated Rares (Abyssal Bones) & Kulemak's Invitation"],
     explicits: [
       "Unveils 3 hidden Abyssal Lich choices on Desecrated items (rerollable once with Omen of Abyssal Echoes; cleanly removable with Omen of Light + Annulment).",
@@ -1285,7 +1243,7 @@ window.VALUE_PYRAMID_TIERS = [
       { key: "perfect-jewellers-orb", label: "Perfect Jeweller's Orb" },
       { key: "greater-perfect-regal-exalt-chaos", label: "Perfect Exalt / Chaos" },
       { key: "fracturing-orb", label: "Fracturing Orb" },
-      { key: "vaal-blacksmiths-infuser", label: "4 Split Vaal Infusers" },
+      { key: "vaal-blacksmiths-infuser", label: "4 Vaal Infusers" },
       { key: "vaal-cultivation-orb", label: "Vaal Cultivation Orb" },
       { key: "vaal-siphoner", label: "Vaal Siphoner" },
       { key: "crystallised-corruption", label: "Crystallised Corruption" },
@@ -1308,7 +1266,7 @@ window.VALUE_PYRAMID_TIERS = [
     actionBadge: "PRICE-CHECK FIRST",
     actionClass: "badge-verify",
     summary: "Surgical endgame crafting tools, top-demand Catalysts/Emotions, Kalguuran Alloys, and survival Omens that carry real Exalt-to-Divine buying power.",
-    why: "Unlike PoE1, PoE2's Chaos Orb removes 1 random mod + adds 1 random mod — making it far rarer and dramatically pricier than an Exalted Orb!",
+    why: "PoE2's Chaos Orb removes 1 random mod + adds 1 random mod — making it far rarer and dramatically pricier than an Exalted Orb!",
     currencies: [
       { key: "chaos-orb", label: "Chaos Orb" },
       { key: "orb-of-annulment", label: "Orb of Annulment" },
@@ -1333,7 +1291,7 @@ window.VALUE_PYRAMID_TIERS = [
     anchor: "1 Exalted Orb = Baseline Small-Trade Unit",
     actionBadge: "USE SELECTIVELY (BUY GEAR FIRST!)",
     actionClass: "badge-warn",
-    summary: "The single most important currency to recognize as a new player (and the #1 shock for PoE1 veterans): the Exalted Orb is PoE2's everyday '$1 Bill'!",
+    summary: "The single most important currency to recognize as a new player: the Exalted Orb is PoE2's everyday '$1 Bill'!",
     why: "Exalted Orbs drop abundantly from Act 1 onward and are burned constantly on 3–6 mod Rares and Waystones. High supply + universal sink = ideal everyday money.",
     currencies: [
       { key: "exalted-orb", label: "Exalted Orb — Everyday '$1 Bill'" }
@@ -1481,12 +1439,12 @@ window.ADVISOR_CURRENCIES = [
       campaign: {
         verdict: "HOLD OR SELL ON ANGE!",
         cls: "verdict-hold-sell",
-        why: "PoE2 redesigned Chaos Orbs into rare surgical 'remove 1 + add 1' orbs worth many Exalts each — NOT PoE1's cheap reroll pennies!",
+        why: "Chaos Orbs in PoE2 are rare surgical 'remove 1 + add 1' orbs worth many Exalts each — far pricier than everyday Exalted Orbs!",
         actions: [
           "Keep every Chaos Orb in your stash during Acts 1–6.",
           "Sell them on Ange's Exchange in Act 4 for a pile of Exalted Orbs to buy massive leveling gear."
         ],
-        pitfall: "PoE1 veteran reflex: clicking a Chaos Orb expecting it to wipe a bad Rare only swaps 1 single mod and wastes ~15–25 Exalts of value!"
+        pitfall: "Clicking a Chaos Orb expecting a cheap full reroll only swaps 1 single mod and wastes ~15–25 Exalts of value!"
       },
       "early-maps": {
         verdict: "SELL FOR EXALTS (DON'T BLIND-GAMBLE)",
@@ -1539,7 +1497,7 @@ window.ADVISOR_CURRENCIES = [
       endgame: {
         verdict: "USE ON CORE SKILL(S) / SELL EXTRAS",
         cls: "verdict-equip",
-        why: "In T15+ Endgame, getting 5 support sockets on your primary damage skill (or key Item-Granted Skill, 0.5.0+) is mandatory.",
+        why: "In T15+ Endgame, getting 5 support sockets on your primary damage skill (or key Item-Granted Skill) is mandatory.",
         actions: [
           "Apply directly to your main uncorrupted Skill Gem (works on Item-Granted Skills too!).",
           "Sell extra Perfect Jeweller's Orbs on Ange's Currency Exchange."
@@ -1634,7 +1592,7 @@ window.ADVISOR_CURRENCIES = [
         cls: "verdict-hold-sell",
         why: "Selling 1 Fracturing Orb (~3.5–5+ Divines) funds massive guaranteed upgrades across every slot on '/' The Market.",
         actions: ["Liquidate via Ange unless you already own an ilvl 82+ Exceptional base with 2+ T1 chase mods."],
-        pitfall: "Patch 1.0.0 Trap: Desecrated modifiers DO NOT count toward the 4-ordinary-mod minimum!"
+        pitfall: "Desecrated modifiers DO NOT count toward the 4-ordinary-mod minimum!"
       },
       endgame: {
         verdict: "USE ONLY ON ILVL 81–82+ CHASE BASES (OR SELL)",
@@ -1643,7 +1601,7 @@ window.ADVISOR_CURRENCIES = [
         actions: [
           "Ensure ≥4 ordinary fracturable mods (Desecrated mods don't count!), Divine your chase roll first if needed, and ensure it isn't already Fractured/Corrupted."
         ],
-        pitfall: "Remember Varric's Reforging Bench (1.0.0 Forgemarks/Bloodvials) also creates Fractured mods — compare costs first!"
+        pitfall: "Remember Varric's Reforging Bench (Forgemarks/Bloodvials) also creates Fractured mods — compare costs first!"
       }
     }
   },
@@ -1668,8 +1626,7 @@ window.ADVISOR_CURRENCIES = [
         cls: "verdict-craft",
         why: "Awesome for chasing +1 Socket or 1.22× rolls on cheap duplicate Uniques, +Quality on Charms, or Lv 21 Skill Gems.",
         actions: [
-          "Finish Quality, Sockets, Runes, and Affixes BEFORE clicking a Vaal Orb.",
-          "Note: Omen of Corruption was drop-disabled in Patch 0.5.0 — do not hunt for it in 1.0.1!"
+          "Finish Quality, Sockets, Runes, and Affixes BEFORE clicking a Vaal Orb."
         ],
         pitfall: "Do not Vaal your one-and-only main chest or amulet without a backup!"
       },
@@ -1687,7 +1644,7 @@ window.ADVISOR_CURRENCIES = [
   },
   {
     id: "vaal-infusers",
-    label: "4 Split Vaal Infusers",
+    label: "4 Vaal Infusers",
     tooltipKey: "vaal-blacksmiths-infuser",
     tier: "Tier 5 (+10% Over-Quality)",
     stages: {
@@ -1702,7 +1659,7 @@ window.ADVISOR_CURRENCIES = [
         verdict: "SELL ON ANGE!",
         cls: "verdict-hold-sell",
         why: "Pushing a mid-tier chest from 20% → 25% adds far less power than selling the Infusers to buy an upgraded endgame base.",
-        actions: ["Liquidate all 4 split Infuser types on Ange until your build is running T15+ comfortably."],
+        actions: ["Liquidate all 4 Vaal Infuser types on Ange until your build is running T15+ comfortably."],
         pitfall: "Don't forget: Vaal Infusers carry escalating Corruption chance (though failure is non-bricking — it only stamps Corrupted)."
       },
       endgame: {
@@ -1766,17 +1723,17 @@ window.ADVISOR_CURRENCIES = [
           "ALWAYS click an Orb of Augmentation on a good 1-mod Magic base first so it enters Rare with 2 good Magic mods + 1 guaranteed Essence mod!",
           "Use Greater Essences on strong late-campaign bases or sell popular ones on Ange."
         ],
-        pitfall: "Never try to click Lesser/Normal/Greater Essences on White or Rare items — since Patch 0.3.0 they upgrade MAGIC → RARE ONLY!"
+        pitfall: "Never try to click Lesser/Normal/Greater Essences on White or Rare items — they upgrade MAGIC → RARE ONLY!"
       },
       "early-maps": {
         verdict: "USE ON GOOD ILVL 75+ MAGIC BASES / SELL SURPLUS",
         cls: "verdict-craft",
         why: "Awesome for converting clean 2-mod Magic (Tier 4–5) drops into 3-mod Rare starters.",
         actions: [
-          "Remember the Patch 0.5.0 1-Crafted-Modifier Cap (shared with Alloys & Jewel Liquid crafts).",
-          "Sell unwanted stacks on Ange instead of blindly feeding 3× Greater Essences into the Forgemaster's Bench!"
+          "Remember the 1-Crafted-Modifier Cap (shared with Alloys & Jewel Liquid crafts).",
+          "Sell unwanted stacks on Ange instead of blindly feeding 3× Essences into the Forgemaster's Bench!"
         ],
-        pitfall: "Watch out for the historic 3× Greater Essence Forgemaster's Bench downgrade trap — always inspect live preview!"
+        pitfall: "Always inspect the live Forgemaster's Bench preview before combining Essences!"
       },
       endgame: {
         verdict: "USE ON ILVL 82+ MAGIC BASES OR LIQUIDATE",
@@ -1884,7 +1841,7 @@ window.ADVISOR_CURRENCIES = [
           "Whittling: verify exact mod required level on poe2db.tw first.",
           "Sanctification: finish Quality, Catalysts, Sockets, Runes, and Anoint BEFORE clicking Divine!"
         ],
-        pitfall: "Remember: 8 old Omens (Homogenising, Recombination, Corruption, 4 Waystone Chaotic) are removed/disabled — ignore outdated guides!"
+        pitfall: "Always confirm the glowing red active border is toggled ON in your inventory (not stash) before clicking your orb."
       }
     }
   },
@@ -1916,7 +1873,7 @@ window.ADVISOR_CURRENCIES = [
           "Remember: An item can hold 1 Crafted Mod (Essence/Alloy) AND 1 Desecrated Mod (Abyssal Bone) at the same time!",
           "Use Omen of Light + Annulment to safely reset a bad Well of Souls unveil."
         ],
-        pitfall: "Desecrated mods do NOT count toward Fracturing Orb's 1.0.0 minimum of 4 ordinary mods."
+        pitfall: "Desecrated mods do NOT count toward Fracturing Orb's minimum of 4 ordinary mods."
       }
     }
   },
@@ -1984,7 +1941,7 @@ window.ADVISOR_CURRENCIES = [
         why: "Only spend a Hinekora's Lock on mirror-tier crafting projects, or spend a Mirror of Kalandra to copy a server-best item via mirror service.",
         actions: [
           "Lock reminder: ANY change to the item (even 1 Whetstone!) consumes Hinekora's foresight.",
-          "Mirror reminder: Confirmed NO Mirror Shards exist in live PoE2 1.0.1!"
+          "Mirror reminder: Mirrors drop whole only — verify every zero on the Exchange ratio before trading!"
         ],
         pitfall: "Double-check every zero on the Exchange ratio before clicking Place Order!"
       }
@@ -2048,7 +2005,7 @@ window.FORGEMASTER_BENCH_DATA = [
     allowed: "yes",
     badge: "YES · UPGRADE",
     result: "Steps up +1 Tier (<code>Diluted Ire → Concentrated Isolation</code>)",
-    watchout: "Exponential (3<sup>9</sup> = <strong>19,683</strong> Ire = 1 Isolation) — trade on Ange instead of climbing &gt;2 tiers! <em>(Waystone instilling removed 0.4.0.)</em>"
+    watchout: "Exponential (3<sup>9</sup> = <strong>19,683</strong> Ire = 1 Isolation) — trade on Ange instead of climbing &gt;2 tiers!"
   },
   {
     input: "<strong>3× same-tier uncorrupted Waystones</strong>",
@@ -2068,7 +2025,7 @@ window.FORGEMASTER_BENCH_DATA = [
     input: `<strong>3× identical ${ct("upgrade-essences", "Essences")}</strong>`,
     allowed: "warn",
     badge: "REROLL · CHECK PREVIEW",
-    result: "Rerolls (historic ~1–2.5% upgrade + <code>3× Greater</code> downgrade trap!)",
+    result: "Random reroll (always check live bench preview!)",
     watchout: "<strong>ALWAYS check live output preview!</strong> Sell unwanted Essences on Ange instead."
   },
   {
@@ -2090,21 +2047,21 @@ window.FORGEMASTER_BENCH_DATA = [
     allowed: "no",
     badge: "NO 3-TO-1!",
     result: "<strong>Cannot be 3-to-1 upgraded!</strong>",
-    watchout: "#1 beginner myth! Drop natively (Lv 25 / 45 / 65+) or buy on Ange."
+    watchout: "#1 beginner trap! Drop natively (Lv 25 / 45 / 65+) or buy on Ange."
   },
   {
     input: `<strong>300× Breach Splinters</strong> → ${ct("breachstone-loop", "Revelatory Wombgift")}`,
     allowed: "yes",
     badge: "DIRECT 300-STACK",
     result: `Mature in ${ct("genesis-tree")} (+ Hiveblood) → <strong>1× Breachstone</strong>`,
-    watchout: "Used on <strong>Atlas Breach Domains</strong> → <em>Xesht</em>. <strong>The Realmgate was REMOVED in 0.5.0!</strong>"
+    watchout: "Used on <strong>Atlas Breach Domains</strong> → <em>Xesht</em>. Tip: split 1 &amp; re-merge if a 300-stack stalls."
   },
   {
     input: `<strong>300× ${ct("simulacrum-loop", "Simulacrum Splinters")}</strong>`,
     allowed: "yes",
     badge: "DIRECT 300-STACK",
     result: "<strong>1× Simulacrum</strong> (applied to 100% Delirious Atlas Map)",
-    watchout: "7-wave gauntlet (<em>Kosis &amp; Omniphobia</em>); Patch 1.0.0 drops splinters mid-encounter."
+    watchout: "7-wave gauntlet (<em>Kosis &amp; Omniphobia</em>); splinters drop mid-encounter."
   }
 ];
 
@@ -2114,7 +2071,7 @@ window.TIERED_ORBS_MATRIX = [
   { orb: ct("regal-orb"), stack: "20", std: "Lvl 1+", greater: "35", perfect: "50", effect: "Magic → Rare (keeps existing mods + adds 1)" },
   { orb: ct("exalted-orb"), stack: "20", std: "Lvl 1+", greater: "35", perfect: "50", effect: "Adds 1 random mod to Rare (max 6 gear / 4 Jewel)" },
   { orb: ct("chaos-orb"), stack: "20", std: "Lvl 1+", greater: "35", perfect: "50", effect: "<strong>Removes 1 random non-fractured mod + adds 1 mod</strong>" },
-  { orb: ct("orb-of-alchemy"), stack: "20", std: "Lvl 1+", greater: "None", perfect: "None", effect: "Normal <strong>OR Magic</strong> (0.3.1+) → 4-mod Rare (<strong>DISCARDS Magic mods!</strong>)" }
+  { orb: ct("orb-of-alchemy"), stack: "20", std: "Lvl 1+", greater: "None", perfect: "None", effect: "Normal <strong>OR Magic</strong> → 4-mod Rare (<strong>DISCARDS Magic mods!</strong>)" }
 ];
 
 /* ==========================================================================
@@ -2140,7 +2097,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "40 / 30",
     targets: "Normal / 1-Mod Magic",
     effect: "Normal → Magic (1 mod) &amp; 1-Mod → 2-Mod Magic. <strong>Greater Min Lvl 44 · Perfect Min Lvl 70</strong>. No 3-to-1 upgrade.",
-    status: "Tiered 0.3.0+"
+    status: "Tiered Orbs"
   },
   {
     group: "core",
@@ -2150,7 +2107,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "20",
     targets: "Magic Gear / Jewels / Waystones",
     effect: "Magic → Rare keeping existing mods + adding 1 mod. <strong>Greater Min Lvl 35 · Perfect Min Lvl 50</strong>. (NOT Flasks/Charms!)",
-    status: "Tiered 0.3.0+"
+    status: "Tiered Orbs"
   },
   {
     group: "core",
@@ -2158,9 +2115,9 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     tierClass: "tier-pill-2",
     name: ct("orb-of-alchemy"),
     stack: "20",
-    targets: "Normal OR Magic (0.3.1+)",
+    targets: "Normal OR Magic",
     effect: "Turns Normal or Magic straight into a 4-mod Rare (<strong>discards existing Magic mods!</strong>). <strong>NO Greater/Perfect variants!</strong>",
-    status: "0.3.1 Updated"
+    status: "Active 1.0.1"
   },
   {
     group: "core",
@@ -2179,8 +2136,8 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: `${ct("chaos-orb")} (Std / Greater / Perfect)`,
     stack: "20",
     targets: "Rare (≥1 Non-Fractured Mod)",
-    effect: "<strong>Removes 1 random non-fractured mod + adds 1 mod</strong> (NOT a full wipe!). Greater (35) / Perfect (50). ~14–25 Std ≈ 1 Div.",
-    status: "Redesigned PoE2"
+    effect: "<strong>Removes 1 random non-fractured mod + adds 1 mod</strong> (never wipes an item!). Greater (35) / Perfect (50). ~14–25 Std ≈ 1 Div.",
+    status: "Surgical Reroll"
   },
   {
     group: "core",
@@ -2219,8 +2176,8 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: ct("fracturing-orb"),
     stack: "20",
     targets: "Rare w/ ≥4 Ordinary Mods",
-    effect: "Permanently locks 1 random ordinary mod in gold (~3.5–5+ Div). <strong>1.0.0 Rule: Desecrated mods do NOT count toward 4-mod min!</strong>",
-    status: "1.0.0 Rule"
+    effect: "Permanently locks 1 random ordinary mod in gold (~3.5–5+ Div). <strong>Desecrated mods do NOT count toward the 4-mod minimum!</strong>",
+    status: "Active 1.0.1"
   },
   {
     group: "core",
@@ -2239,7 +2196,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: `${ct("hinekoras-lock")} &amp; ${ct("mirror-of-kalandra")}`,
     stack: "10",
     targets: "Unlocked Gear / Jewels / Gems",
-    effect: "<strong>Lock (DropLv 46):</strong> Previews exact next orb result (~540–630+ Div). <strong>Mirror (DropLv 35):</strong> Clones non-Unique unlocked item (~3,000–3,400+ Div). <strong>NO Mirror Shards!</strong>",
+    effect: "<strong>Lock (DropLv 46):</strong> Previews exact next orb result (~540–630+ Div). <strong>Mirror (DropLv 35):</strong> Clones non-Unique unlocked item (~3,000–3,400+ Div; drops whole only).",
     status: "Mythic Jackpot"
   },
 
@@ -2258,11 +2215,11 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     group: "vaal",
     tier: "Tier 5",
     tierClass: "tier-pill-5",
-    name: `4 Split Vaal Infusers (${ct("vaal-blacksmiths-infuser", "Blacksmith's")} · ${ct("vaal-armourers-infuser", "Armourer's")} · ${ct("vaal-arcanists-infuser", "Arcanist's")} · ${ct("vaal-catalysing-infuser", "Catalysing")})`,
+    name: `4 Vaal Infusers (${ct("vaal-blacksmiths-infuser", "Blacksmith's")} · ${ct("vaal-armourers-infuser", "Armourer's")} · ${ct("vaal-arcanists-infuser", "Arcanist's")} · ${ct("vaal-catalysing-infuser", "Catalysing")})`,
     stack: "10",
     targets: "Already-Maxed Gear & Jewellery",
     effect: "Pushes already-maxed items <strong>+10% above max</strong> (20%→30%; 40% Serle's Grit→50%) with escalating non-bricking Corruption risk. No Flask/Gem Infuser exists.",
-    status: "0.5.0 Split"
+    status: "Atziri's Temple"
   },
   {
     group: "vaal",
@@ -2312,9 +2269,9 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     tierClass: "tier-pill-4",
     name: `${ct("lesser-jewellers-orb", "Lesser")} · ${ct("greater-jewellers-orb", "Greater")} · ${ct("perfect-jewellers-orb", "Perfect Jeweller's Orb")}`,
     stack: "20",
-    targets: "Uncorrupted Skill Gems & Item-Granted Skills (0.5.0+)",
+    targets: "Uncorrupted Skill Gems & Item-Granted Skills",
     effect: "Sets Support Sockets directly to <strong>3 / 4 / 5</strong> (Drop Lvl 25 / 45 / 65). <strong>YES — skips 2 → 5 directly!</strong> Persists on Uncut leveling. <strong>NO 3-to-1 bench upgrade!</strong>",
-    status: "0.2.0 / 0.5.0"
+    status: "Active 1.0.1"
   },
   {
     group: "sockets",
@@ -2356,7 +2313,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "20",
     targets: "MAGIC (Blue) Items ONLY!",
     effect: "Upgrades Magic → Rare w/ 1 guaranteed Crafted Modifier (always Augment to 2 Magic mods first!). Shares <strong>1-Crafted-Mod cap</strong>.",
-    status: "0.3.0 Rework"
+    status: "Magic → Rare"
   },
   {
     group: "essences-alloys",
@@ -2365,8 +2322,8 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: `${ct("perfect-essences")} &amp; 5 Classic Corrupted (${ct("essence-of-hysteria", "Hysteria")} · ${ct("essence-of-horror", "Horror 60%")} · ${ct("essence-of-delirium", "Delirium")} · ${ct("essence-of-insanity", "Insanity")} · ${ct("essence-of-the-abyss", "Abyss")})`,
     stack: "20",
     targets: "RARE (Yellow) Items ONLY",
-    effect: "Removes 1 random mod on Rare &amp; injects elite Crafted Mod. <strong>Essence of Horror = 60%</strong> socketed Augment effect (nerfed from 100%). Pair w/ Crystallisation Omens.",
-    status: "1.0.1 Verified"
+    effect: "Removes 1 random mod on Rare &amp; injects elite Crafted Mod. <strong>Essence of Horror = 60%</strong> socketed Augment effect. Pair w/ Crystallisation Omens.",
+    status: "Active 1.0.1"
   },
   {
     group: "essences-alloys",
@@ -2375,8 +2332,8 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: ct("essence-of-the-breach"),
     stack: "20",
     targets: "Rare Rings & Amulets ONLY",
-    effect: "Injects <strong>Fractured +20% to Maximum Quality</strong> (Patch 1.0.0 Fractured upgrade!) pushing standard jewellery to 40% &amp; Breach Rings to 60%+.",
-    status: "1.0.0 Fractured"
+    effect: "Injects <strong>Fractured +20% to Maximum Quality</strong> pushing standard jewellery to 40% &amp; Breach Rings to 60%+.",
+    status: "Fractured"
   },
   {
     group: "essences-alloys",
@@ -2385,8 +2342,8 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: `${ct("bloodbound-essence")} &amp; ${ct("essence-of-the-sanguar")}`,
     stack: "20",
     targets: "Rare Martial / Caster Weapons",
-    effect: "<strong>Patch 1.0.1 Conquerors Essences:</strong> Bloodbound (Martial Crits → Corrupted Blood); Sanguar (Empowered Spells on Wands/Staves → Corrupted Blood).",
-    status: "NEW 1.0.1"
+    effect: "<strong>Conquerors Essences (Patch 1.0.1):</strong> Bloodbound (Martial Crits → Corrupted Blood); Sanguar (Empowered Spells on Wands/Staves → Corrupted Blood).",
+    status: "Conquerors 1.0.1"
   },
   {
     group: "essences-alloys",
@@ -2395,8 +2352,8 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: ct("alloys-overview", "13 Alloys (Runic / Aldur Alloys)"),
     stack: "20",
     targets: "RARE (Yellow) Items ONLY",
-    effect: "Kalguuran Rare mod-swappers (<em>Runic → Celestial → Runebinder's / Runefather's</em>). Drop from Remnants &amp; Expedition Tablets (1.0.0c+). Share 1-Crafted-Mod cap; work w/ Crystallisation Omens (1.0.0+).",
-    status: "0.5.0 / 1.0.0c"
+    effect: "Kalguuran Rare mod-swappers (<em>Runic → Celestial → Runebinder's / Runefather's</em>). Drop from Remnants &amp; Expedition Tablets. Share 1-Crafted-Mod cap; work w/ Crystallisation Omens.",
+    status: "Active 1.0.1"
   },
 
   /* --- Catalysts & Liquid Emotions --- */
@@ -2407,7 +2364,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: `${ct("standard-catalysts", "13 Standard Catalysts")} &amp; ${ct("refined-catalysts", "13 Refined Catalysts")}`,
     stack: "20",
     targets: "Rings/Amulets (Std) · Jewels/Time-Lost (Refined)",
-    effect: `Tag-specific Quality (incl. 0.5.2 ${ct("necrotic-catalyst", "Necrotic")} for Minions). <strong>NEVER Belts!</strong> Farmed <strong>exclusively via Genesis Tree</strong> (0.5.0+). Salvaging Catalyzed Rings/Amulets refunds Catalysts.`,
+    effect: `Tag-specific Quality (incl. ${ct("necrotic-catalyst", "Necrotic")} for Minions). <strong>NEVER Belts!</strong> Farmed <strong>exclusively via Genesis Tree</strong>. Salvaging Catalyzed Rings/Amulets refunds Catalysts.`,
     status: "Genesis Tree"
   },
   {
@@ -2417,8 +2374,8 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: ct("liquid-emotions-ladder", "10 Standard Liquid Emotions (Ire → Isolation)"),
     stack: "20",
     targets: "Amulet Instilling (3) &amp; Rare Basic Jewels (1)",
-    effect: "10-step 3-to-1 ladder (19,683 Diluted Ire = 1 Concentrated Isolation). <strong>Waystone Instilling REMOVED in 0.4.0!</strong> Jewel craft shares 1-Crafted-Mod cap.",
-    status: "0.4.0 Updated"
+    effect: "10-step 3-to-1 ladder (19,683 Diluted Ire = 1 Concentrated Isolation). Delirium maps use Precursor Tablets; Jewel craft shares 1-Crafted-Mod cap.",
+    status: "Active 1.0.1"
   },
   {
     group: "catalysts-emotions",
@@ -2428,7 +2385,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "20",
     targets: "Hidden Amulet Anoints &amp; Basic Jewels (50% Delirious!)",
     effect: `Drop from Humanoid / Beast / Construct Delirium bosses (NOT 3× Isolation!). Basic Jewel craft requires <strong>50% Delirious area</strong> (Contempt = +1 Affix Limit!). Unlocks ${ct("paragon-anoint", "Paragon &amp; Zarokh's Gift")}.`,
-    status: "0.5.0 Boss Drops"
+    status: "Delirium Boss"
   },
   {
     group: "catalysts-emotions",
@@ -2438,10 +2395,10 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "20",
     targets: "Rare Time-Lost Jewels ONLY",
     effect: "Atlas-unlocked counterparts exclusively crafting Rare Time-Lost Jewels (e.g., Ancient Potent Melancholy upgrades radius; Contempt adds fractured extra affix slot). Cannot instill Amulets!",
-    status: "0.5.0 Time-Lost"
+    status: "Time-Lost"
   },
 
-  /* --- Omens (Active & Removed) --- */
+  /* --- Omens (Active) --- */
   {
     group: "omens",
     tier: "Tier 4–5",
@@ -2470,17 +2427,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "1",
     targets: "Ocean Atlas Logbooks / Grand Expeditions",
     effect: "Omen-class Logbook modifiers guaranteeing Medved, Vorana, Uhtred, or <strong>Olroth, Origin of the Fall</strong> (or extra modifiers via Aldur's Saga)!",
-    status: "0.5.0 Ocean"
-  },
-  {
-    group: "omens",
-    tier: "REMOVED",
-    tierClass: "tier-pill-retired",
-    name: `<span style="text-decoration:line-through;">8 Removed / Drop-Disabled Omens</span> (${ct("omen-of-corruption-removed", "Omen of Corruption")} · ${ct("removed-omens-suite", "Homogenising · Recombination · 4 Waystone Chaotic")})`,
-    stack: "—",
-    targets: "DO NOT HUNT IN 1.0.1!",
-    effect: "<strong>Omen of Corruption</strong> drop-disabled 0.5.0 (legacy Standard Exchange only); Homogenising Exalt/Coronation removed 0.4.0; Recombination deleted on login 0.5.0; 4 Waystone Chaotic Omens removed 1.0.0!",
-    status: "REMOVED"
+    status: "Ocean Atlas"
   },
 
   /* --- Abyssal Bones --- */
@@ -2491,7 +2438,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: `${ct("abyssal-bones", "Gnawed / Preserved")} &amp; ${ct("ancient-bones", "Ancient Bones")} (Jawbone · Rib · Collarbone)`,
     stack: "20",
     targets: "Rare Weapons/Quivers · Armour · Jewellery",
-    effect: `<strong>Gnawed</strong> (≤ilvl 64) · <strong>Preserved</strong> (uncapped) · <strong>Ancient</strong> (min mod lvl 40). Unveil 1 of 3 at Act 2 ${ct("well-of-souls")}. Separate <strong>1-Desecrated-Mod slot</strong>! 1.0.0: Don't count toward Fracture 4-mod min.`,
+    effect: `<strong>Gnawed</strong> (≤ilvl 64) · <strong>Preserved</strong> (uncapped) · <strong>Ancient</strong> (min mod lvl 40). Unveil 1 of 3 at Act 2 ${ct("well-of-souls")}. Separate <strong>1-Desecrated-Mod slot</strong>! Desecrated mods do not count toward Fracture's 4-mod min.`,
     status: "Active 1.0.1"
   },
   {
@@ -2502,7 +2449,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "20",
     targets: "Rare Jewels (Cranium) · Waystones (Vertebrae)",
     effect: "Only exist in Preserved tier. Cranium desecrates Rare Jewels; Vertebrae adds high-reward Abyssal mods to endgame Waystones.",
-    status: "0.4.0 Core"
+    status: "Active 1.0.1"
   },
 
   /* --- Runes & Verisium --- */
@@ -2523,7 +2470,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: `${ct("soul-cores", "Trial of Chaos Soul Cores")} &amp; ${ct("azmeri-idols", "Azmeri Idols")}`,
     stack: "10",
     targets: "Equipment Augment Sockets",
-    effect: "Soul Cores (often Limited to 1; 3-to-1 rerollable). Azmeri Idols (renamed 0.4.0; <strong>Bonded:</strong> mods require Shaman/Huntress/Fox Idol activation).",
+    effect: "Soul Cores (often Limited to 1; 3-to-1 rerollable). Azmeri Idols (<strong>Bonded:</strong> mods require Shaman/Huntress/Fox Idol activation).",
     status: "Active 1.0.1"
   },
   {
@@ -2544,7 +2491,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "20",
     targets: "Verisium Anvil Runeforging (Farrow Act 2)",
     effect: "Adds Runic Ward or upgrades ≤Lv 55 Uniques onto modern endgame bases. <strong>WARNING: Wipes Quality &amp; Catalysts — ALWAYS Runeforge FIRST!</strong>",
-    status: "0.5.0 Anvil"
+    status: "Verisium Anvil"
   },
 
   /* --- Conquerors 1.0.1 --- */
@@ -2556,7 +2503,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "20",
     targets: "Unfractured Rare @ Varric's Reforging Bench",
     effect: "One-shot replacement of an unwanted mod → permanent <strong>Fractured</strong> mod! Normal ≤64 (Crimson/Scarlet/Vermilion) · Greater Min 35 (Sanguine/Incurable/Auric) · Perfect Min 50 (Sovereign/Undying/Eternal).",
-    status: "1.0.0 League"
+    status: "Conquerors 1.0.1"
   },
   {
     group: "conquerors",
@@ -2565,8 +2512,8 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     name: ct("sanguar-upgraders", "Sanguar Resin · Sanguar Thread · Sanguar Oil"),
     stack: "20",
     targets: "≤ ilvl 35 Gear @ Varric's Reforging Bench",
-    effect: "<strong>Renamed in Patch 1.0.0c</strong> (fka Crimson Copper/Leather/Silver). Upgrades 1 GOOD chosen modifier by <strong>+1 Tier</strong> (Resin = Wpn/Quiv, Thread = Armour/Belt, Oil = Jewellery).",
-    status: "1.0.0c Renamed"
+    effect: "Upgrades 1 GOOD chosen modifier by <strong>+1 Tier</strong> (Resin = Wpn/Quiv, Thread = Armour/Belt, Oil = Jewellery).",
+    status: "Conquerors 1.0.1"
   },
   {
     group: "conquerors",
@@ -2576,7 +2523,7 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "10",
     targets: "ilvl 65+ Unfractured Rare Suffix ONLY",
     effect: "Warlord drops replacing 1 chosen Suffix → exclusive Fractured <strong>Bloodforged</strong> mod (Min Lvl 65) at Varric's Bench (Eldra=Armour, Komaki=Wpns, Rithva=Rings/Amulets, Sevira=Amulets/Belts).",
-    status: "1.0.0 Warlords"
+    status: "Conquerors 1.0.1"
   },
   {
     group: "conquerors",
@@ -2586,22 +2533,22 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     stack: "—",
     targets: "Stronghold &amp; Castle Treasuries",
     effect: "Army Supplies construct ~23 Stronghold buildings &amp; launch conquest missions; Treasury Keys open Castle Vaults for Gold, Perfect Forgemarks &amp; Bloodvials.",
-    status: "1.0.0 League"
+    status: "Conquerors 1.0.1"
   },
 
-  /* --- Boss Keys & Retired --- */
+  /* --- Boss & Pinnacle Keys --- */
   {
-    group: "boss-retired",
+    group: "boss-keys",
     tier: "Boss Keys",
     tierClass: "tier-pill-4",
     name: `${ct("breachstone-loop", "Breachstone")} · ${ct("simulacrum-loop", "Simulacrum")} · ${ct("audience-with-the-king", "Audience with the King")} · Logbooks+Sagas`,
     stack: "1 / 300",
     targets: "Xesht · Kosis/Omniphobia · King in the Mists · Olroth",
     effect: "300 Breach Splinters → Revelatory Wombgift → Genesis Tree → Breachstone (Atlas Breach Domains); 300 Simulacrum Splinters → 100% Delirious Map; Caer Tarth Tribute → Audience (keep in inventory!); Logbooks+Sagas → Ocean bosses.",
-    status: "0.5.0+ Active"
+    status: "Active 1.0.1"
   },
   {
-    group: "boss-retired",
+    group: "boss-keys",
     tier: "Pinnacle",
     tierClass: "tier-pill-5",
     name: ct("crisis-calamity-fragments", "3 Crisis · 3 Calamity · Kulemak's Invitation · 3 Fates · Reliquary Keys"),
@@ -2609,16 +2556,6 @@ window.CURRENCY_ENCYCLOPEDIA_DATA = [
     targets: "Arbiter / Uber Arbiter / Kulemak / Trialmaster / Vault",
     effect: "Ancient/Faded/Weathered Crisis Fragments (1-attempt T15+ Citadels → Arbiter); 3 Calamity (Uber Arbiter); Kulemak's Invitation (Well of Souls); 3 Fates (Trialmaster); Reliquary Keys (Foiled Uniques).",
     status: "Active 1.0.1"
-  },
-  {
-    group: "boss-retired",
-    tier: "RETIRED",
-    tierClass: "tier-pill-retired",
-    name: `<span style="text-decoration:line-through;">7 Retired 0.5.0 Currencies + The Realmgate</span> (${ct("retired-050-currencies", "4 Artifacts · Exotic Coinage · Runic &amp; Petition Splinters")})`,
-    stack: "—",
-    targets: "Standard Vendor for Gold ONLY",
-    effect: "<strong>'This item is no longer usable'</strong> since Patch 0.5.0! Black Scythe/Broken Circle/Order/Sun Artifacts, Exotic Coinage, Runic Splinter, Petition Splinter, and <strong>The Realmgate</strong> were ALL retired!",
-    status: "RETIRED 0.5.0"
   }
 ];
 
@@ -2630,11 +2567,11 @@ window.CRAFTING_STATIONS_DATA = [
     station: ct("forgemasters-bench", "Forgemaster's Bench"),
     where: "<strong>Act 3</strong> (<em>Treasures of Utzaal</em> — defeat Mektul)",
     currencies: "Runes, Liquid Emotions, Essences*, Catalysts, Soul Cores, Waystones, 3 matching items",
-    note: "<strong>3-to-1 recycling &amp; tier-upgrade bench</strong> (renamed from Reforging Bench in 1.0.0; inherits <strong>lowest ilvl</strong>!)."
+    note: "<strong>3-to-1 recycling &amp; tier-upgrade bench</strong> (inherits <strong>lowest ilvl</strong>!)."
   },
   {
     station: ct("varrics-reforging-bench", "Varric's Reforging Bench"),
-    where: "<strong>Act 1</strong> (<em>Forged in Blood</em> quest — Conquerors 1.0.0)",
+    where: "<strong>Act 1</strong> (<em>Forged in Blood</em> quest — Conquerors)",
     currencies: "9 Forgemarks, 3 Sanguar (Resin/Thread/Oil), 4 Bloodvials",
     note: "<strong>One-shot Fractured / +1 Tier / Bloodforged bench</strong> (target item cannot already be Fractured)."
   },
@@ -2669,31 +2606,31 @@ window.ALLOYS_13_DATA = [
   { num: 2, name: "Adaptive Alloy", band: "Early-Mid (~Lv 23+)", theme: "Missing-Ward Fire/Atk Speed; Sceptre Puppet Master" },
   { num: 3, name: "Protective Alloy", band: "Mid", theme: "Defensive & survivability guaranteed modifiers" },
   { num: 4, name: "Expansive Alloy", band: "Mid", theme: "Area / scaling / utility modifiers" },
-  { num: 5, name: "Swift Alloy", band: "Mid-Late", theme: "Speed, movement & flask generation (1.0.0 adjusted)" },
+  { num: 5, name: "Swift Alloy", band: "Mid-Late", theme: "Speed, movement & flask generation modifiers" },
   { num: 6, name: "Cyclonic Alloy", band: "Late", theme: "High-tier combat / elemental / mobility scaling" },
   { num: 7, name: "Prismatic Alloy", band: "Late", theme: "Elemental & multi-stat scaling modifiers" },
   { num: 8, name: "Mystic Alloy", band: "Endgame", theme: "High-end caster & magical utility modifiers" },
   { num: 9, name: "Sovereign Alloy", band: "Endgame", theme: "High-tier sovereign combat / equipment modifiers" },
-  { num: 10, name: "Celestial Alloy", band: "Endgame (~Lv 65+)", theme: "+1 All Spell Skills + Mana; 1.0.0 Martial Crit Chance" },
+  { num: 10, name: "Celestial Alloy", band: "Endgame (~Lv 65+)", theme: "+1 All Spell Skills + Mana; Martial Crit Chance" },
   { num: 11, name: "Transcendent Alloy", band: "Endgame", theme: "Top-tier endgame archetype modifiers" },
   { num: 12, name: "The Runebinder's Alloy", band: "Mythic", theme: "Caster/Druid Nature's Archon & Plants Overgrowing" },
   { num: 13, name: "The Runefather's Alloy", band: "Mythic", theme: "Mace Glory retention, Quarterstaff extra hits, Spear range" }
 ];
 
 window.CATALYSTS_13_DATA = [
-  { num: 1, std: "Flesh Catalyst", ref: "Refined Flesh", tag: "Life", patch: "0.1 / 0.5" },
-  { num: 2, std: "Neural Catalyst", ref: "Refined Neural", tag: "Mana", patch: "0.1 / 0.5" },
-  { num: 3, std: "Carapace Catalyst", ref: "Refined Carapace", tag: "Defences", patch: "0.1 / 0.5" },
-  { num: 4, std: "Uul-Netol's Catalyst", ref: "Refined Uul-Netol's", tag: "Physical", patch: "0.1 / 0.5" },
-  { num: 5, std: "Xoph's Catalyst", ref: "Refined Xoph's", tag: "Fire", patch: "0.1 / 0.5" },
-  { num: 6, std: "Tul's Catalyst", ref: "Refined Tul's", tag: "Cold", patch: "0.1 / 0.5" },
-  { num: 7, std: "Esh's Catalyst", ref: "Refined Esh's", tag: "Lightning", patch: "0.1 / 0.5" },
-  { num: 8, std: "Chayula's Catalyst", ref: "Refined Chayula's", tag: "Chaos", patch: "0.1 / 0.5" },
-  { num: 9, std: "Reaver Catalyst", ref: "Refined Reaver", tag: "Attack", patch: "0.1 / 0.5" },
-  { num: 10, std: "Sibilant Catalyst", ref: "Refined Sibilant", tag: "Caster", patch: "0.1 / 0.5" },
-  { num: 11, std: "Skittering Catalyst", ref: "Refined Skittering", tag: "Speed", patch: "0.1 / 0.5" },
-  { num: 12, std: "Adaptive Catalyst", ref: "Refined Adaptive", tag: "Attribute", patch: "0.1 / 0.5" },
-  { num: 13, std: "Necrotic Catalyst", ref: "Refined Necrotic", tag: "Minion", patch: "0.5.2 NEW" }
+  { num: 1, std: "Flesh Catalyst", ref: "Refined Flesh", tag: "Life", patch: "Genesis Tree" },
+  { num: 2, std: "Neural Catalyst", ref: "Refined Neural", tag: "Mana", patch: "Genesis Tree" },
+  { num: 3, std: "Carapace Catalyst", ref: "Refined Carapace", tag: "Defences", patch: "Genesis Tree" },
+  { num: 4, std: "Uul-Netol's Catalyst", ref: "Refined Uul-Netol's", tag: "Physical", patch: "Genesis Tree" },
+  { num: 5, std: "Xoph's Catalyst", ref: "Refined Xoph's", tag: "Fire", patch: "Genesis Tree" },
+  { num: 6, std: "Tul's Catalyst", ref: "Refined Tul's", tag: "Cold", patch: "Genesis Tree" },
+  { num: 7, std: "Esh's Catalyst", ref: "Refined Esh's", tag: "Lightning", patch: "Genesis Tree" },
+  { num: 8, std: "Chayula's Catalyst", ref: "Refined Chayula's", tag: "Chaos", patch: "Genesis Tree" },
+  { num: 9, std: "Reaver Catalyst", ref: "Refined Reaver", tag: "Attack", patch: "Genesis Tree" },
+  { num: 10, std: "Sibilant Catalyst", ref: "Refined Sibilant", tag: "Caster", patch: "Genesis Tree" },
+  { num: 11, std: "Skittering Catalyst", ref: "Refined Skittering", tag: "Speed", patch: "Genesis Tree" },
+  { num: 12, std: "Adaptive Catalyst", ref: "Refined Adaptive", tag: "Attribute", patch: "Genesis Tree" },
+  { num: 13, std: "Necrotic Catalyst", ref: "Refined Necrotic", tag: "Minion", patch: "Genesis Tree" }
 ];
 
 /* ==========================================================================
@@ -2767,22 +2704,8 @@ window.GAMBLING_NPCS_DATA = [
 ];
 
 /* ==========================================================================
-   Section 8: PoE1 Non-Existent Currencies + Top 10 Beginner Traps
+   Section 8: Top 10 Beginner Currency & Gold Mistakes (Live Patch 1.0.1)
    ========================================================================== */
-window.POE1_NONEXISTENT_DATA = [
-  { poe1: "<strong>Orb of Alteration</strong>", replaced: `Ground-up drop crafting: clean high-ilvl White/Blue drops, <code>(Tier 2–5)</code> drops, &amp; ${ct("greater-perfect-transmute-aug", "Greater/Perfect Transmute &amp; Augment")} (44/70).` },
-  { poe1: "<strong>Orb of Scouring</strong>", replaced: `No cheap 'wipe back to white' button — modify Rares with ${ct("chaos-orb", "Chaos")}, ${ct("orb-of-annulment", "Annul")} + Omens, Essences/Alloys, or 3-to-1 three bricks at ${ct("forgemasters-bench")}.` },
-  { poe1: "<strong>Orb of Fusing</strong>", replaced: `Support sockets live directly on Skill Gems and are automatically linked — expand with ${ct("lesser-jewellers-orb", "Lesser/Greater/Perfect Jeweller's")} (3/4/5)!` },
-  { poe1: "<strong>Chromatic Orb</strong>", replaced: "Sockets are completely colorless! Any Support Gem fits any Skill Gem socket (governed only by attributes)." },
-  { poe1: "<strong>Blessed Orb</strong>", replaced: `${ct("omen-of-the-blessed")} + ${ct("divine-orb")} — rerolls Implicits ONLY without touching Explicits.` },
-  { poe1: "<strong>Cartographer's Chisel</strong>", replaced: `Waystones have no Quality — scale maps with Rare mods, Precursor Tablets, ${ct("preserved-vertebrae")}, &amp; ${ct("vaal-orb", "Vaal Orbs")} (T15→T16).` },
-  { poe1: "<strong>Engineer's Orb</strong>", replaced: "Strongboxes have no manual quality orb; Rare Strongboxes instead roll <code>Contained Items have (15–20)% Quality</code>." },
-  { poe1: "<strong>Mirror / Chaos / Exalt / Alchemy / Annul / Divine Shards</strong>", replaced: `<strong>ONLY 4 Shards exist in live PoE2 1.0.1:</strong> ${ct("four-live-shards", "Transmutation, Regal, Chance, &amp; Artificer's")}! High orbs drop whole only.` },
-  { poe1: "<strong>40% Quality Vendor Recipes</strong> (and Lv 20 Gem + GCP)", replaced: `Vendors pay Gold ONLY — recycle Quality at the ${ct("salvage-bench")} (<code>floor(Q/5)</code> + remainder chance). Gems cannot be salvaged!` },
-  { poe1: "<strong>Hideout Crafting Bench</strong>", replaced: `Replaced by Augment Sockets + ${ct("runes-tiers", "Runes / Soul Cores / Idols")}, Essences &amp; Alloys, ${ct("abyssal-bones", "Abyssal Desecration")}, &amp; ${ct("varrics-reforging-bench")}.` },
-  { poe1: "<strong>Portal Scroll &amp; Orb of Regret</strong>", replaced: "Every character has a free built-in Town Portal skill, and passive respecs cost <strong>Gold</strong> at The Hooded One or Doryani!" }
-];
-
 window.CURRENCY_TRAPS_DATA = [
   {
     num: 1,
@@ -2791,13 +2714,13 @@ window.CURRENCY_TRAPS_DATA = [
   },
   {
     num: 2,
-    myth: "Chaos Orbs are PoE2's everyday '$1 Bill' (and wipe all mods on a Rare like PoE1).",
-    reality: `PoE2 flipped the standard! ${ct("exalted-orb", "Exalted Orbs")} are the everyday '$1 Bill', while ${ct("chaos-orb", "Chaos Orbs")} surgically <strong>remove 1 + add 1</strong> random mod — making them far rarer and worth ~15–25 Exalts each!`
+    myth: "Chaos Orbs are everyday pennies that wipe all mods on a Rare.",
+    reality: `In PoE2, ${ct("exalted-orb", "Exalted Orbs")} are the everyday '$1 Bill', while ${ct("chaos-orb", "Chaos Orbs")} surgically <strong>remove 1 + add 1</strong> random mod — making them far rarer and worth ~15–25 Exalts each!`
   },
   {
     num: 3,
     myth: "Use Lesser/Normal/Greater Essences on 1-mod Magic gear (or click Orb of Alchemy on a good Magic item to upgrade it).",
-    reality: `Always ${ct("orb-of-augmentation", "Augment")} to 2 good Magic mods before clicking a ${ct("upgrade-essences", "Lesser/Normal/Greater Essence")}! And NEVER click ${ct("orb-of-alchemy")} on a Magic item you like — since 0.3.1 it <strong>DISCARDS existing Magic mods</strong>!`
+    reality: `Always ${ct("orb-of-augmentation", "Augment")} to 2 good Magic mods before clicking a ${ct("upgrade-essences", "Lesser/Normal/Greater Essence")}! And NEVER click ${ct("orb-of-alchemy")} on a Magic item you like — it <strong>DISCARDS existing Magic mods</strong>!`
   },
   {
     num: 4,
@@ -2806,8 +2729,8 @@ window.CURRENCY_TRAPS_DATA = [
   },
   {
     num: 5,
-    myth: "Stack an Essence Crafted Mod AND an Alloy Crafted Mod on the same item — or instill Waystones with Liquid Emotions.",
-    reality: `Since 0.5.0, Essences, ${ct("alloys-overview", "Alloys")}, and Jewel Liquid crafts share <strong>1 single Crafted Mod slot</strong> (use ${ct("abyssal-bones", "Abyssal Bones")} for a separate 2nd deterministic Desecrated slot!). And Waystone instilling was <strong>REMOVED in 0.4.0</strong>!`
+    myth: "Stack an Essence Crafted Mod AND an Alloy Crafted Mod on the same item.",
+    reality: `Essences, ${ct("alloys-overview", "Alloys")}, and Jewel Liquid crafts all share <strong>1 single Crafted Mod slot</strong>! To add a 2nd deterministic mod on the same item, use ${ct("abyssal-bones", "Abyssal Bones")} (separate 1-Desecrated-Mod slot).`
   },
   {
     num: 6,
@@ -2827,12 +2750,12 @@ window.CURRENCY_TRAPS_DATA = [
   {
     num: 9,
     myth: "Confuse Act 3 Forgemaster's Bench with Act 1 Varric's Reforging Bench — or mix low-ilvl items into a 3-to-1 craft.",
-    reality: `Patch 1.0.0 renamed the Act 3 3-to-1 station to ${ct("forgemasters-bench")} (inherits the <strong>LOWEST ilvl</strong> of the 3 inputs!), while Act 1's ${ct("varrics-reforging-bench")} is the one-shot Conquerors Fractured Forgemark/Bloodvial bench.`
+    reality: `Act 3's 3-to-1 ${ct("forgemasters-bench")} recycles 3 identical items (inheriting the <strong>LOWEST ilvl</strong> of the 3 inputs!), while Act 1's ${ct("varrics-reforging-bench")} is the one-shot Conquerors Fractured Forgemark/Bloodvial bench.`
   },
   {
     num: 10,
-    myth: "Follow 0.1–0.4 guides telling you to hunt Omen of Corruption, use The Realmgate (50/100/150), farm Exotic Coinage, or pay Kingsmarch worker wages!",
-    reality: `ALL retired or false in 1.0.1! ${ct("omen-of-corruption-removed", "Omen of Corruption")} was drop-disabled in 0.5.0; ${ct("retired-050-currencies", "7 Expedition/Ritual currencies + The Realmgate")} were retired in 0.5.0; ${ct("removed-omens-suite", "Homogenising/Recombination/Waystone Chaotic Omens")} were removed; and PoE2 has <strong>NO PoE1 Kingsmarch offline worker wages</strong>!`
+    myth: "Blind-click Pull #5 (~2M Gold) on Ventor's Contraption — or accept Stock: 1 ratios on Ange's Exchange!",
+    reality: `Pull #5 on ${ct("ventors-contraption")} drains <strong>~2 MILLION Gold</strong> — stop after Pull #3 (~20k) unless you're swimming in ${ct("castaway-unique-map", "Castaway")} Gold! And always hover Market Ratios on ${ct("ange-currency-exchange", "Ange")} to check <strong>Stock &amp; Competing Offers</strong> before clicking Place Order.`
   }
 ];
 
@@ -2852,22 +2775,22 @@ window.CURRENCY_EDGE_CASES_DATA = [
   },
   {
     num: 3,
-    title: "Forgemaster's Bench 3-to-1 Behavior on Essences & Newer 0.5.0+ Stackables",
-    body: `Classic 3-to-1 recipes (<code>Lesser/Normal Runes</code>, standard <code>Liquid Emotions</code>, <code>Waystones</code>, standard <code>Catalysts</code>, <code>Soul Cores</code>) are rock-solid. However, check the live ${ct("forgemasters-bench")} preview slot before confirming <strong>Essences</strong> (historic random reroll + <code>3× Greater</code> downgrade risk vs. post-0.3.0 claims), <strong>Refined Catalysts</strong>, <strong>Ancient Liquid Emotions</strong>, <strong>Greater Runes</strong>, <strong>Alloys</strong>, or <strong>Forgemarks</strong>.`
+    title: "Forgemaster's Bench 3-to-1 Preview Checks on Stackables",
+    body: `Classic 3-to-1 recipes (<code>Lesser/Normal Runes</code>, standard <code>Liquid Emotions</code>, <code>Waystones</code>, standard <code>Catalysts</code>, <code>Soul Cores</code>) are rock-solid. However, check the live ${ct("forgemasters-bench")} preview slot before confirming <strong>Essences</strong>, <strong>Refined Catalysts</strong>, <strong>Ancient Liquid Emotions</strong>, <strong>Greater Runes</strong>, <strong>Alloys</strong>, or <strong>Forgemarks</strong>.`
   },
   {
     num: 4,
     title: "Niche Quality, Cap & Tooltip Interactions (Synced With Companion Guides)",
-    body: `Verify in-game: ${ct("artificers-orb")} hover compatibility on specific Sceptre bases; whether fractured ${ct("essence-of-the-breach")} still consumes the 1-Crafted-Mod slot or stacks past 1.0.0's 50% hard cap on Breach Rings (70%/75% Alternate Quality); exact Catalyst Salvage divisor; community-tested ${ct("vaal-blacksmiths-infuser", "Vaal Infuser")} corruption curve (~9–15% uncorrupted 30%); and exact secondary outcome bounds on ${ct("architects-orb")}.`
+    body: `Verify in-game: ${ct("artificers-orb")} hover compatibility on specific Sceptre bases; whether fractured ${ct("essence-of-the-breach")} still consumes the 1-Crafted-Mod slot or stacks past the 50% hard cap on Breach Rings (70%/75% Alternate Quality); exact Catalyst Salvage divisor; community-tested ${ct("vaal-blacksmiths-infuser", "Vaal Infuser")} corruption curve (~9–15% uncorrupted 30%); and exact secondary outcome bounds on ${ct("architects-orb")}.`
   },
   {
     num: 5,
     title: "Act 5 & Act 6 Native Gambling Vendors & Core Atlas Respec Evolution",
-    body: `Community reports conflict on whether dream-restored Act 6 NPCs offer native gambling (use Act 1–4 <code>Finn/Risu/Alva/Tujen</code> or Hideout <strong>Ange</strong> <code>Alt + Click</code>). Also watch future <code>1.0.x/1.1.0</code> notes in case GGG adds a full reset option for Patch 1.0.0's non-refundable 75-point Core Atlas tree (currently multi-choice toggles &amp; Master swaps cost 0 Gold).`
+    body: `Community reports conflict on whether dream-restored Act 6 NPCs offer native gambling (use Act 1–4 <code>Finn/Risu/Alva/Tujen</code> or Hideout <strong>Ange</strong> <code>Alt + Click</code>). Also watch future patch notes in case GGG adds a full reset option for the non-refundable 75-point Core Atlas tree (currently multi-choice toggles &amp; Master swaps cost 0 Gold).`
   },
   {
     num: 6,
-    title: "Conquerors of Wraeclast (1.0.0 / 1.0.1) Challenge-League Permanence",
-    body: `${ct("varrics-reforging-bench")} (${ct("forgemarks-matrix", "Forgemarks")}, ${ct("sanguar-upgraders", "Sanguar Resin/Thread/Oil")}, ${ct("bloodvials-conquerors", "Bloodvials")}), 1.0.1's ${ct("bloodbound-essence")} / ${ct("essence-of-the-sanguar")}, ${ct("treasury-army-supplies", "Treasury Keys / Army Supplies")}, and Conquerors troop Gold sinks / Map Owner Gold Caches are active <strong>1.0.x challenge league</strong> features subject to 1.1.0 core-retention decisions.`
+    title: "Conquerors of Wraeclast (Patch 1.0.1) Challenge-League Permanence",
+    body: `${ct("varrics-reforging-bench")} (${ct("forgemarks-matrix", "Forgemarks")}, ${ct("sanguar-upgraders", "Sanguar Resin/Thread/Oil")}, ${ct("bloodvials-conquerors", "Bloodvials")}), Patch 1.0.1's ${ct("bloodbound-essence")} / ${ct("essence-of-the-sanguar")}, ${ct("treasury-army-supplies", "Treasury Keys / Army Supplies")}, and Conquerors troop Gold sinks / Map Owner Gold Caches are active <strong>Conquerors challenge league</strong> features subject to future core-retention decisions.`
   }
 ];

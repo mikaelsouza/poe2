@@ -101,8 +101,6 @@ window.POE2_ITEM_ICONS = {
   "omen-of-amelioration": "icons/omen-of-amelioration.webp",
   "omen-of-bartering": "icons/omen-of-bartering.webp",
   "omen-of-catalysing-exaltation": "icons/omen-of-catalysing-exaltation.webp",
-  "omen-of-corruption": "icons/omen-of-corruption.webp",
-  "omen-of-corruption-removed": "icons/omen-of-corruption.webp",
   "omen-of-gambling": "icons/omen-of-gambling.webp",
   "omen-of-light": "icons/omen-of-light.webp",
   "omen-of-resurgence": "icons/omen-of-resurgence.webp",

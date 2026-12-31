@@ -1550,7 +1550,7 @@ a:hover {
   transition: width 0.2s ease;
 }
 
-.bar-fill-poe1 {
+.bar-fill-base {
   height: 100%;
   background: linear-gradient(90deg, #4b5563, #9ca3af);
   border-radius: 999px;
@@ -1590,7 +1590,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Content Cards & Grids (Gear, Flasks, Charms, Gems, Checklist, Myths, Patch)
+   Content Cards & Grids (Gear, Flasks, Charms, Gems, Checklist, Pitfalls)
    ========================================================================== */
 .two-col-grid {
   display: grid;
@@ -1736,7 +1736,7 @@ a:hover {
   margin-top: 3px;
 }
 
-/* Myth vs Reality Cards */
+/* Pitfalls & Quick Rules Cards */
 .myths-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
@@ -1802,91 +1802,6 @@ a:hover {
   font-size: 13px;
   color: var(--text-primary);
   line-height: 1.55;
-}
-
-/* Patch History Timeline */
-.timeline-list {
-  position: relative;
-  padding-left: 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.timeline-list::before {
-  content: '';
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: linear-gradient(180deg, var(--gold-dim), var(--gold-bright));
-}
-
-.timeline-item {
-  position: relative;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-}
-
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -23px;
-  top: 18px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--bg-void);
-  border: 2px solid var(--gold-bright);
-  box-shadow: 0 0 8px rgba(200, 164, 92, 0.5);
-}
-
-.timeline-item.major::before {
-  background: var(--gold-bright);
-}
-
-.timeline-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 7px;
-}
-
-.timeline-version {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--gold-bright);
-}
-
-.timeline-name {
-  font-family: var(--font-display);
-  font-size: 14px;
-  color: #f3eee4;
-  font-weight: 600;
-}
-
-.timeline-date {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-.timeline-body {
-  font-size: 13.5px;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.timeline-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
 }
 
 /* Section 9: Flagged Edge Cases */
@@ -3662,11 +3577,6 @@ h4 .poe-inline-icon {
   gap: 8px;
 }
 
-.gold-use-card.myth-bust {
-  border-top-color: var(--poe-gem-bright);
-  background: linear-gradient(180deg, rgba(27, 162, 155, 0.08) 0%, var(--bg-elevated) 100%);
-}
-
 .gold-use-head {
   display: flex;
   align-items: flex-start;
@@ -3711,7 +3621,6 @@ h4 .poe-inline-icon {
 .tier-pill-4 { background: rgba(136, 136, 255, 0.18); color: #b5b5ff; border: 1px solid rgba(136, 136, 255, 0.42); }
 .tier-pill-5 { background: rgba(201, 158, 255, 0.18); color: #dfc3ff; border: 1px solid rgba(201, 158, 255, 0.46); }
 .tier-pill-6 { background: rgba(245, 226, 122, 0.24); color: #fbf0a8; border: 1px solid #f5e27a; }
-.tier-pill-retired { background: rgba(224, 50, 50, 0.16); color: #ff7a7a; border: 1px solid rgba(224, 50, 50, 0.45); }
 
 .mini-ref-grid {
   display: grid;

@@ -402,7 +402,7 @@
 
   /* ========================================================================
      2. RENDER DYNAMIC SECTIONS (MATRIX, TIERS, CATALYSTS, FLASKS, CHARMS,
-        CHECKLIST, MYTHS, PATCH TIMELINE, EDGE CASES)
+        CHECKLIST, PITFALLS, EDGE CASES)
      ======================================================================== */
 
   // --- Section 1: Master Matrix ---
@@ -474,7 +474,7 @@
   });
 
   // --- Section 2: 6-Tier Quality Ceiling ---
-  let activeTierId = 4; // Highlight 50% Patch 1.0.0 Hard Cap by default
+  let activeTierId = 4; // Highlight 50% Patch 1.0.1 Hard Cap by default
   let tiersRendered = false;
 
   function renderTiers() {
@@ -522,7 +522,7 @@
 
     const list = window.CATALYST_FAMILIES.filter((c) => {
       if (!q) return true;
-      return `${c.std} ${c.ref} ${c.tag} ${c.patch} ${c.note}`.toLowerCase().includes(q);
+      return `${c.std} ${c.ref} ${c.tag} ${c.source} ${c.note}`.toLowerCase().includes(q);
     });
 
     if (!list.length) {
@@ -538,7 +538,7 @@
         <td>${window.poeTermHtml(c.key, c.std)}</td>
         <td>${window.poeTermHtml("refined-catalysts", c.ref).replace('data-tooltip="refined-catalysts"', `data-tooltip="refined-catalysts" data-icon="refined-${c.key}"`)}</td>
         <td><span class="tag-chip">${c.tag}</span></td>
-        <td class="mono">${c.patch}</td>
+        <td class="mono">${c.source}</td>
         <td>${c.note}</td>
       </tr>`
       )
@@ -634,65 +634,23 @@
     renderChecklist();
   });
 
-  // --- Section 8: Myths & Patch Timeline ---
+  // --- Section 8: Common Quality Pitfalls & Quick Rules ---
   function renderMyths() {
     const grid = document.getElementById("myths-grid");
     grid.innerHTML = window.MYTHS_DATA.map(
       (m) => `
       <article class="myth-card" id="myth-${m.num}">
         <div class="myth-top">
-          <span class="myth-tag">Myth #${m.num}</span>
+          <span class="myth-tag">Pitfall #${m.num}</span>
           <div class="myth-quote">"${escapeHtml(m.myth)}"</div>
         </div>
         <div class="myth-bottom">
-          <span class="reality-tag">PoE2 Patch 1.0.1 Reality</span>
+          <span class="reality-tag">Patch 1.0.1 Rule</span>
           <div class="myth-reality">${m.reality}</div>
         </div>
       </article>`
     ).join("");
   }
-
-  let currentPatchFilter = "all";
-
-  function renderPatchTimeline() {
-    const list = document.getElementById("patch-timeline");
-    const items = window.PATCH_TIMELINE_DATA.filter(
-      (p) => currentPatchFilter === "all" || p.tags.includes(currentPatchFilter)
-    );
-
-    const tagNames = {
-      gear: "Gear",
-      jewellery: "Jewellery",
-      flasks: "Flasks & Charms",
-      gems: "Gems",
-      endgame: "Endgame & Caps"
-    };
-
-    list.innerHTML = items
-      .map(
-        (p) => `
-      <div class="timeline-item ${p.major ? "major" : ""}" id="patch-${p.version.replace(/\./g, "-")}">
-        <div class="timeline-head">
-          <span class="timeline-version">Patch ${p.version}</span>
-          <span class="timeline-name">${p.name}</span>
-          <span class="timeline-date">${p.date}</span>
-        </div>
-        <div class="timeline-body">${p.body}</div>
-        <div class="timeline-tags">
-          ${p.tags.map((t) => `<span class="tag-chip">${tagNames[t] || t}</span>`).join("")}
-        </div>
-      </div>`
-      )
-      .join("");
-  }
-
-  document.getElementById("patch-filters").addEventListener("click", function (e) {
-    const btn = e.target.closest(".filter-pill");
-    if (!btn) return;
-    currentPatchFilter = btn.getAttribute("data-patch-filter");
-    this.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
-    renderPatchTimeline();
-  });
 
   // --- Section 9: Flagged Edge Cases ---
   function renderEdgeCases() {
@@ -726,7 +684,7 @@
     });
   });
 
-  // --- Calc 1: Weapon / Armour (More vs PoE1 Additive) ---
+  // --- Calc 1: Weapon / Armour (Local More Multiplier) ---
   let c1Mode = "weapon";
 
   function updateCalc1() {
@@ -743,22 +701,20 @@
     const sumBase = base + flat;
     const preQual = sumBase * (1 + inc / 100);
     const poe2Val = preQual * (1 + qual / 100);
-    const poe1Val = sumBase * (1 + (inc + qual) / 100);
-    const diff = poe2Val - poe1Val;
-    const diffPct = poe1Val > 0 ? (diff / poe1Val) * 100 : 0;
+    const diff = poe2Val - preQual;
 
     document.getElementById("c1-poe2-val").textContent = poe2Val.toFixed(1);
     document.getElementById("c1-poe2-sub").textContent = `${(1 + qual / 100).toFixed(2)}× over ${preQual.toFixed(1)}`;
-    document.getElementById("c1-poe1-val").textContent = poe1Val.toFixed(1);
-    document.getElementById("c1-poe1-sub").textContent = `${inc + qual}% total local inc.`;
+    document.getElementById("c1-q0-val").textContent = preQual.toFixed(1);
+    document.getElementById("c1-q0-sub").textContent = `${inc}% local inc.`;
     document.getElementById("c1-diff-val").textContent = (diff >= 0 ? "+" : "") + diff.toFixed(1);
-    document.getElementById("c1-diff-pct").textContent = `+${diffPct.toFixed(1)}% vs PoE1`;
+    document.getElementById("c1-diff-pct").textContent = `+${qual}% MORE`;
 
-    const maxBar = Math.max(poe2Val, poe1Val, 1);
+    const maxBar = Math.max(poe2Val, preQual, 1);
     document.getElementById("c1-bar-poe2").style.width = `${(poe2Val / maxBar) * 100}%`;
-    document.getElementById("c1-bar-poe1").style.width = `${(poe1Val / maxBar) * 100}%`;
+    document.getElementById("c1-bar-q0").style.width = `${(preQual / maxBar) * 100}%`;
     document.getElementById("c1-bar-poe2-txt").textContent = poe2Val.toFixed(1);
-    document.getElementById("c1-bar-poe1-txt").textContent = poe1Val.toFixed(1);
+    document.getElementById("c1-bar-q0-txt").textContent = preQual.toFixed(1);
 
     document.getElementById("c1-formula-live").innerHTML =
       `(${base} + ${flat}) × (1 + ${inc}%) × <span class="f-gold">(1 + ${qual}%)</span> = <span class="f-hi">${poe2Val.toFixed(1)}</span>`;
@@ -769,7 +725,7 @@
       noteEl.innerHTML = `<div class="callout-title">Armour Cap Reminder</div><p>Standard Armour, Shields, Bucklers, and Focuses cap at <strong>30%</strong> (via Exceptional bases or Vaal Armourer's Infuser). 40%–50% applies to 40%-max One-Hand Maces (${window.poeTermHtml("serles-grit")} / ${window.poeTermHtml("legacy-of-serles-grit")}).</p>`;
     } else if (c1Mode === "weapon") {
       noteEl.className = "callout callout-note";
-      noteEl.innerHTML = `<div class="callout-title">Local Physical Only</div><p>Because PoE2 quality multiplies local <strong>% increased Phys + Iron Runes</strong>, the higher your local % rolls, the bigger the PoE2 advantage over pre-3.25 PoE1. Pure elemental bases (${window.poeTermHtml("crackling-quarterstaff")}, ${window.poeTermHtml("cultist-bow")}) have 0 base Physical Damage.</p>`;
+      noteEl.innerHTML = `<div class="callout-title">Local Physical Only</div><p>Because PoE2 quality is a <strong>local MORE multiplier</strong> over your Base + Flat Phys + % increased Phys + Iron Runes, higher local % rolls amplify every point of quality. Pure elemental/chaos bases (${window.poeTermHtml("crackling-quarterstaff")}, ${window.poeTermHtml("cultist-bow")}) have 0 base Physical Damage.</p>`;
     } else {
       noteEl.className = "callout callout-note";
       noteEl.innerHTML = `<div class="callout-title">Local Defences + Runic Ward</div><p>Applies identically to Armour, Evasion Rating, Energy Shield (incl. ${window.poeTermHtml("focus", "Focuses")}), and ${window.poeTermHtml("runic-ward")}. Does NOT scale Block Chance, Spirit, Life, or Resistances.</p>`;
@@ -865,7 +821,7 @@
     const capWarn = document.getElementById("c2-cap-warning");
     if (qual > 50) {
       capWarn.style.display = "block";
-      capWarn.innerHTML = `<div class="callout-title">Section 9 Verification Note (&gt;50% Alternate Quality)</div><p>Reaching <strong>${qual}%</strong> requires a ${window.poeTermHtml("breach-ring")} / ${window.poeTermHtml("refined-breach-ring")} + ${window.poeTermHtml("essence-of-the-breach")} (+20% Fractured) + ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%). Verify in-game whether any 1.0.x hotfix clamps Alternate Quality at 50%.</p>`;
+      capWarn.innerHTML = `<div class="callout-title">Section 9 Verification Note (&gt;50% Alternate Quality)</div><p>Reaching <strong>${qual}%</strong> requires a ${window.poeTermHtml("breach-ring")} / ${window.poeTermHtml("refined-breach-ring")} + ${window.poeTermHtml("essence-of-the-breach")} (+20% Fractured) + ${window.poeTermHtml("vaal-catalysing-infuser")} (+10%). Verify in-game whether Patch 1.0.1 clamps Alternate Quality at 50%.</p>`;
     } else {
       capWarn.style.display = "none";
     }
@@ -981,19 +937,19 @@
     const totalQ = c4BaseQ + externalQ;
 
     document.getElementById("c4-total-q").textContent = totalQ + "%";
-    document.getElementById("c4-breakdown").textContent = `${c4BaseQ}% base + ${externalQ}% external (uncapped by 1.0.0)`;
+    document.getElementById("c4-breakdown").textContent = `${c4BaseQ}% base + ${externalQ}% external (uncapped)`;
     document.getElementById("c4-mult").textContent = (totalQ / 20).toFixed(2) + "×";
 
     const thaumEl = document.getElementById("c4-thaum-badge");
     if (asc === "gemling") {
       thaumEl.className = "callout callout-tip";
-      thaumEl.innerHTML = `<div class="callout-title">Advanced Thaumaturgy Active (+6% Minor Nodes)</div><p>Every socketed skill gem ALSO gains its <strong>second unique quality effect</strong> scaled to <strong>${totalQ}%</strong> (hold Alt on any gem). <em>Crystalline Potential was removed in Patch 0.5.0.</em></p>`;
+      thaumEl.innerHTML = `<div class="callout-title">Advanced Thaumaturgy Active (+6% Minor Nodes)</div><p>Every socketed skill gem ALSO gains its <strong>second unique quality effect</strong> scaled to <strong>${totalQ}%</strong> (hold Alt on any gem).</p>`;
     } else if (asc === "monk") {
       thaumEl.className = "callout callout-note";
       thaumEl.innerHTML = `<div class="callout-title">Monk Martial Artist — Fists of Stone (+${monkVal}%)</div><p>Highest single global skill quality source (mutually exclusive with Gemling Legionnaire). Glove Armourer's Scrap quality is preserved.</p>`;
     } else {
       thaumEl.className = "callout callout-note";
-      thaumEl.innerHTML = `<div class="callout-title">Patch 1.0.0 External Quality Clarification</div><p>Patch 1.0.0's 50% hard cap applies only to quality <em>on the item itself</em> — external global/support quality stacks additively past 50%.</p>`;
+      thaumEl.innerHTML = `<div class="callout-title">External Quality Stacking Rule</div><p>The 50% hard cap applies only to quality <em>on the item itself</em> — external global/support quality stacks additively past 50%.</p>`;
     }
 
     // Integer & continuous breakpoints
@@ -1070,8 +1026,8 @@
           <div class="kpi-sub">Skill, Spirit, Meta, and Support Gems CANNOT be salvaged!</div>
         </div>
         <div class="callout callout-danger" style="margin-bottom:0;">
-          <div class="callout-title">No GCP Vendor Recipe Either</div>
-          <p>PoE2 has <strong>no Salvage Bench conversion for Gems</strong> and <strong>no PoE1 40% combined-quality vendor recipe</strong>. Town vendors pay Gold ONLY. Obtain ${window.poeTermHtml("gemcutters-prism", "GCPs")} from world drops (ilvl 12+), bosses, strongboxes, or the Currency Exchange.</p>
+          <div class="callout-title">Gems Cannot Be Salvaged</div>
+          <p>PoE2 has <strong>no Salvage Bench conversion for Gems</strong> — town vendors pay Gold ONLY. Obtain ${window.poeTermHtml("gemcutters-prism", "GCPs")} from world drops (ilvl 12+), bosses, strongboxes, or the Currency Exchange.</p>
         </div>`;
       return;
     }
@@ -1079,13 +1035,13 @@
     if (type === "jewellery") {
       out.innerHTML = `
         <div class="kpi-box primary" style="margin-bottom:14px;">
-          <div class="kpi-label">Salvage Output (Patch 0.5.0+)</div>
+          <div class="kpi-label">Salvage Output (Catalyzed Jewellery)</div>
           <div class="kpi-value">Portion of Catalysts</div>
           <div class="kpi-sub">Returns a portion of the Breach Catalysts used on this ${qual}% ring/amulet</div>
         </div>
         <div class="callout callout-note" style="margin-bottom:0;">
           <div class="callout-title">Exact Divisor Unpublished (Section 9)</div>
-          <p>Official Patch 0.5.0 notes confirm Alternate Quality jewellery salvages into <em>"a portion of the Catalysts used"</em> without publishing a fixed 5% divisor. <strong>Unique Warning:</strong> Never salvage unwanted Uniques if you want Chance Shards — Disenchant them at Una/Zarka/Servi instead!</p>
+          <p>Salvaging Alternate Quality jewellery returns <em>"a portion of the Catalysts used"</em> without a published fixed 5% divisor. <strong>Unique Warning:</strong> Never salvage unwanted Uniques if you want Chance Shards — Disenchant them at Una/Zarka/Servi instead!</p>
         </div>`;
       return;
     }
@@ -1107,7 +1063,7 @@
 
     let extraNote = `Corrupted gear with quality or sockets <strong>CAN</strong> be salvaged at the ${window.poeTermHtml("salvage-bench")}. <strong>Never salvage unwanted Uniques</strong> if you want Chance Shards — Disenchant them at Una/Zarka/Servi (no buyback!).`;
     if (type === "charm") {
-      extraNote = `<strong>PoE2 Irony:</strong> Salvaging a quality Charm returns ${window.poeTermHtml("glassblowers-bauble", "Glassblower's Baubles")} (since 0.1.1), even though Baubles CANNOT be applied back onto Charms!`;
+      extraNote = `<strong>PoE2 Irony:</strong> Salvaging a quality Charm returns ${window.poeTermHtml("glassblowers-bauble", "Glassblower's Baubles")}, even though Baubles CANNOT be applied back onto Charms!`;
     } else if (hasSockets && shards > 0) {
       extraNote += ` Do not assume socketed Runes or Soul Cores are refunded when salvaging for ${window.poeTermHtml("artificers-orb", "Artificer's Shards")}.`;
     }
@@ -1122,7 +1078,7 @@
         <div class="kpi-box gem">
           <div class="kpi-label">Remainder +1 Chance</div>
           <div class="kpi-value">${remChance}%</div>
-          <div class="kpi-sub">${rem > 0 ? `From ${rem}% leftover (avg ${avg})` : `Exact multiple of 5% (avg ${avg})`}</div>
+          <div class="kpi-sub">${rem > 0 ? `From ${rem}% remainder (avg ${avg})` : `Exact multiple of 5% (avg ${avg})`}</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">Artificer's Shards</div>
@@ -1153,7 +1109,7 @@
   });
 
   /* ========================================================================
-     4. TOOLTIP CODEX MODAL (BROWSE & SEARCH ALL 86 POE2 ITEM CARDS)
+     4. TOOLTIP CODEX MODAL (BROWSE & SEARCH ALL 85 POE2 ITEM CARDS)
      ======================================================================== */
   const codexModal = document.getElementById("codex-modal");
   const codexGrid = document.getElementById("codex-grid");
@@ -1259,7 +1215,7 @@
   });
 
   /* ========================================================================
-     5. GLOBAL QUICK-SEARCH (SECTIONS, MATRIX, CATALYSTS, MYTHS, TOOLTIPS)
+     5. GLOBAL QUICK-SEARCH (SECTIONS, MATRIX, CATALYSTS, PITFALLS, TOOLTIPS)
      ======================================================================== */
   const globalSearchInput = document.getElementById("global-search");
   const searchDropdown = document.getElementById("search-results");
@@ -1270,14 +1226,14 @@
 
   const GUIDE_SECTIONS_INDEX = [
     { id: "sec-matrix", title: "01. Master Matrix: What Can & Cannot Have Quality", snippet: "Weapons, Armour, Focuses, Quivers, Belts, Catalysts, Jewels, Flasks, Charms, Gems, Waystones, Strongboxes" },
-    { id: "sec-tiers", title: "02. The Six Quality Ceiling Tiers", snippet: "20% standard, 23% Vaal, 30% Exceptional/Infusers, 50% Patch 1.0.0 hard cap, 70%/75%* Breach, 54-62%+ external skill Q" },
-    { id: "sec-calculators", title: "Interactive Calculators Hub (5 Tools)", snippet: "Weapon/Armour More vs PoE1, Catalyst Breakpoint, Charm 0.1s Truncation, Skill Gem Stacker, Salvage Bench Yield" },
-    { id: "sec-equipment", title: "03. Equipment & Gear Quality", snippet: "Blacksmith's Whetstone, Serle's Grit 50%, Armourer's Scrap, Focuses, Runic Ward, Arcanist's Etcher, Sceptre Spirit fix, Quivers" },
+    { id: "sec-tiers", title: "02. The Six Quality Ceiling Tiers", snippet: "20% standard, 23% Vaal, 30% Exceptional/Infusers, 50% item hard cap, 70%/75%* Breach, 54-62%+ external skill Q" },
+    { id: "sec-calculators", title: "Interactive Calculators Hub (5 Tools)", snippet: "Weapon/Armour Local More, Catalyst Breakpoint, Charm 0.1s Truncation, Skill Gem Stacker, Salvage Bench Yield" },
+    { id: "sec-equipment", title: "03. Equipment & Gear Quality", snippet: "Blacksmith's Whetstone, Serle's Grit 50%, Armourer's Scrap, Focuses, Runic Ward, Arcanist's Etcher, Sceptre Spirit rule, Quivers" },
     { id: "sec-jewellery", title: "04. Jewellery, Jewels & Breach Catalysts", snippet: "13 Catalyst families, Refined Catalysts, Necrotic, Genesis Tree, +3 to +4 Skill Amulets, Breach Ring, Ingenuity, Omen of Catalysing Exaltation" },
     { id: "sec-flasks", title: "05. Flasks & Charms", snippet: "Glassblower's Bauble 1% more recovery, all 7 Unique Flasks, all 12 Unique Charms, no Baubles on Charms, 0.1s truncation, Bijouborne" },
     { id: "sec-gems", title: "06. Gems & Skills Quality", snippet: "GCP +5%, Vaal 23%, Crystallised Corruption, Gemling Advanced Thaumaturgy, Fists of Stone, Paragon, of Kurgal, Loreweave, Fox Idol, Dialla's Desire" },
-    { id: "sec-crafting", title: "07. Crafting, Vaal Infusers, Farming & Salvage", snippet: "4 split Vaal Infusers, Golden Crafting Order Checklist, Verisium Anvil Runeforging wipe, Sanctification, Atlas Exceptional, Salvage Bench 5% rule" },
-    { id: "sec-myths", title: "08. PoE1 Myths, 0.1.0 Traps & Patch History", snippet: "12 Myth vs Reality cards and filterable Patch 0.1.0 through 1.0.1 timeline" },
+    { id: "sec-crafting", title: "07. Crafting, Vaal Infusers, Farming & Salvage", snippet: "4 Vaal Infusers, Golden Crafting Order Checklist, Verisium Anvil Runeforging wipe, Sanctification, Atlas Exceptional, Salvage Bench 5% rule" },
+    { id: "sec-myths", title: "08. Common Quality Pitfalls & Quick Rules", snippet: "12 essential Patch 1.0.1 quality pitfalls, crafting traps, and quick rules" },
     { id: "sec-edge-cases", title: "09. Explicitly Flagged Edge Cases", snippet: "Per-click increments, 50% vs 70%/75% Breach Ring, Unique Jewels, Catalyst salvage ratio, Loreweave 7%, Darkness Enthroned, Cradle of Blood" }
   ];
 
@@ -1364,38 +1320,18 @@
       }));
     if (matMatches.length) groups.push({ label: "Master Matrix Rows", items: matMatches });
 
-    // 4. Myths & Edge Cases
+    // 4. Common Quality Pitfalls & Rules
     const mythMatches = window.MYTHS_DATA.filter((m) =>
       (m.myth + " " + stripHtml(m.reality)).toLowerCase().includes(q)
     )
       .slice(0, 3)
       .map((m) => ({
-        title: `Myth #${m.num}: "${m.myth}"`,
+        title: `Pitfall #${m.num}: "${m.myth}"`,
         snippet: stripHtml(m.reality),
-        badge: "Myth",
+        badge: "Pitfall",
         action: () => jumpToElement(`myth-${m.num}`)
       }));
-    if (mythMatches.length) groups.push({ label: "PoE1 Myths & Traps", items: mythMatches });
-
-    // 5. Patch Timeline
-    const patchMatches = window.PATCH_TIMELINE_DATA.filter((p) =>
-      (p.version + " " + p.name + " " + stripHtml(p.body)).toLowerCase().includes(q)
-    )
-      .slice(0, 3)
-      .map((p) => ({
-        title: `Patch ${p.version} — ${p.name}`,
-        snippet: stripHtml(p.body),
-        badge: "Patch",
-        action: () => {
-          currentPatchFilter = "all";
-          document.querySelectorAll("#patch-filters .filter-pill").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-patch-filter") === "all");
-          });
-          renderPatchTimeline();
-          jumpToElement(`patch-${p.version.replace(/\./g, "-")}`);
-        }
-      }));
-    if (patchMatches.length) groups.push({ label: "Patch History", items: patchMatches });
+    if (mythMatches.length) groups.push({ label: "Common Quality Pitfalls & Rules", items: mythMatches });
 
     searchFlatResults = [];
     searchActiveIndex = -1;
@@ -1562,7 +1498,6 @@
   renderFlasksAndCharms();
   renderChecklist();
   renderMyths();
-  renderPatchTimeline();
   renderEdgeCases();
 
   updateCalc1();

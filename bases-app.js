@@ -511,7 +511,7 @@
         ];
       } else if (s.rarity === "normal") {
         headline = "KEEP & TEST THIS CLEAN WHITE BASE";
-        why = "Because PoE2 has <strong>NO Scouring Orbs</strong>, clean ilvl 81–82+ Normal meta bases are prime starting canvases (and world-drop bases like Stellar Amulets / Heavy Belts are Orb of Chance targets!).";
+        why = "Because PoE2 crafts <strong>ground-up from fresh bases</strong>, clean ilvl 81–82+ Normal meta bases are prime starting canvases (and world-drop bases like Stellar Amulets / Heavy Belts are Orb of Chance targets!).";
         steps = [
           `Test cheaply with ${bt("orb-of-transmutation")} + ${bt("orb-of-augmentation")} (or Greater/Perfect versions on top ilvl 82+ bases).`,
           `If it rolls 1–2 matching T1/T2 stats, upgrade Magic → Rare with a ${bt("essences-rework", "Lesser/Normal/Greater Essence")} or Regal. If it bricks, walk away immediately!`
@@ -563,7 +563,7 @@
       headline = "FORGEMASTER'S BENCH (3-TO-1 REROLL)";
       why = `Three identical <strong>uncorrupted</strong> items of the exact same base &amp; rarity (e.g., 3 bricked ilvl 82 Breach Rings, Jewels, or same-tier Waystones) combine into 1 fresh roll!`;
       steps = [
-        `Take all 3 matching items to the Act 3 ${bt("forgemasters-bench")} (renamed from Reforging Bench in 1.0.0).`,
+        `Take all 3 matching items to the Act 3 ${bt("forgemasters-bench")}.`,
         "For 3 same-tier Waystones, you get a guaranteed <strong>+1 tier Waystone</strong>."
       ];
       alertHtml = `<div class="callout callout-danger" style="margin-bottom:0;"><div class="callout-title">CRITICAL LOWEST-ilvl RULE!</div><p>The output gear inherits the <strong>LOWEST <span class="mono">ilvl</span></strong> of the 3 input items! Never mix one low-level drop with two <span class="mono">ilvl 82</span> bases.</p></div>`;
@@ -1076,7 +1076,7 @@
     renderSlotCards();
   });
 
-  // --- Section 6: Filterable Active vs. Removed Omens Table ---
+  // --- Section 6: Filterable Ritual & Abyss Omens Table ---
   let currentOmenFilter = "all";
   let currentOmenSearch = "";
 
@@ -1085,12 +1085,10 @@
     const q = currentOmenSearch.trim().toLowerCase();
 
     const rows = window.OMENS_TABLE_DATA.filter((o) => {
-      if (currentOmenFilter === "active" && o.status !== "active") return false;
       if (currentOmenFilter === "ritual" && o.group !== "ritual") return false;
       if (currentOmenFilter === "abyss" && o.group !== "abyss") return false;
-      if (currentOmenFilter === "removed" && o.status !== "removed") return false;
       if (q) {
-        const hay = `${stripHtml(o.name)} ${o.patch} ${stripHtml(o.effect)} ${o.status} ${o.group}`.toLowerCase();
+        const hay = `${stripHtml(o.name)} ${o.patch} ${stripHtml(o.effect)} ${o.group}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1103,17 +1101,14 @@
 
     tbody.innerHTML = rows
       .map((o) => {
-        const isRemoved = o.status === "removed";
-        const badge = isRemoved
-          ? `<span class="status-badge badge-no">REMOVED</span>`
-          : o.group === "abyss"
-          ? `<span class="status-badge badge-verify">ABYSS · ACTIVE</span>`
-          : `<span class="status-badge badge-yes">RITUAL · ACTIVE</span>`;
-        const nameHtml = isRemoved ? `<span style="text-decoration:line-through; opacity:0.85;">${o.name}</span>` : o.name;
+        const badge =
+          o.group === "abyss"
+            ? `<span class="status-badge badge-verify">ABYSS · ACTIVE</span>`
+            : `<span class="status-badge badge-yes">RITUAL · ACTIVE</span>`;
         return `
           <tr>
             <td>${badge}</td>
-            <td>${nameHtml}</td>
+            <td>${o.name}</td>
             <td class="mono">${o.patch}</td>
             <td>${o.effect}</td>
           </tr>`;
@@ -1191,7 +1186,7 @@
   });
 
   /* ========================================================================
-     6. TOOLTIP CODEX MODAL (BROWSE & SEARCH ALL 84 POE2 CARDS)
+     6. TOOLTIP CODEX MODAL (BROWSE & SEARCH ALL 83 POE2 CARDS)
      ======================================================================== */
   const codexModal = document.getElementById("codex-modal");
   const codexGrid = document.getElementById("codex-grid");
@@ -1310,12 +1305,12 @@
     { id: "sec-triage", title: "01. Drop Triage Wizard & 7-Way Fate Matrix", snippet: "5-step triage checklist, Equip, Craft, Sell, Salvage Bench, Disenchant, Forgemaster's 3-to-1, Vendor" },
     { id: "sec-bases", title: "02. Base Items, Special Drops & 3 Lock Tags", snippet: "Gemini Bow, Warmonger, Vile Robe, Falconer's Jacket, Exceptional, Fractured, Runeforged, Desecrated, Corrupted, Mirrored, Sanctified" },
     { id: "sec-ilvl", title: "03. Interactive Item Level (ilvl) Breakpoint Explorer", snippet: "ilvl 30 Belt 2-Charm, 41 Quiver, 73 Local Crit, 75 Exceptional +3, 78 Staff/Sceptre +4, 81 Chaos Res Dictator's, 82 35% Move Speed" },
-    { id: "sec-anatomy", title: "04. Alt-Expanded Item Anatomy Explorer", snippet: "Prefixes, Suffixes, Open Slots, T1 vs Tier 5 direction flip, Local vs Global blue numbers, Hybrid stacking, 1.0.0 +Skill Level split" },
+    { id: "sec-anatomy", title: "04. Alt-Expanded Item Anatomy Explorer", snippet: "Prefixes, Suffixes, Open Slots, T1 vs Tier 5 direction flip, Local vs Global blue numbers, Hybrid stacking, Caster +Skill Prefixes" },
     { id: "sec-slots", title: "05. Complete 12-Slot 'Is My Drop Good?' Cheat Sheet", snippet: "Martial Weapons, Traps, Wands, Staves, Sceptres, Quivers, Focuses, Shields, Body, Boots, Gloves, Helmets, Amulets, Rings, Belts, Jewels, Flasks, Charms" },
-    { id: "sec-crafting", title: "06. Beginner-to-Endgame Crafting Ladder & Omens", snippet: "Greater/Perfect Orbs, Essences Magic-to-Rare, Alloys 1-Crafted Cap, Forgemaster's vs Varric's Reforging Bench, Active vs Removed Omens, Guardrails" },
-    { id: "sec-mistakes", title: "07. Top 10 Beginner Mistakes & PoE1 Traps", snippet: "No Scours, T1 vs Tier 5, skipping whites/blues, removed Recombinator/Homogenising, sunk cost, lowest ilvl 3-to-1, Runeforge wipe" },
+    { id: "sec-crafting", title: "06. Beginner-to-Endgame Crafting Ladder & Omens", snippet: "Greater/Perfect Orbs, Essences Magic-to-Rare, Alloys 1-Crafted Cap, Forgemaster's vs Varric's Reforging Bench, Active Ritual & Abyss Omens, Guardrails" },
+    { id: "sec-mistakes", title: "07. Top 10 Beginner Mistakes (Patch 1.0.1)", snippet: "Ground-up crafting, T1 vs Tier 5, skipping whites/blues, open affix slots, sunk cost, lowest ilvl 3-to-1, Runeforge wipe" },
     { id: "sec-filters", title: "08. Loot Filter Setup & 5 In-Game Hotkeys", snippet: "FilterBlade.xyz, NeverSink#3349, Ctrl+Left-Click Hooded One/Doryani, Alt, '/' Market, Ange Merchant Tabs, poe2db.tw" },
-    { id: "sec-edge-cases", title: "09. Flagged Patch 1.0.1 Edge Cases", snippet: "Conquerors permanence, per-base ilvl nuances, Verisium Anvil preview, Catalyst salvage ratio, legacy Standard items" }
+    { id: "sec-edge-cases", title: "09. Flagged Patch 1.0.1 Edge Cases", snippet: "Conquerors permanence, per-base ilvl nuances, Verisium Anvil preview, Catalyst salvage ratio" }
   ];
 
   function jumpToElement(elId) {
@@ -1402,7 +1397,7 @@
       .map((o) => ({
         title: stripHtml(o.name),
         snippet: stripHtml(o.effect),
-        badge: o.status === "removed" ? "REMOVED" : "Omen",
+        badge: "Omen",
         action: () => {
           currentOmenFilter = "all";
           currentOmenSearch = stripHtml(o.name).replace(/^Omen of /i, "").split(" ")[0];

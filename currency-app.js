@@ -564,8 +564,8 @@
       martial: { key: "blacksmiths-whetstone", name: "Blacksmith's Whetstone", note: "Applies to all Martial Weapons (incl. 2H Druid Talismans & Traps)." },
       armour: { key: "armourers-scrap", name: "Armourer's Scrap", note: "Includes Shields, Bucklers, Targes, and Focuses!" },
       caster: { key: "arcanists-etcher", name: "Arcanist's Etcher", note: "Wands, Staves, and Sceptres only (NOT Focuses!)." },
-      flask: { key: "glassblowers-bauble", name: "Glassblower's Bauble", note: "Both Quality Flasks AND Quality Charms (0.1.1+) salvage into Baubles (even though Baubles cannot be used on Charms!)." },
-      jewellery: { key: "standard-catalysts", name: "Catalysts (Portion)", note: "Patch 0.5.0+: Salvaging Catalyzed Rings/Amulets returns a portion of Catalysts used (exact divisor unpublished; Jewels cannot be salvaged)." }
+      flask: { key: "glassblowers-bauble", name: "Glassblower's Bauble", note: "Both Quality Flasks AND Quality Charms salvage into Baubles (even though Baubles cannot be used on Charms!)." },
+      jewellery: { key: "standard-catalysts", name: "Catalysts (Portion)", note: "Salvaging Catalyzed Rings/Amulets returns a portion of Catalysts used (exact divisor unpublished; Jewels cannot be salvaged)." }
     };
     const info = orbMap[type] || orbMap.martial;
 
@@ -719,8 +719,8 @@
       <div class="callout callout-tip" style="margin:0;">
         <div class="callout-title">3 Verified Patch 1.0.1 Jeweller's Facts</div>
         <p style="font-size:12.4px;">
-          (1) <strong>Direct Skip (0.2.0+):</strong> Jump straight <code>2 → 5</code> with 1 Perfect Jeweller's Orb.
-          (2) <strong>Item-Granted Skills (0.5.0+):</strong> Works directly on items that grant inherent skills!
+          (1) <strong>Direct Skip:</strong> Jump straight <code>2 → 5</code> with 1 Perfect Jeweller's Orb.
+          (2) <strong>Item-Granted Skills:</strong> Works directly on items that grant inherent skills!
           (3) <strong>Persists on Leveling &amp; NO 3-to-1:</strong> Sockets persist when using Uncut Skill Gems — and Jeweller's Orbs <strong>cannot</strong> be 3-to-1 upgraded at the Forgemaster's Bench!
         </p>
       </div>
@@ -849,7 +849,7 @@
         <td class="mono">${escapeHtml(r.stack)}</td>
         <td>${r.targets}</td>
         <td>${r.effect}</td>
-        <td><span class="status-badge ${r.tierClass === "tier-pill-retired" ? "badge-no" : "badge-patch"}">${escapeHtml(r.status)}</span></td>
+        <td><span class="status-badge badge-patch">${escapeHtml(r.status)}</span></td>
       </tr>`
       )
       .join("");
@@ -997,24 +997,15 @@
       </tr>`
     ).join("");
 
-    document.getElementById("poe1-nonexistent-tbody").innerHTML = window.POE1_NONEXISTENT_DATA.map(
-      (row) => `
-      <tr>
-        <td>${row.poe1}</td>
-        <td><span class="status-badge badge-no">NO</span></td>
-        <td>${row.replaced}</td>
-      </tr>`
-    ).join("");
-
     document.getElementById("currency-traps-grid").innerHTML = window.CURRENCY_TRAPS_DATA.map(
       (m) => `
       <article class="myth-card" id="trap-${m.num}">
         <div class="myth-top">
-          <span class="myth-tag">Trap #${m.num}</span>
+          <span class="myth-tag">Mistake #${m.num}</span>
           <div class="myth-quote">"${escapeHtml(m.myth)}"</div>
         </div>
         <div class="myth-bottom">
-          <span class="reality-tag">Patch 1.0.1 Reality</span>
+          <span class="reality-tag">Patch 1.0.1 Rule</span>
           <div class="myth-reality">${m.reality}</div>
         </div>
       </article>`
@@ -1033,7 +1024,7 @@
   }
 
   /* ========================================================================
-     8. TOOLTIP CODEX MODAL (BROWSE & SEARCH ALL 100+ VERIFIED CARDS)
+     8. TOOLTIP CODEX MODAL (BROWSE & SEARCH ALL 105 VERIFIED CARDS)
      ======================================================================== */
   const codexModal = document.getElementById("codex-modal");
   const codexGrid = document.getElementById("codex-grid");
@@ -1149,14 +1140,14 @@
   let searchActiveIndex = -1;
 
   const SECTIONS_INDEX = [
-    { id: "sec-pyramid", title: "01. Barter Economy & 6-Tier Economic Value Pyramid", snippet: "Exalted Orb $1 bill, Divine Orb $100 bill, Chaos Orb redesigned, Hinekora's Lock, Mirror of Kalandra" },
+    { id: "sec-pyramid", title: "01. Barter Economy & 6-Tier Economic Value Pyramid", snippet: "Exalted Orb $1 bill, Divine Orb $100 bill, Chaos Orb surgical reroll, Hinekora's Lock, Mirror of Kalandra" },
     { id: "sec-advisor", title: "02. 'Should I USE, SAVE, or SELL?' Currency Advisor", snippet: "First Divine rule, Campaign vs Early Maps vs Endgame T15+, 5-Second Spend Checklist" },
     { id: "sec-conversion", title: "03. Conversion & Disassembly Hub (3 Tabs)", snippet: "4 live shards 10-to-1, Salvage Bench formula, Forgemaster's Bench 3-to-1, 19683 Liquid Emotion calc, Masterwork Rune, 44/70 floors, 2 to 5 Jeweller's skip" },
-    { id: "sec-encyclopedia", title: "04. Complete Searchable Currency Encyclopedia", snippet: "Core orbs, 6 Atziri's Temple Vaal currencies, Essences Horror 60% Breach Bloodbound Sanguar, 13 Alloys, Catalysts, Omens, Abyssal Bones, Conquerors, Retired" },
+    { id: "sec-encyclopedia", title: "04. Complete Searchable Currency Encyclopedia", snippet: "Core orbs, 6 Atziri's Temple Vaal currencies, Essences Horror 60% Breach Bloodbound Sanguar, 13 Alloys, Catalysts, Omens, Abyssal Bones, Conquerors, Boss & Pinnacle Keys" },
     { id: "sec-specialized", title: "05. 9 Specialized Families & Conquerors Deep Dive", snippet: "1 Crafted Mod cap, 1 Desecrated Mod cap, 6 Crafting Stations, 1-Combat-Omen limit, 13 Alloys, 13x2 Catalysts, Forgemarks, Sanguar, Bloodvials" },
-    { id: "sec-gold", title: "06. Gold vs. Currency & All 8 Gold Sinks", snippet: "Ventor's Contraption 200 to 2M Gold simulator, Castaway map, Gambling NPCs Finn Risu Alva Tujen Ange, Conquerors -50% troops, Kingsmarch wages myth bust" },
+    { id: "sec-gold", title: "06. Gold vs. Currency & All 7 Gold Sinks", snippet: "Ventor's Contraption 200 to 2M Gold simulator, Castaway map, Gambling NPCs Finn Risu Alva Tujen Ange, Conquerors armies & Gold Caches" },
     { id: "sec-ange", title: "07. Ange's Currency Exchange & Stash Tab Priority", snippet: "Act 4 pier unlock, Hostile Takeover hideout, 4 hotkeys, Bid vs Ask Stock scam warning, Currency Stash Tab 75 pts, Merchant's Tab 40 pts" },
-    { id: "sec-traps", title: "08. PoE1 Non-Existent Currencies & Top 10 Traps", snippet: "No Alteration Scouring Fusing Chromatic Chisel Regret Mirror Shards, 10 beginner currency & gold traps" },
+    { id: "sec-traps", title: "08. Top 10 Beginner Currency & Gold Mistakes", snippet: "First Divine rule, Chaos vs Exalt, Masterwork Rune, 1-Combat-Omen cap, Ange Gold fee forfeit, Ventor's #5 & Stock scams" },
     { id: "sec-edge-cases", title: "09. Flagged Volatile & Patch-Sensitive Edge Cases", snippet: "Week 3 volatile ratios, server-computed Gold fees, Essence 3-to-1 preview, Breach Ring 50% cap, Conquerors league permanence" }
   ];
 
@@ -1235,17 +1226,17 @@
       }));
     if (encMatches.length) groups.push({ label: "Currency Encyclopedia", items: encMatches });
 
-    // 4. Beginner Traps
+    // 4. Beginner Mistakes
     const trapMatches = (window.CURRENCY_TRAPS_DATA || [])
       .filter((m) => (m.myth + " " + stripHtml(m.reality)).toLowerCase().includes(q))
       .slice(0, 3)
       .map((m) => ({
-        title: `Trap #${m.num}: ${m.myth}`,
+        title: `Mistake #${m.num}: ${m.myth}`,
         snippet: stripHtml(m.reality),
-        badge: "Trap",
+        badge: "Mistake",
         action: () => jumpToElement(`trap-${m.num}`)
       }));
-    if (trapMatches.length) groups.push({ label: "Top 10 Beginner Currency Traps", items: trapMatches });
+    if (trapMatches.length) groups.push({ label: "Top 10 Beginner Currency & Gold Mistakes", items: trapMatches });
 
     searchFlatResults = [];
     searchActiveIndex = -1;
